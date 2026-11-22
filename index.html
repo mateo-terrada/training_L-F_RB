@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cláusula · Financial law for Lending</title>
+<meta name="description" content="Personal tool to study financial law applied to Corporate Lending and Project Finance.">
+<meta name="theme-color" content="#F7F1E8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23B4532A'/%3E%3Ctext x='32' y='45' font-family='Georgia' font-size='38' text-anchor='middle' fill='%23FFF6EC'%3E%C2%A7%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F1E8; --paper-2:#EFE6D8; --card:#FFFCF7;
+  --ink:#2A2420; --ink-2:#5B514A; --ink-3:#8C8178;
+  --line:#E3D8C8; --line-2:#D6C8B4;
+  --terra:#B4532A; --terra-2:#9A4321; --terra-soft:#F3E0D4;
+  --gold:#B8893B; --gold-soft:#F4E9D2;
+  --sage:#5E7A5A; --sage-soft:#E3EBDD;
+  --rose:#A63D3D; --rose-soft:#F5DEDB;
+  --shadow:0 1px 2px rgba(60,40,20,.05),0 8px 24px -12px rgba(60,40,20,.18);
+  --r:18px; --r-sm:12px;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.55;min-height:100vh;
+  background-image:radial-gradient(circle at 15% 0%,rgba(184,137,59,.10),transparent 40%),radial-gradient(circle at 100% 30%,rgba(180,83,42,.07),transparent 35%)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.15}
+
+/* ---------- layout ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(247,241,232,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:14px 24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--terra);color:#FFF6EC;display:grid;place-items:center;font-family:var(--serif);font-size:20px;font-weight:600;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.brand-name{font-family:var(--serif);font-size:21px;font-weight:600}
+.brand-name em{font-style:normal;color:var(--terra)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{text-decoration:none;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink-2);transition:.15s}
+.nav a:hover{background:var(--paper-2);color:var(--ink)}
+.nav a.on{background:var(--ink);color:var(--paper)}
+.xp-pill{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:6px 12px 6px 8px;border-radius:999px;background:var(--gold-soft);color:#7A5A22;white-space:nowrap}
+.xp-pill .dot{width:20px;height:20px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:11px}
+main{max-width:1080px;margin:0 auto;padding:28px 24px 120px}
+.tabbar{display:none}
+
+@media (max-width:760px){
+  .nav{display:none}
+  .topbar-in{padding:12px 18px}
+  .xp-pill{margin-left:auto}
+  main{padding:20px 16px 110px}
+  .tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(255,252,247,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{flex:1;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:11px;font-weight:500;color:var(--ink-3);border-radius:12px}
+  .tabbar a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .kbd-hint{display:none}
+  .tabbar a.on{color:var(--terra)}
+}
+
+/* ---------- common ---------- */
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--terra)}
+.muted{color:var(--ink-2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .12s,background .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--terra);color:#FFF6EC;box-shadow:0 6px 16px -8px rgba(180,83,42,.7)}
+.btn-primary:hover{background:var(--terra-2)}
+.btn-ghost{background:var(--paper-2);color:var(--ink)}
+.btn-ghost:hover{background:var(--line)}
+.btn-line{border:1px solid var(--line-2);background:var(--card)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.fade-in{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.section-title{display:flex;align-items:baseline;gap:12px;margin:40px 0 16px}
+.section-title h2{font-size:26px}
+.section-title .tag{font-size:13px;color:var(--ink-3)}
+
+/* ---------- home ---------- */
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.hero-main{padding:30px;position:relative;overflow:hidden;background:linear-gradient(140deg,#2E2722 0%,#3D2E25 60%,#5A3523 100%);color:#F7EEE3;border:0}
+.hero-main h1{font-size:38px;margin:10px 0 8px}
+.hero-main p{color:#D8C9B8;max-width:44ch}
+.hero-main .eyebrow{color:#E8B07E}
+.hero-main::after{content:"§";position:absolute;right:-10px;bottom:-70px;font-family:var(--serif);font-size:260px;color:rgba(255,255,255,.05);line-height:1}
+.hero-main .row{margin-top:22px;position:relative;z-index:1}
+.hero-main .btn-ghost{background:rgba(255,255,255,.1);color:#F7EEE3}
+.hero-main .btn-ghost:hover{background:rgba(255,255,255,.18)}
+.stats{padding:24px;display:flex;flex-direction:column;gap:18px}
+.level-name{font-family:var(--serif);font-size:24px}
+.bar{height:8px;border-radius:99px;background:var(--paper-2);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--terra));transition:width .6s ease}
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mini{background:var(--paper);border-radius:var(--r-sm);padding:12px}
+.mini b{display:block;font-family:var(--serif);font-size:24px;font-weight:500}
+.mini span{font-size:12px;color:var(--ink-3)}
+.route-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:44px 0 16px;flex-wrap:wrap}
+.route-head h2{font-size:30px}
+.route-head .tag{display:inline-block;margin-bottom:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--terra-soft);color:var(--terra-2)}
+.route-head.pf .tag{background:var(--sage-soft);color:var(--sage)}
+.route-head p{color:var(--ink-2);max-width:46ch;font-size:15px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.mod{padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:12px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.mod:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:0 2px 4px rgba(60,40,20,.05),0 18px 34px -16px rgba(60,40,20,.28)}
+.mod-top{display:flex;align-items:center;gap:12px}
+.mod-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--serif);font-size:22px;background:var(--terra-soft);color:var(--terra)}
+.pf .mod-ico,.mod.pf .mod-ico{background:var(--sage-soft);color:var(--sage)}
+.mod-num{font-size:12px;color:var(--ink-3);font-weight:600;letter-spacing:.08em}
+.mod h3{font-size:20px}
+.mod p{font-size:14px;color:var(--ink-2);flex:1}
+.mod-foot{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink-3)}
+.mod-foot .bar{flex:1;height:6px}
+.mod.pf .bar>i{background:linear-gradient(90deg,#8FA787,var(--sage))}
+.ll .mod-ico,.mod.ll .mod-ico{background:var(--gold-soft);color:#8A6524}
+.mod.ll .bar>i{background:linear-gradient(90deg,#D9B676,var(--gold))}
+.route-head.ll .tag{background:var(--gold-soft);color:#7A5A22}
+
+/* ---------- module ---------- */
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-2);text-decoration:none;margin-bottom:16px}
+.back:hover{color:var(--ink)}
+.mod-hero{padding:28px 30px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+.mod-hero .mod-ico{width:64px;height:64px;font-size:32px;border-radius:18px}
+.mod-hero h1{font-size:32px;margin:4px 0 6px}
+.why{margin-top:14px;padding:12px 16px;border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:0 10px 10px 0;font-size:14px;color:#5E4A26}
+.why b{color:#7A5A22}
+.tabs{display:flex;gap:6px;margin:22px 0 18px;padding:5px;background:var(--paper-2);border-radius:999px;width:max-content;max-width:100%;overflow-x:auto}
+.tabs a{text-decoration:none;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.tabs a.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tabs a .n{font-weight:500;color:var(--ink-3);margin-left:4px}
+
+/* lessons */
+.lesson-wrap{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:start}
+.lesson-list{display:flex;flex-direction:column;gap:6px;position:sticky;top:90px}
+.lesson-list button{text-align:left;padding:12px 14px;border-radius:12px;font-size:14px;display:flex;gap:10px;align-items:flex-start;color:var(--ink-2)}
+.lesson-list button:hover{background:var(--paper-2)}
+.lesson-list button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.lesson-list .chk{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:11px;margin-top:1px}
+.lesson-list .chk.ok{background:var(--sage);border-color:var(--sage);color:#fff}
+.lesson{padding:30px 34px}
+.lesson h2{font-size:28px;margin-bottom:16px}
+.prose p{margin-bottom:12px}
+.prose ul,.prose ol{margin:4px 0 14px 20px}
+.prose li{margin-bottom:6px}
+.prose ol.map{list-style:none;margin-left:0;counter-reset:m}
+.prose ol.map li{counter-increment:m;position:relative;padding:8px 0 8px 40px;border-bottom:1px dashed var(--line)}
+.prose ol.map li::before{content:counter(m);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:8px;background:var(--paper-2);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--terra)}
+.prose b{font-weight:600}
+.callouts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.callout{padding:16px 18px;border-radius:14px;font-size:14px}
+.callout h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;font-family:var(--sans)}
+.callout.deal{background:var(--sage-soft);color:#3C5139}
+.callout.trap{background:var(--rose-soft);color:#6E2B2B}
+.lesson-nav{display:flex;gap:10px;margin-top:24px;align-items:center;flex-wrap:wrap}
+
+/* flashcards */
+.fc-stage{max-width:620px;margin:0 auto}
+.fc-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-3);margin-bottom:12px}
+.flip{perspective:1400px;height:300px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:34px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.face.front{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.face.front .term{font-family:var(--serif);font-size:30px;line-height:1.2}
+.face.front .hint{position:absolute;bottom:18px;font-size:12px;color:var(--ink-3)}
+.face.back{transform:rotateY(180deg);background:linear-gradient(150deg,#2E2722,#4A3226);color:#F3E8DA;font-size:17px;line-height:1.6}
+.face.back .term-s{font-family:var(--serif);color:#E8B07E;font-size:15px;margin-bottom:12px}
+.face .box{position:absolute;top:16px;right:18px;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink-3)}
+.face.back .box{color:#B9A592}
+.fc-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.fc-actions .btn{padding:15px}
+.btn-again{background:var(--rose-soft);color:var(--rose)}
+.btn-know{background:var(--sage-soft);color:var(--sage)}
+.empty{text-align:center;padding:50px 24px}
+.empty .big{font-family:var(--serif);font-size:56px;color:var(--gold)}
+.empty h3{font-size:24px;margin:8px 0}
+
+/* quiz */
+.quiz{max-width:720px;margin:0 auto;padding:30px}
+.q-progress{display:flex;gap:5px;margin-bottom:22px}
+.q-progress i{flex:1;height:5px;border-radius:9px;background:var(--paper-2)}
+.q-progress i.ok{background:var(--sage)}
+.q-progress i.ko{background:var(--rose)}
+.q-progress i.cur{background:var(--gold)}
+.q-text{font-family:var(--serif);font-size:23px;line-height:1.3;margin-bottom:20px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;padding:15px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);display:flex;gap:14px;align-items:flex-start;transition:.15s;font-size:15px}
+.opt:hover{border-color:var(--line-2);background:#FFFDF9}
+.opt .k{flex:none;width:26px;height:26px;border-radius:8px;background:var(--paper-2);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink-2)}
+.opt.ok{border-color:var(--sage);background:var(--sage-soft)}
+.opt.ok .k{background:var(--sage);color:#fff}
+.opt.ko{border-color:var(--rose);background:var(--rose-soft)}
+.opt.ko .k{background:var(--rose);color:#fff}
+.opts.done .opt{pointer-events:none}
+.explain{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--paper);font-size:15px}
+.explain>b:first-child{display:block;margin-bottom:4px}
+.score-big{font-family:var(--serif);font-size:72px;line-height:1;color:var(--terra)}
+
+/* case */
+.case{max-width:760px;margin:0 auto;padding:30px}
+.case-intro{padding:18px 20px;border-radius:14px;background:var(--paper);font-size:15px;margin-bottom:22px}
+.case-step{font-family:var(--serif);font-size:21px;line-height:1.35;margin-bottom:18px}
+.pts{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;margin-left:auto;flex:none}
+.pts.p2{background:var(--sage);color:#fff}.pts.p1{background:var(--gold);color:#fff}.pts.p0{background:var(--rose);color:#fff}
+
+/* lab */
+.lab-grid{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}
+.lab-list{display:flex;flex-direction:column;gap:8px}
+.lab-item{text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.lab-item.on{border-color:var(--terra);box-shadow:0 0 0 3px var(--terra-soft)}
+.lab-item b{display:block;font-size:15px}
+.lab-item span{font-size:12px;color:var(--ink-3)}
+.lab-item .chip{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:6px;margin-bottom:6px}
+.chip.cl{background:var(--terra-soft);color:var(--terra-2)}.chip.pf{background:var(--sage-soft);color:var(--sage)}
+.lab-ex{padding:30px}
+.lab-ex h2{font-size:26px;margin-bottom:6px}
+.given{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:20px 0}
+.given div{background:var(--paper);border-radius:12px;padding:12px 14px}
+.given span{display:block;font-size:12px;color:var(--ink-3)}
+.given b{font-family:var(--serif);font-size:22px;font-weight:500}
+.fields{display:flex;flex-direction:column;gap:14px;margin:8px 0 20px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field .inp{display:flex;align-items:center;border:1.5px solid var(--line-2);border-radius:12px;background:#fff;overflow:hidden;max-width:320px}
+.field input{flex:1;border:0;outline:0;padding:12px 14px;font-size:17px;background:transparent;min-width:0}
+.field .unit{padding:0 14px;color:var(--ink-3);font-size:14px}
+.field.ok .inp{border-color:var(--sage);background:var(--sage-soft)}
+.field.ko .inp{border-color:var(--rose);background:var(--rose-soft)}
+.field .ans{font-size:13px;margin-top:6px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:10px 14px;border-radius:10px;border:1.5px solid var(--line-2);background:#fff;font-size:14px;font-weight:500}
+.seg button.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.field.ok .seg button.on{background:var(--sage);border-color:var(--sage)}
+.field.ko .seg button.on{background:var(--rose);border-color:var(--rose)}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--paper-2);padding:2px 6px;border-radius:6px}
+
+/* glossary */
+.search{display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:18px}
+.search input{flex:1;border:0;outline:0;background:transparent;font-size:16px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.gl-item{padding:18px 20px}
+.gl-item h3{font-size:18px;margin-bottom:6px}
+.gl-item p{font-size:14px;color:var(--ink-2)}
+.gl-item .src{font-size:11px;font-weight:600;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;margin-top:10px}
+mark{background:var(--gold-soft);color:inherit;border-radius:3px;padding:0 2px}
+
+/* progress */
+.prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.prog-card{padding:26px}
+.prog-card h3{font-size:20px;margin-bottom:4px}
+.chart{margin-top:18px}
+.chart svg{width:100%;height:auto;display:block}
+.mastery{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.m-row{display:grid;grid-template-columns:1fr 54px;gap:12px;align-items:center}
+.m-row .lbl{font-size:14px;margin-bottom:5px;display:flex;gap:8px}
+.m-row .lbl span{color:var(--ink-3)}
+.m-row .pct{font-family:var(--serif);font-size:20px;text-align:right}
+.seg3{display:flex;height:8px;border-radius:9px;overflow:hidden;background:var(--paper-2);gap:2px}
+.seg3 i{display:block;height:100%}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink-3);margin-top:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.leitner{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:18px;align-items:end;height:140px}
+.leitner div{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.leitner .col{width:100%;border-radius:8px 8px 4px 4px;background:var(--terra-soft);min-height:4px;transition:height .5s}
+.leitner .col.b5{background:var(--sage)}
+.leitner span{font-size:11px;color:var(--ink-3)}
+.leitner b{font-size:13px}
+
+/* ring */
+.ring{position:relative;width:64px;height:64px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700}
+
+/* toast */
+.toasts{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:50;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);animation:toast 2.4s ease forwards}
+.toast.gold{background:linear-gradient(90deg,var(--gold),var(--terra))}
+@keyframes toast{0%{opacity:0;transform:translateY(-10px) scale(.95)}10%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .lesson-wrap{grid-template-columns:1fr}
+  .lesson-list{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .lesson-list button{flex:none;max-width:220px}
+  .lab-grid{grid-template-columns:1fr}
+  .lab-list{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .lab-item{flex:none;width:200px}
+  .prog-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .hero-main{padding:24px}
+  .hero-main h1{font-size:30px}
+  .mod-hero{grid-template-columns:1fr;padding:22px}
+  .mod-hero h1{font-size:26px}
+  .lesson,.quiz,.case,.lab-ex{padding:22px 20px}
+  .lesson h2{font-size:23px}
+  .callouts{grid-template-columns:1fr}
+  .q-text{font-size:20px}
+  .face.front .term{font-size:25px}
+  .face{padding:26px}
+  .flip{height:320px}
+  .route-head h2{font-size:25px}
+}
+
+/* Leveraged Lending route */
+.mod.ll .mod-ico,.ll .mod-ico{background:var(--gold-soft);color:#8A6524}
+.route-head.ll .tag{background:var(--gold-soft);color:#7A5A22}
+.mod.ll .bar>i{background:linear-gradient(90deg,#D9B877,var(--gold))}
+
+/* Redline */
+.chip.ll{background:var(--gold-soft);color:#7A5A22}
+.red-banner{display:flex;align-items:center;gap:18px;padding:20px 24px;margin-top:18px;text-decoration:none;transition:transform .18s,box-shadow .18s}
+.red-banner:hover{transform:translateY(-2px)}
+.red-banner b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;margin:2px 0}
+.red-banner span.muted{font-size:13px}
+.red-ico{flex:none;width:48px;height:48px;border-radius:14px;background:var(--rose-soft);color:var(--rose);display:grid;place-items:center;font-size:22px}
+.red-start{padding:28px;max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.red-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.red-stats div{background:var(--paper);border-radius:12px;padding:12px}
+.red-stats b{display:block;font-family:var(--serif);font-size:24px;font-weight:500}
+.red-stats span{font-size:12px;color:var(--ink-3)}
+.red-demo{font-family:var(--serif);font-size:18px;padding:16px 18px;border-left:3px solid var(--gold);background:#FFFEFB;border-radius:4px 12px 12px 4px;width:100%}
+.ph-demo.bad{background:var(--rose-soft);box-shadow:inset 0 -2px 0 var(--rose);border-radius:4px;padding:1px 2px}
+.ctx{font-size:14px;padding:10px 14px;background:var(--gold-soft);color:#5E4A26;border-radius:10px;margin-top:12px}
+.clause{font-family:var(--serif);font-size:19px;line-height:1.8;background:#FFFEFB;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px 14px 14px 4px;padding:20px 24px;margin:16px 0}
+.clause .ph{cursor:pointer;border-radius:5px;padding:2px 1px;transition:background .15s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.clause .ph:hover{background:var(--gold-soft)}
+.clause.locked .ph{cursor:default}
+.clause.locked .ph:hover{background:none}
+.clause .ph.hit,.clause.locked .ph.hit:hover{background:var(--sage-soft);box-shadow:inset 0 -2px 0 var(--sage)}
+.clause .ph.miss,.clause.locked .ph.miss:hover{background:var(--paper-2);box-shadow:inset 0 -2px 0 var(--ink-3)}
+.clause .ph.bad,.clause.locked .ph.bad:hover{background:var(--rose-soft);box-shadow:inset 0 -2px 0 var(--rose)}
+.instr{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
+.redlined del{color:var(--rose);text-decoration-thickness:1.5px}
+.redlined ins{color:#3C5139;background:var(--sage-soft);text-decoration:underline;text-decoration-color:var(--sage);text-decoration-thickness:1.5px}
+@media (max-width:560px){
+  .clause{font-size:17px;padding:16px 18px}
+  .red-stats{grid-template-columns:repeat(2,1fr)}
+  .red-banner{padding:16px 18px;gap:14px}
+  .red-banner .btn{display:none}
+}
+
+.chip{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:6px;line-height:1.4}
+.red-ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="#/"><span class="brand-mark">§</span><span class="brand-name">Cláus<em>ula</em></span></a>
+  <nav class="nav">
+    <a href="#/" data-nav="home">Home</a>
+    <a href="#/review" data-nav="review">Review</a>
+    <a href="#/redline" data-nav="redline">Redline</a>
+    <a href="#/lab" data-nav="lab">Lab</a>
+    <a href="#/glossary" data-nav="glossary">Glossary</a>
+    <a href="#/progress" data-nav="progress">Progress</a>
+  </nav>
+  <div class="xp-pill" id="xp-pill"></div>
+</div></header>
+<main id="app"></main>
+<nav class="tabbar">
+  <a href="#/" data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#/review" data-nav="review"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>Review</a>
+  <a href="#/redline" data-nav="redline"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Redline</a>
+  <a href="#/lab" data-nav="lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>Lab</a>
+  <a href="#/glossary" data-nav="glossary"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></svg>Glossary</a>
+  <a href="#/progress" data-nav="progress"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
+</nav>
+<div class="toasts" id="toasts"></div>
+<script>
+/* ==========================================================================
+   CLÁUSULA — study content
+   To add material: add objects to MODULES following the same format.
+   route: "cl" = Corporate Lending (now) · "pf" = Project Finance (next) · "ll" = Leveraged Lending (later)
+   ========================================================================== */
+
+const MODULES = [
+/* ------------------------------------------------------------------------ */
+{
+  id: "fa", route: "cl", num: "01", icon: "§",
+  title: "Anatomy of a Facility Agreement",
+  subtitle: "How an LMA loan agreement is built, clause by clause",
+  why: "This is the document you'll read every week in Corporate Lending. If you know where everything sits, commenting on a term sheet takes 10 minutes instead of 2 hours.",
+  lessons: [
+    {
+      title: "The map of an LMA agreement",
+      body: `<p>Almost every syndicated loan in Europe starts from the <b>LMA</b> (Loan Market Association) templates. The order is nearly always the same, and knowing it is like knowing the index of a code:</p>
+<ol class="map">
+<li><b>Definitions & Interpretation</b> — where half the risk hides (what "EBITDA", "Financial Indebtedness" and "Permitted Security" mean).</li>
+<li><b>The Facilities & Purpose</b> — term loan (drawn and amortised) and/or RCF (revolving: drawn, repaid and redrawn).</li>
+<li><b>Conditions of Utilisation</b> — conditions precedent (CPs) and conditions for each drawing.</li>
+<li><b>Repayment, Prepayment & Cancellation</b> — including mandatory prepayments (illegality, change of control).</li>
+<li><b>Costs of Utilisation</b> — interest, margin, fees.</li>
+<li><b>Tax gross-up, Increased Costs, Indemnities</b> — protect the bank's return.</li>
+<li><b>Representations, Information Undertakings, Financial Covenants, General Undertakings</b> — the core of credit control.</li>
+<li><b>Events of Default</b> — when the bank can stop lending and accelerate.</li>
+<li><b>Changes to the Lenders / Obligors, The Agent, Administration, Governing Law</b>.</li>
+</ol>`,
+      deal: "Your Transport & Mobility clients are investment grade: they usually use the LMA <b>Investment Grade</b> template, much lighter than the <b>Leveraged</b> one (which you'll see in LL). Fewer covenants, fewer restrictions, more carve-outs in the borrower's favour.",
+      trap: "Reading only the operative clauses and skipping the definitions. A 3.50x leverage covenant means nothing until you read how EBITDA and Net Debt are defined."
+    },
+    {
+      title: "Term sheet, mandate and final documentation",
+      body: `<p>The <b>term sheet</b> summarises the commercial terms: amount, tenor, margin, fees, covenants, security. It is generally <b>not binding</b>, except for specific clauses: confidentiality, costs, exclusivity and governing law.</p>
+<p>What commits the bank to lend is the <b>commitment letter</b> or, in syndicated deals, the <b>mandate letter</b> signed by the arrangers. Then comes the full <b>facility agreement</b>, which turns the term sheet into contractual language.</p>
+<p>In acquisitions you'll see <b>certain funds</b>: during the certain funds period the bank can only refuse to fund on very limited grounds (major defaults, major representations), so the buyer can close the acquisition.</p>`,
+      deal: "When you comment on a term sheet, ask yourself: can this be written into the agreement without ambiguity? If the term sheet says \"customary negative pledge\", someone will fight over what \"customary\" means.",
+      trap: "Thinking the term sheet \"doesn't matter\" because it's not binding. In practice, renegotiating something already in the term sheet costs a lot of relationship capital."
+    },
+    {
+      title: "Conditions precedent and representations",
+      body: `<p><b>Conditions precedent (CPs):</b> what must be in place before the first drawing. Typical: articles and Chamber of Commerce (KvK) extracts, board resolutions, legal opinions (capacity and enforceability), KYC, fees paid, signed security documents.</p>
+<p><b>Representations:</b> statements of fact by the borrower (status, power and authority, binding obligations, non-conflict with laws or other contracts, accurate financial statements, no material litigation, pari passu, no Default).</p>
+<p>Some are <b>repeating representations</b>: repeated on each utilisation request and on the first day of each interest period. If they stop being true, there is a misrepresentation → potential Event of Default.</p>`,
+      deal: "In the Netherlands, the legal opinion usually also covers <b>corporate benefit</b> and the corporate object (art. 2:7 BW): that the company can validly give that guarantee or take that loan.",
+      trap: "Confusing a representation (\"this is true today\") with an undertaking (\"I promise it will stay this way\"). They address different risks."
+    },
+    {
+      title: "Syndication, voting and transfers",
+      body: `<p>In a syndicated loan, decisions are taken by majorities:</p>
+<ul><li><b>Majority Lenders</b> (typically 66⅔% of commitments): covenant waivers, acceleration.</li>
+<li><b>All Lenders</b>: anything that touches each bank's economics — margin, maturity, amount, changes to the voting rules themselves, release of material security.</li></ul>
+<p>Tools against non-cooperating lenders: <b>yank the bank</b> (the borrower can remove a lender that blocked a unanimous decision) and <b>snooze you lose</b> (a lender that doesn't respond in time is disregarded).</p>
+<p><b>Transfers:</b> by <i>novation</i> (the whole position — rights and obligations — moves) or by <i>assignment</i> (rights only). Under Dutch law: <b>cessie</b> (art. 3:94 BW) for rights and <b>contractsoverneming</b> (art. 6:159 BW) for the contractual position, which requires the other party's cooperation — so the agreement grants it in advance and a <b>transfer certificate</b> is used.</p>`,
+      deal: "In investment grade deals the borrower normally requires consent for transfers (\"not to be unreasonably withheld\", deemed given after 5–10 business days) and lists of excluded banks or funds.",
+      trap: "Assuming a waiver needs unanimity. Most covenant waivers are Majority Lender decisions."
+    },
+    {
+      title: "Reviewing a term sheet: eight questions",
+      body: `<p>Vocabulary becomes judgement when you run every term sheet through the same questions:</p>
+<ol class="map">
+<li><b>Where is the value?</b> Map holdco, opcos and SPVs. Does the debt sit where the assets and cash flow are? (structural subordination)</li>
+<li><b>Who guarantees?</b> Guarantor coverage, debt at non-guarantor subsidiaries, legal limits on guarantees.</li>
+<li><b>What security, and what ranking?</b> Which assets, first-ranking or not, pari passu language, subordinated shareholder loans.</li>
+<li><b>How wide is the negative pledge?</b> Borrower or group, quasi-security, size of the general basket.</li>
+<li><b>How much more debt and leakage is allowed?</b> Debt incurrence, dividends, intra-group loans, asset transfers.</li>
+<li><b>How is EBITDA defined?</b> Add-backs, caps, pro forma, synergies.</li>
+<li><b>Covenants:</b> maintenance or incurrence, headroom, equity cure limits, testing frequency.</li>
+<li><b>Events of Default and voting:</b> cross-default or cross-acceleration, MAC, thresholds, sacred rights, transfer limits.</li>
+</ol>
+<p>Then the question that matters most: <b>what is non-standard compared with the LMA template or the bank's precedent?</b> Every deviation needs a reason and a price.</p>`,
+      deal: "For your investment grade Transport & Mobility clients, most of the action is in questions 4, 6 (if there's a covenant) and 8, plus change of control.",
+      trap: "Commenting on everything. A good comment picks the two or three points that actually move risk, and explains why."
+    }
+  ],
+  cards: [
+    { front: "Conditions precedent (CPs)", back: "Documents and facts required before the first drawing: corporate docs, resolutions, legal opinions, KYC, signed security, fees paid." },
+    { front: "Repeating representations", back: "Representations repeated on each utilisation request and on the first day of each interest period. If they become untrue, there is a misrepresentation." },
+    { front: "Majority Lenders", back: "Lenders holding typically 66⅔% of commitments. They decide waivers, most amendments and acceleration." },
+    { front: "RCF (Revolving Credit Facility)", back: "A facility that can be drawn, repaid and redrawn during its life. Each drawing is a \"loan\" with its own interest period." },
+    { front: "Clean-down", back: "Obligation to reduce the RCF to zero (or a set level) for X consecutive days each year, to show it isn't used as permanent debt." },
+    { front: "Tax gross-up", back: "If a payment to the bank suffers withholding tax, the borrower pays extra so the bank receives the agreed net amount." },
+    { front: "Increased costs", back: "Clause passing new regulatory costs of the bank to the borrower (e.g. higher capital requirements from a change in regulation)." },
+    { front: "Certain funds", back: "Period in an acquisition during which the bank can only refuse to fund for major defaults and major representations." },
+    { front: "Yank the bank", back: "Borrower's right to replace or repay a lender that refuses an amendment the others approved." },
+    { front: "Transfer certificate", back: "Standard LMA document to transfer a lender's position by novation; the agent signs it and the transfer takes effect." },
+    { front: "Commitment fee", back: "Fee on the undrawn part of the commitment (typically a % of the margin). Compensates the bank for reserving capital." },
+    { front: "Margin ratchet", back: "Margin that moves up or down with an indicator: leverage, rating or, in sustainable loans, ESG KPIs." },
+    { front: "Sacred rights", back: "Matters that need every lender's consent: payment dates, margin, amounts, currency, release of guarantees or security, voting thresholds." }
+  ],
+  quiz: [
+    { q: "Which decision normally requires the consent of ALL lenders?", options: ["Waiving a breach of the leverage covenant", "Extending the final maturity date", "Approving the accession of a new Guarantor", "Instructing the agent to accelerate the loans"], a: 1, why: "Maturity, margin and amount touch each bank's economics: they are All Lender matters. A covenant waiver is typically Majority Lenders." },
+    { q: "A repeating representation is repeated…", options: ["On the date the agreement is signed", "Each time a Compliance Certificate is delivered to the Agent", "On every Utilisation Request and Interest Period", "Whenever the Agent requests a written confirmation of them"], a: 2, why: "That's the standard LMA wording. It's why a false rep can surface only on the third drawing." },
+    { q: "Under Dutch law, transferring a lender's entire contractual position requires…", options: ["A notice to the borrower, as with a plain assignment", "A notarial deed, registered with the Kadaster like a mortgage", "The borrower's cooperation, given in advance in the agreement", "Consent of the Majority Lenders under the amendments clause"], a: 2, why: "Contractsoverneming requires the counterparty's cooperation. The facility agreement grants it in advance and it's executed with a transfer certificate." },
+    { q: "Which part of a term sheet is usually binding?", options: ["The margin, fees and repayment schedule, once both sides sign", "The financial covenants, if signed by the borrower", "Confidentiality, costs, exclusivity, governing law", "The whole term sheet, as a pre-contract"], a: 2, why: "The commercial terms don't bind; the \"procedural\" clauses do, so they're drafted as binding." },
+    { q: "An investment grade transport client asks to remove the RCF clean-down. What risk does that clause address?", options: ["Interest rate risk on the revolving loans", "The RCF being used as permanent debt", "Withholding tax on payments to the lenders", "The arrangers failing to syndicate the RCF"], a: 1, why: "The clean-down shows the RCF covers temporary needs. In IG it's often dropped; in leveraged it's more commonly requested." },
+    { q: "The increased costs clause protects the bank against…", options: ["A downgrade of the borrower's credit rating", "New regulatory costs of keeping the loan", "The borrower prepaying earlier than expected", "A negative reference rate reducing the yield"], a: 1, why: "It passes new costs arising from regulatory changes, such as higher capital requirements, to the borrower." },
+    { q: "You get a new term sheet. Which question adds the most value to your comment?", options: ["Is the margin above the bank's average for this sector?", "What deviates from the template or precedent, and why?", "Is the agreement governed by English or Dutch law?", "How many lenders will join the syndicate at closing?"], a: 1, why: "Knowing the template lets you spot what's unusual. Every deviation needs a reason and a price." }
+  ],
+  case: {
+    title: "First term sheet in Transport & Mobility",
+    intro: "An investment grade rail leasing client asks for a EUR 300m 5-year RCF. You get the client's draft term sheet to comment on before the call with the relationship manager.",
+    steps: [
+      { text: "The term sheet defines \"Permitted Security\" as \"any security customary for a company of this type\". What do you comment?", options: [
+        { t: "Accept it: \"customary\" is standard market wording for IG.", s: 0, fb: "\"Customary\" isn't measurable. There will be a fight in the agreement; better to pin it down now." },
+        { t: "Ask for a closed list of carve-outs plus a basket with a fixed cap.", s: 2, fb: "Exactly. A list of standard exceptions (existing security, liens by operation of law, bank netting, acquired assets) + a general basket with an amount." },
+        { t: "Ask for no exceptions at all, including liens arising by law.", s: 1, fb: "Most protective, but an IG client would never accept it and it costs you credibility in the negotiation." }
+      ]},
+      { text: "The client wants transfers to other banks to require its absolute consent. What do you propose?", options: [
+        { t: "Reasonable consent, deemed after 10 days, none in default.", s: 2, fb: "The typical IG balance: the client controls who its banks are, but can't block the bank's exit when the credit is in trouble." },
+        { t: "Accept absolute consent; the relationship matters more here.", s: 0, fb: "Leaves the bank with no exit if the credit deteriorates or it needs to free up capital." },
+        { t: "Ask for completely free transferability, with no consent at all.", s: 1, fb: "Good for the bank, but unrealistic with an IG client with negotiating power." }
+      ]},
+      { text: "There's no change of control clause. The RM says: \"it's IG, we don't need it\". How do you respond?", options: [
+        { t: "Agree: an IG borrower doesn't need change of control protection.", s: 0, fb: "Change of control protects against the borrower ending up with a sponsor who levers it up. It's standard even in IG." },
+        { t: "Propose an individual right for each lender to exit and be prepaid.", s: 2, fb: "That's the usual IG approach: not an Event of Default, but an individual exit right." }
+      ]}
+    ]
+  }
+},
+
+/* ------------------------------------------------------------------------ */
+{
+  id: "cov", route: "cl", num: "02", icon: "≥",
+  title: "Covenants and Events of Default",
+  subtitle: "The bank's control tools and when they kick in",
+  why: "This is what you'll analyse most in reviews: is the client compliant, how much headroom does it have, what happens if it isn't? It's also the language of LL, where you go later.",
+  lessons: [
+    {
+      title: "Three families of undertakings",
+      body: `<p><b>Information undertakings:</b> financial statements (audited annual, semi-annual/quarterly), a <b>compliance certificate</b> with the covenant calculations, additional information on request ("know your customer", budget).</p>
+<p><b>Financial covenants:</b> ratios the borrower must meet on each test date. Most common: <b>leverage</b> (Net Debt / EBITDA), <b>interest cover</b> (EBITDA / Net Finance Charges), <b>gearing</b> (debt / equity) and, in PF, the DSCR.</p>
+<p><b>General undertakings:</b> negative pledge, restrictions on disposals, mergers and change of business, pari passu, sanctions, compliance with laws, insurance.</p>`,
+      deal: "In IG it's common to have a single financial covenant (or none, with rating-based protection). In leveraged you'll see covenant-lite or \"springing\" covenants that are only tested if the RCF is drawn above a certain %.",
+      trap: "Analysing the ratio without reading the EBITDA adjustments: synergy add-backs, \"one-off\" costs, pro forma acquisitions. The 3.50x can really be 4.50x."
+    },
+    {
+      title: "Negative pledge and pari passu",
+      body: `<p><b>Negative pledge:</b> the borrower undertakes not to grant security to other creditors. The aim is that the bank (unsecured, typical in IG) doesn't end up behind others. It usually also covers <b>quasi-security</b>: sale & leaseback, recourse factoring, set-off arrangements that work as security.</p>
+<p>It always has <b>carve-outs</b>: disclosed existing security, liens by operation of law, netting in cash pooling, acquired assets with pre-existing security, and a general basket.</p>
+<p>Important: the negative pledge is <b>contractual</b>. If the borrower breaches it, the security granted to the third party <b>remains valid</b>; the bank only has an Event of Default.</p>
+<p><b>Pari passu:</b> the loan ranks at least equally in insolvency with all other unsecured and unsubordinated debt, except obligations mandatorily preferred by law.</p>`,
+      deal: "In transport, asset financing (trains, buses, aircraft) with a mortgage or lease is common: the \"asset financing\" carve-out of the negative pledge is where most negotiation happens.",
+      trap: "Believing pari passu means everyone gets paid at the same time and pro rata. It's about ranking in insolvency, not payment order while the borrower is healthy."
+    },
+    {
+      title: "Financial covenants: calculation and headroom",
+      body: `<p><b>Leverage = Net Debt / EBITDA</b> (last 12 months). Typical covenant: "not greater than 3.50x".</p>
+<p><b>Interest cover = EBITDA / Net Finance Charges</b>. Typical covenant: "not less than 4.00x".</p>
+<p><b>Headroom</b>: how much the client can deteriorate before breaching. For example: how far can EBITDA fall? Headroom = 1 − Net Debt / (Covenant × EBITDA).</p>
+<p><b>Equity cure</b>: shareholders inject capital to "cure" a breach. Negotiated limits: how many times, not in consecutive quarters, whether it adds to EBITDA (EBITDA cure) or reduces debt (debt cure). Common in leveraged, rare in IG.</p>`,
+      deal: "In CL reviews the bank usually wants reasonable headroom (for example 20–30% on the base case). If the bank case shows thin headroom, that goes into your analysis as a key risk.",
+      trap: "Forgetting the test happens on specific dates: a client can be at 4.0x mid-quarter and 3.4x at quarter-end if cash comes in just before the test."
+    },
+    {
+      title: "Events of Default and what the bank does",
+      body: `<p>Typical list: non-payment (short grace period for technical errors), breach of financial covenants, breach of other obligations (with a remedy period), misrepresentation, <b>cross-default</b>, insolvency and insolvency proceedings, cessation of business, illegality, audit qualification and, sometimes, <b>MAC</b>.</p>
+<p><b>Default vs Event of Default:</b> a Default includes events that become an Event of Default with the passage of time or the giving of notice. A <i>continuing</i> Default is already enough to block new drawings (<b>draw stop</b>).</p>
+<p>With a continuing Event of Default, the Majority Lenders can instruct the agent to <b>accelerate</b> (declare everything due), cancel commitments or enforce security. In practice acceleration is rare: a <b>waiver</b> or amendment is negotiated, and meanwhile a <b>reservation of rights letter</b> is sent so the bank doesn't tacitly waive its rights.</p>`,
+      deal: "<b>Cross-default</b> (any default on other debt above a threshold) vs <b>cross-acceleration</b> (only if that other debt was actually accelerated). An IG client will ask for cross-acceleration and high thresholds.",
+      trap: "Thinking MAC is a real tool. Banks almost never invoke it on its own: it's hard to prove and the litigation risk is high."
+    },
+    {
+      title: "Negative covenants, baskets and leakage",
+      body: `<p><b>Maintenance covenants</b> are tested on every test date, whatever the borrower does. <b>Incurrence covenants</b> are only tested when the borrower wants to do something: take on debt, pay a dividend, make an acquisition.</p>
+<p>The main <b>negative covenants</b> say what the borrower can't do without consent:</p>
+<ul><li><b>Debt incurrence:</b> no more borrowing beyond what's allowed.</li>
+<li><b>Restricted payments:</b> dividends, share buybacks, repaying shareholder loans.</li>
+<li><b>Investments, disposals and transactions with affiliates</b> (only at arm's length).</li></ul>
+<p>The exceptions are <b>baskets</b>, and they're where the negotiation happens:</p>
+<ul><li><b>Fixed:</b> a set amount (e.g. EUR 25m).</li>
+<li><b>Grower:</b> "the greater of EUR 25m and 10% of EBITDA", so it grows with the company.</li>
+<li><b>Ratio-based:</b> allowed as long as leverage stays below a level.</li>
+<li><b>Builder:</b> built up from retained profits over time.</li></ul>
+<p>Together they control <b>leakage</b>: value leaving the credit group (towards shareholders or entities that don't guarantee the debt).</p>`,
+      deal: "In investment grade you'll mostly see the negative pledge plus limits on disposals and mergers. In LL this is the main battleground, so learning it now makes your fourth rotation much easier.",
+      trap: "Reading each basket on its own. What matters is the total: several generous baskets together can let a lot of value leave the group."
+    }
+  ],
+  cards: [
+    { front: "Negative pledge", back: "Undertaking not to grant security to third parties, with carve-outs. A breach doesn't invalidate the third party's security: it triggers an Event of Default." },
+    { front: "Quasi-security", back: "Transactions that work as security without formally being so: sale & leaseback, recourse factoring, set-off arrangements. Usually caught by the negative pledge." },
+    { front: "Pari passu", back: "The loan ranks at least equally in insolvency with all other unsecured and unsubordinated debt, except preferences mandated by law." },
+    { front: "Cross-default vs cross-acceleration", back: "Cross-default: a default on other debt is enough. Cross-acceleration: only if that debt was accelerated. The second is more borrower-friendly." },
+    { front: "Compliance certificate", back: "Certificate signed by the CFO with the covenant calculations on each test date and confirmation that no Default is continuing." },
+    { front: "Equity cure", back: "Shareholder capital injection to cure a financial covenant breach, limited in number and frequency." },
+    { front: "Headroom", back: "Room before breaching a covenant. E.g. how far EBITDA can fall: 1 − Net Debt / (Covenant × EBITDA)." },
+    { front: "Reservation of rights letter", back: "Agent's letter stating the lenders know of the Default and don't waive their rights, even if they don't act yet." },
+    { front: "Draw stop", back: "If a Default is continuing, lenders aren't obliged to fund new drawings (generally except RCF rollover loans)." },
+    { front: "Material Adverse Change (MAC)", back: "Event of Default or representation about a material deterioration of the borrower. It exists, but is rarely invoked on its own because it's hard to prove." },
+    { front: "Change of control", back: "If control of the borrower changes, each lender can demand prepayment of its share (in IG) or it's an Event of Default (in other markets)." },
+    { front: "Springing covenant", back: "Covenant tested only if the RCF is drawn above a threshold. Typical of leveraged covenant-lite deals." },
+    { front: "Maintenance vs incurrence covenant", back: "Maintenance: tested on every test date. Incurrence: tested only when the borrower takes an action (new debt, dividend, acquisition)." },
+    { front: "Restricted payments", back: "Payments to shareholders: dividends, share buybacks, repayment of shareholder loans. Limited by negative covenants and baskets." },
+    { front: "Grower basket", back: "Basket set as \"the greater of\" a fixed amount and a % of EBITDA, so it grows with the company." },
+    { front: "Builder basket", back: "Basket that builds up over time from retained profits (and sometimes equity contributions)." },
+    { front: "Leakage", back: "Value leaving the credit group, towards shareholders or non-guarantor entities. Controlled by negative covenants and baskets." }
+  ],
+  quiz: [
+    { q: "The borrower breaches the negative pledge and grants a mortgage to another bank. What happens to that mortgage?", options: ["It is void, because it breaches the negative pledge clause", "It stays valid; the bank only has an Event of Default against the borrower", "It passes to the original bank by law", "It ranks behind the original bank's loan"], a: 1, why: "The negative pledge is a contractual obligation between borrower and bank; it doesn't affect third parties. The remedy is the Event of Default." },
+    { q: "Net Debt 700, EBITDA 200, maximum covenant 3.50x. Compliant?", options: ["Yes, with comfortable headroom above 20%", "Yes, exactly at the limit: 3.50x", "No: leverage is 4.00x, above the covenant", "Can't tell without the cash balance"], a: 1, why: "700 / 200 = 3.50x. Compliant (\"not greater than\"), but with zero headroom: any fall in EBITDA causes a breach." },
+    { q: "A continuing Default (not yet an Event of Default) allows the bank to…", options: ["Accelerate", "Enforce security", "Refuse new drawings", "Nothing"], a: 2, why: "The \"no Default continuing\" drawing condition is triggered by a Default. Acceleration requires an Event of Default." },
+    { q: "An IG client asks to replace cross-default with cross-acceleration. That means…", options: ["The bank gains broader protection", "Other debt must actually be accelerated first", "The threshold amount no longer applies to bank debt", "The clause now also catches defaults on trade payables"], a: 1, why: "Cross-acceleration is narrower: the borrower defaulting on other debt isn't enough, that creditor must have accelerated." },
+    { q: "Why does the agent send a reservation of rights letter?", options: ["To accelerate the loans formally", "So inaction isn't read as a waiver", "To charge the borrower a waiver fee", "Because the ECB requires it after a breach"], a: 1, why: "If the bank carries on as if nothing happened, the borrower could argue tacit waiver or estoppel. The letter prevents that." },
+    { q: "Which EBITDA adjustment should worry you most?", options: ["Excluding gains on asset disposals", "Uncapped add-backs for expected synergies", "Excluding unrealised FX differences", "Using rolling 12 months"], a: 1, why: "Projected synergies without a cap inflate EBITDA with something that doesn't exist yet. They're usually limited (cap as % of EBITDA, realisation period)." },
+    { q: "An incurrence covenant is tested…", options: ["Each quarter, like a maintenance covenant", "Only when the borrower takes an action", "Once, at the final maturity date of the facility", "After an Event of Default has occurred"], a: 1, why: "Unlike a maintenance covenant, it only applies when the borrower wants to do something." },
+    { q: "Dividend basket: \"the greater of EUR 20m and 10% of EBITDA\". EBITDA is EUR 300m. How much can be paid?", options: ["EUR 20m", "EUR 30m", "EUR 50m", "Nothing without consent"], a: 1, why: "10% × 300 = 30m, which is greater than 20m. That's how a grower basket grows with the company." }
+  ],
+  case: {
+    title: "The fleet that doesn't arrive",
+    intro: "A logistics client (RCF + term loan, 3.50x leverage covenant tested semi-annually) tells you that, because of delays in the delivery of electric trucks, December leverage will be 3.80x.",
+    steps: [
+      { text: "The test date is 6 weeks away. What do you do first?", options: [
+        { t: "Wait for the compliance certificate before doing anything at all.", s: 0, fb: "You lose the moment to negotiate from a comfortable position. Problems flagged early are easier to solve." },
+        { t: "Ask for a forecast and EBITDA bridge; prepare a waiver request.", s: 2, fb: "Right: understand whether it's temporary (delivery delay) or structural before deciding what to ask in return." },
+        { t: "Flag to credit that the loans should be accelerated now.", s: 0, fb: "Disproportionate: it's a temporary problem with a client who flagged it in time." }
+      ]},
+      { text: "The forecast confirms it's temporary: back to 3.20x in June. The client asks for a waiver. What do you ask in return?", options: [
+        { t: "Nothing in return: it's a good client and the issue is temporary.", s: 0, fb: "A waiver has capital cost and risk for the bank; giving it away sets a precedent." },
+        { t: "A fee, a temporary reset and monthly reporting.", s: 2, fb: "Proportionate: it prices the risk, keeps discipline and gives you visibility." },
+        { t: "A full security package over the group's main assets.", s: 1, fb: "Excessive for a temporary problem at an IG client; it can refinance with another bank." }
+      ]},
+      { text: "While the waiver is being negotiated, the client asks for a new RCF drawing to pay suppliers. It's January and the compliance certificate already showed 3.80x.", options: [
+        { t: "Fund it: it's working capital and the waiver is close to signing.", s: 0, fb: "With a continuing Event of Default, the utilisation condition isn't met for new money." },
+        { t: "Rollover loans probably yes; new money not before the waiver.", s: 2, fb: "Exactly. The LMA distinguishes rollover loans (refinancing a maturing loan) from new drawings." }
+      ]},
+      { text: "What majority do you need for the covenant waiver?", options: [
+        { t: "All Lenders, as it's a covenant", s: 0, fb: "It doesn't touch each bank's economics." },
+        { t: "Majority Lenders (typically 66⅔%)", s: 2, fb: "Right. And send a reservation of rights until it's signed." }
+      ]}
+    ]
+  }
+},
+
+/* ------------------------------------------------------------------------ */
+{
+  id: "nl", route: "cl", num: "03", icon: "⚖",
+  title: "Security and insolvency in the Netherlands",
+  subtitle: "Pandrecht, hypotheek, parallel debt, Faillissementswet and WHOA",
+  why: "This is what an Argentine lawyer doesn't bring and what sets you apart most in a local deal. In PF, the whole security package is Dutch law.",
+  lessons: [
+    {
+      title: "The system: closed rights and accessoriness",
+      body: `<p>Book 3 of the Dutch Civil Code (<b>BW</b>) has a closed system of security rights:</p>
+<ul><li><b>Pandrecht</b> (pledge): over movables, receivables, shares, rights.</li>
+<li><b>Hypotheek</b> (mortgage): over registered assets — real estate, and also <b>registered ships and aircraft</b>. Notarial deed and registration (art. 3:260 BW).</li></ul>
+<p>They are <b>accessory</b>: they follow the claim they secure and can only be held by the creditor of that claim. In a syndicated loan there are many creditors who change over time. Market solution: the <b>parallel debt</b>. The borrower undertakes to pay the <b>security agent</b> its own debt equal to what it owes all the banks; the security is granted to the agent for that parallel debt.</p>`,
+      deal: "In Transport & Mobility, a mortgage over registered ships or aircraft is the classic asset finance security. Your IG clients probably have no security, but it shows up in the negative pledge carve-outs.",
+      trap: "Thinking of the Argentine registered pledge: in NL a non-possessory pledge over receivables is created by notarial deed or a private deed registered with the tax authority, not in a searchable public register."
+    },
+    {
+      title: "Pledge over receivables: disclosed and undisclosed",
+      body: `<p><b>Disclosed pledge</b> (openbaar pandrecht, art. 3:236 BW): the debtor of the receivable (your client's customer) is notified. From then on, it can only validly pay the bank.</p>
+<p><b>Undisclosed pledge</b> (stil pandrecht, art. 3:239 BW): no notification. Created by notarial deed or a <b>registered private deed</b> (geregistreerde onderhandse akte). Key limitation: only over <b>existing</b> receivables or those arising directly from an <b>existing legal relationship</b>.</p>
+<p>Practical consequence: banks have <b>lists of receivables</b> (verpandingslijsten) registered periodically to capture new receivables.</p>
+<p>To collect, the pledgee must notify the debtors (art. 3:246 BW). The agreement allows this upon default or a well-founded fear of default.</p>`,
+      deal: "This is exactly what you saw in VCF with receivables: the undisclosed pledge is the backbone of Dutch asset-based lending.",
+      trap: "Believing an undisclosed pledge automatically covers all future receivables. If the legal relationship didn't exist yet at registration, that receivable isn't pledged."
+    },
+    {
+      title: "Shares, accounts and movables",
+      body: `<p><b>Pledge over shares in a BV:</b> notarial deed (art. 2:198 BW). Voting rights can pass to the pledgee if the articles allow it; in practice, only after an Event of Default.</p>
+<p><b>Bank accounts:</b> what's pledged is the account holder's claim against the account bank. Watch out: the account bank usually has its own pledge and right of set-off under its general terms, with priority. So you ask for a <b>waiver</b> or subordination from that bank.</p>
+<p><b>Movables and inventory:</b> non-possessory (undisclosed) pledge (art. 3:237 BW). Risk: the tax authority's <b>bodemvoorrecht</b> (art. 22 Invorderingswet 1990). The Belastingdienst can recover taxes from "bodemzaken" (goods on the debtor's premises) even if they're subject to an undisclosed pledge.</p>`,
+      deal: "In PF, the pledge over the SPV's shares is central: it lets the bank take control of the whole project instead of liquidating assets one by one.",
+      trap: "Forgetting the account bank's set-off: your pledge can be worth nothing if that bank sets off first."
+    },
+    {
+      title: "Bankruptcy, suspension of payments and WHOA",
+      body: `<p><b>Faillissement</b> (bankruptcy): a <i>curator</i> (trustee) administers the estate. A creditor with a pledge or mortgage is a <b>separatist</b> (art. 57 Fw): it can enforce as if there were no bankruptcy, but:</p>
+<ul><li>the court can order a <b>cooling-off period</b> (afkoelingsperiode) of up to 2 months, extendable by 2 more (art. 63a Fw);</li>
+<li>the curator can set a reasonable deadline to enforce (art. 58 Fw); otherwise the curator enforces.</li></ul>
+<p><b>Actio pauliana</b> (art. 3:45 BW, arts. 42–47 Fw): the curator can avoid acts that prejudiced creditors. For example, security granted without a prior obligation shortly before bankruptcy.</p>
+<p><b>Surseance van betaling:</b> suspension of payments; it doesn't bind secured creditors.</p>
+<p><b>WHOA</b> (since 1 January 2021): out-of-court restructuring plan, with classes of creditors (including secured ones) and court confirmation (homologatie). It allows <b>cross-class cram-down</b> (imposing the plan on a dissenting class) if the best-interest test and priority rules are met. It limits <b>ipso facto clauses</b>: a counterparty can't terminate just because a WHOA procedure started.</p>`,
+      deal: "The WHOA changed the secured bank's bargaining power: it can no longer stay outside a restructuring. Restructuring teams use it both as a tool and as a threat.",
+      trap: "Thinking that as a separatist the bank can enforce whenever it wants. The cooling-off period and the curator's deadline can delay things for months."
+    }
+  ],
+  cards: [
+    { front: "Parallel debt", back: "The borrower's own debt to the security agent, equal to what it owes all the banks. Allows a single security right in favour of the agent despite accessoriness." },
+    { front: "Stil pandrecht (art. 3:239 BW)", back: "Undisclosed pledge over receivables. Notarial deed or registered private deed. Only existing receivables or those from existing legal relationships." },
+    { front: "Openbaar pandrecht", back: "Pledge over receivables disclosed to the debtor of the receivable. After notification, it can only validly pay the pledgee." },
+    { front: "Hypotheek", back: "Security over registered assets: real estate, registered ships and aircraft. Notarial deed plus registration." },
+    { front: "Separatist (art. 57 Fw)", back: "Creditor with a pledge or mortgage who can enforce in bankruptcy as if there were none, subject to cooling-off and the curator's deadline." },
+    { front: "Afkoelingsperiode (art. 63a Fw)", back: "Court-ordered cooling-off period: up to 2 months, extendable by 2, during which creditors can't enforce without permission." },
+    { front: "Bodemvoorrecht", back: "The tax authority's right to recover taxes from goods on the debtor's premises, even if subject to an undisclosed pledge." },
+    { front: "Actio pauliana", back: "Action to avoid acts prejudicial to creditors (arts. 3:45 BW and 42 Fw). A risk for security granted without prior obligation shortly before bankruptcy." },
+    { front: "WHOA", back: "Dutch out-of-court restructuring scheme with court confirmation (since 2021). Classes, cross-class cram-down, limits on ipso facto clauses." },
+    { front: "Curator", back: "Bankruptcy trustee. Administers and liquidates the estate; can set separatists a deadline to enforce." },
+    { front: "Verpandingslijst", back: "Periodic list of receivables the borrower registers so new receivables are caught by the undisclosed pledge." },
+    { front: "Share pledge in a BV (art. 2:198 BW)", back: "Requires a notarial deed. Voting rights can pass to the pledgee if the articles allow it, usually after an Event of Default." }
+  ],
+  quiz: [
+    { q: "Why is parallel debt used in the Netherlands?", options: ["To reduce withholding tax on interest", "Because security rights must be held by the creditor of the claim", "Because the ECB requires one security holder per syndicate", "To subordinate the shareholders to the lenders"], a: 1, why: "With many banks that change over time, it's convenient for a single agent to hold the security. The parallel debt gives that agent its own claim." },
+    { q: "An undisclosed pledge registered in March: does it cover a receivable from a new contract signed in May?", options: ["Yes, it extends to receivables arising later on", "No, only with a new registered list", "Yes, as long as the amount stays below the cap", "Only after the debtor has been notified of it"], a: 1, why: "Art. 3:239 BW requires the receivable to exist or arise directly from an existing relationship when the pledge is created." },
+    { q: "A mortgage over an aircraft registered in NL: possible?", options: ["No, aircraft are movables and need a pledge", "Yes, registered aircraft can carry a hypotheek", "Only under English law security documents", "Yes, if the aircraft stays in the Netherlands"], a: 1, why: "Registered assets, including registered ships and aircraft, are encumbered with a hypotheek." },
+    { q: "In the borrower's bankruptcy, the bank with a pledge over inventory…", options: ["It enforces freely, exactly as if there were no bankruptcy", "Separatist, subject to cooling-off and tax claims", "It is paid after the unsecured creditors", "It loses the pledge as soon as bankruptcy is opened"], a: 1, why: "It's a separatist (art. 57 Fw), but with significant practical limits." },
+    { q: "What does the WHOA allow that used to be very difficult?", options: ["Enforcing security without going to court first", "Binding dissenting secured creditors to a plan", "Voiding mortgages granted in the year before filing", "Replacing the curator in a bankruptcy"], a: 1, why: "Cross-class cram-down with court confirmation also reaches secured creditors." },
+    { q: "You take a pledge over the client's accounts at another bank. What other document do you ask for?", options: ["A waiver of the account bank's set-off and pledge", "A tax opinion confirming the pledge is free of duty", "Registration of the pledge in the Kadaster register", "A notice to the borrower's customers"], a: 0, why: "The account bank usually has a pledge and set-off with priority under its general terms." }
+  ],
+  case: {
+    title: "The client files for bankruptcy",
+    intro: "A mid-sized client with a term loan from the bank, secured by an undisclosed pledge over receivables (lists registered monthly), a pledge over inventory and a pledge over the shares of the operating subsidiary, is declared bankrupt.",
+    steps: [
+      { text: "Day one. What do you do with the pledge over receivables?", options: [
+        { t: "Notify the debtors, so they pay the bank directly from now on.", s: 2, fb: "Right: with notification it becomes disclosed and debtors can only validly pay the bank (art. 3:246 BW)." },
+        { t: "Let the curator collect, then claim from the estate.", s: 0, fb: "Exposes you to the collections entering the estate and to later disputes." }
+      ]},
+      { text: "A large receivable comes from a contract signed after the last registered list. Is it pledged?", options: [
+        { t: "Yes: the pledge deed covers all of the client's receivables.", s: 0, fb: "No: it didn't exist or arise from an existing legal relationship at registration." },
+        { t: "Probably not; the curator will claim it for the estate.", s: 2, fb: "Right. That's why the frequency of list registration matters." }
+      ]},
+      { text: "The court orders a 2-month cooling-off period. The inventory is in the debtor's warehouse and there are unpaid taxes.", options: [
+        { t: "The inventory belongs to the bank; sell it fast.", s: 0, fb: "Watch out for the bodemvoorrecht: the tax authority can recover from bodemzaken under an undisclosed pledge." },
+        { t: "Factor in the tax claim; agree a sale with the curator.", s: 2, fb: "Right. Negotiating with the curator (and the estate's fee) is standard practice." }
+      ]}
+    ]
+  }
+},
+
+/* ------------------------------------------------------------------------ */
+{
+  id: "grp", route: "cl", num: "04", icon: "⇅",
+  title: "Groups, subordination and intercreditor",
+  subtitle: "Where the money sits in the group and who gets paid first",
+  why: "The topics you've already flagged (structural subordination, ring-fencing) are the bridge between CL, PF and LL.",
+  lessons: [
+    {
+      title: "Structural subordination and ring-fencing",
+      body: `<p>If you lend to the <b>holding company</b> but the assets and cash sit in the <b>operating companies</b>, in an insolvency the opcos' creditors get paid first. The bank only receives what's left, through the shares. That's <b>structural subordination</b>.</p>
+<p>Solutions: lend directly to the opco, require <b>upstream guarantees</b> from material subsidiaries (guarantor coverage: % of EBITDA or assets), or limit debt at subsidiary level (<b>priority debt covenant</b>).</p>
+<p><b>Ring-fencing:</b> isolating a subsidiary (regulated, or a project SPV) so its assets and cash flows aren't contaminated by the rest of the group. It restricts dividends, intra-group loans and upstream guarantees. For the subsidiary's lender it's protection; for the holding's lender it's aggravated structural subordination.</p>`,
+      deal: "In PF this is the base design: the SPV is ring-fenced and the bank lends there. In LL you'll see Holdco/Midco/Bidco/Opco chains, and the question is always at which level your debt sits.",
+      trap: "Looking at consolidated leverage and forgetting where the debt sits. A consolidated 3.0x can be much worse at holding level."
+    },
+    {
+      title: "Contractual subordination and intercreditor",
+      body: `<p>Subordination can also be agreed. An <b>intercreditor agreement</b> (ICA) regulates:</p>
+<ul><li><b>Ranking</b> of debt and security (senior, junior/second lien, mezzanine, shareholder loans).</li>
+<li><b>Payment blockage:</b> the junior isn't paid if there's a senior default.</li>
+<li><b>Turnover:</b> anything the junior receives in breach is handed to the senior.</li>
+<li><b>Standstill:</b> the junior can't enforce for a period.</li>
+<li><b>Release provisions:</b> on enforcement, the senior can release the junior's security to sell the group "clean".</li></ul>
+<p>Under Dutch law, a claim agreed to be subordinated ranks behind in bankruptcy (art. 3:277(2) BW). Shareholder loans are subordinated through an <b>achterstellingsovereenkomst</b> (subordination agreement).</p>`,
+      deal: "In PF, sponsors' loans to the SPV (shareholder loans) are always subordinated and only paid from the distributions step of the waterfall.",
+      trap: "Thinking a shareholder loan is automatically \"quasi-equity\". Without documented subordination, it competes with the bank in bankruptcy."
+    },
+    {
+      title: "Intra-group guarantees and corporate benefit",
+      body: `<p>A subsidiary guaranteeing its parent's debt (<b>upstream</b>) or a sister company's (<b>cross-stream</b>) must have its own benefit.</p>
+<p>In NL, art. 2:7 BW allows acts outside the corporate object (<i>doeloverschrijding</i>) to be annulled if the counterparty knew or should have known. Looking at the wording of the object isn't enough: the company's interest counts. Mitigants: a board resolution explaining the benefit, shareholder approval, a broad corporate object.</p>
+<p><b>Financial assistance:</b> for the BV, the prohibition was abolished in 2012 (Flex-BV Act). For the NV, art. 2:98c BW still applies, with restrictions.</p>
+<p>In other jurisdictions (e.g. Germany), <b>guarantee limitation language</b> is used because of capital maintenance rules.</p>`,
+      deal: "Guarantee vs indemnity: the Dutch <b>borgtocht</b> (art. 7:850 BW) is accessory and the guarantor can raise the debtor's defences. Banks prefer independent guarantees or broad waivers of those defences.",
+      trap: "Assuming all subsidiaries' guarantees are worth the same. A foreign subsidiary may have legal limits that reduce its guarantee to almost nothing."
+    }
+  ],
+  cards: [
+    { front: "Structural subordination", back: "Holding company creditors are paid after opco creditors, because the assets sit in the opcos and the holding only owns shares." },
+    { front: "Ring-fencing", back: "Isolating a subsidiary or SPV: restrictions on dividends, intra-group loans and guarantees, to protect its assets and cash flows." },
+    { front: "Upstream guarantee", back: "A subsidiary's guarantee of its parent's debt. Mitigates structural subordination; requires corporate benefit." },
+    { front: "Guarantor coverage", back: "% of group EBITDA, assets or revenue represented by the guarantors. Typical leveraged covenant: 80% or more." },
+    { front: "Intercreditor agreement", back: "Agreement between creditor classes: ranking, payment blockage, turnover, standstill, release provisions." },
+    { front: "Turnover", back: "Obligation of the junior creditor to hand over to the senior anything received in breach of the ranking." },
+    { front: "Standstill period", back: "Period during which the junior can't enforce after a default, to let the senior act." },
+    { front: "Doeloverschrijding (art. 2:7 BW)", back: "Act outside the corporate object. Voidable if the counterparty knew or should have known. Key for intra-group guarantees." },
+    { front: "Financial assistance (NL)", back: "Prohibition abolished for the BV in 2012 (Flex-BV). For the NV, art. 2:98c BW still applies with restrictions." },
+    { front: "Borgtocht", back: "Suretyship under the BW (art. 7:850 ff.): accessory; the guarantor can raise the debtor's defences unless waived." }
+  ],
+  quiz: [
+    { q: "You lend to a holding company with no assets of its own; the bank debt is at the opcos. What do you ask for first?", options: ["A higher margin to price the extra structural risk", "Upstream guarantees or a priority debt cap", "A MAC clause triggered by opco losses", "An annual clean-down of the holding company's RCF"], a: 1, why: "They directly address structural subordination." },
+    { q: "A turnover clause means…", options: ["The senior pays the junior any surplus", "Anything the junior recovers in breach of the ranking goes to the senior", "The facility agent role rotates among the lenders each year", "The RCF is renewed when it matures"], a: 1, why: "It's the mechanism that makes contractual subordination effective." },
+    { q: "A Dutch BV guarantees a loan to finance the purchase of its own shares. Today…", options: ["It's prohibited as financial assistance under Dutch law", "Allowed since 2012, subject to directors' duties", "It needs prior approval from the ECB", "Only an NV may give a guarantee of that kind under Dutch law"], a: 1, why: "The Flex-BV Act abolished the prohibition for the BV; the NV still has art. 2:98c BW." },
+    { q: "In PF, why does the bank want the SPV ring-fenced?", options: ["To reduce the tax paid by the project", "So project cash can't answer for sponsor debts", "To allow higher leverage at the sponsor's holding level", "To avoid registering the security over land with the Kadaster"], a: 1, why: "The loan depends solely on the project: it must be isolated from sponsor risk." },
+    { q: "A shareholder loan without a subordination agreement, in the company's bankruptcy…", options: ["It is paid after the other creditors by law", "It competes with the bank as an ordinary claim", "It converts into equity on the bankruptcy date", "It is void because it's a related-party loan"], a: 1, why: "Without an agreement (art. 3:277(2) BW), it's an ordinary claim." }
+  ]
+},
+
+/* ------------------------------------------------------------------------ */
+{
+  id: "reg", route: "cl", num: "05", icon: "◎",
+  title: "Regulation: why the bank thinks the way it does",
+  subtitle: "Capital, concentration, IFRS 9, forbearance and supervision",
+  why: "Explains where credit and risk requests come from: why security improves pricing, why a waiver can be forbearance, why there are limits per client.",
+  lessons: [
+    {
+      title: "Capital: CRR, RWA and the internal rating",
+      body: `<p>The <b>CRR</b> (regulation) and the <b>CRD</b> (directive) implement Basel in the EU. Each loan consumes capital according to its <b>RWA</b> (risk-weighted assets).</p>
+<p>An <b>IRB</b> bank uses its own models: <b>PD</b> (probability of default — where the internal rating scale comes from), <b>LGD</b> (loss given default) and <b>EAD</b> (exposure at default).</p>
+<p>That's why security and covenants matter: they lower LGD and PD, so they lower capital consumption and improve the deal's return on capital.</p>
+<p><b>CRR3</b> ("final" Basel III) applies from 1 January 2025. It introduces the <b>output floor</b>: RWA from internal models can't fall below a % of standardised RWA. It starts at 50% and rises gradually to 72.5% in 2030.</p>`,
+      deal: "When a deal's pricing \"doesn't work\", the problem is often capital: a shorter tenor, security or a better asset class changes the return more than a few basis points of margin.",
+      trap: "Thinking the margin is the only price of credit. Fees and capital consumption weigh just as much in the decision."
+    },
+    {
+      title: "Large exposures and concentration",
+      body: `<p>The CRR limits exposure to a client or <b>group of connected clients</b> to <b>25% of the bank's Tier 1</b> (after eligible mitigants).</p>
+<p>"Connected" can mean control (same group) or economic dependency (if one fails, so does the other).</p>
+<p>Banks also have stricter internal limits by client, sector and country. That's why a bank sometimes wants a smaller share of a syndicated loan even if the deal is good: it's <b>hold appetite</b>, not a credit problem.</p>`,
+      deal: "In PF, several projects of the same sponsor can count as a connected group depending on the structure and economic dependency.",
+      trap: "Confusing \"no appetite\" with \"bad credit\". Often it's concentration."
+    },
+    {
+      title: "IFRS 9, forbearance and NPE",
+      body: `<p><b>IFRS 9</b> provisions on expected credit loss (ECL):</p>
+<ul><li><b>Stage 1</b>: 12-month provision.</li>
+<li><b>Stage 2</b>: significant increase in credit risk (SICR) → lifetime provision.</li>
+<li><b>Stage 3</b>: credit-impaired.</li></ul>
+<p><b>Forbearance</b> (EBA definition): a <b>concession</b> to a borrower <b>in financial difficulty</b>. A waiver or covenant reset for a borrower in trouble can be forbearance, with classification and monitoring consequences.</p>
+<p><b>Non-performing exposure (NPE):</b> more than 90 days past due or <i>unlikely to pay</i>. That's usually when the restructuring team comes in (the bank's restructuring team).</p>`,
+      deal: "In your fleet case: if the client isn't in financial difficulty (a temporary delivery problem), the waiver wouldn't necessarily be forbearance. It's a distinction you'll have to justify in writing.",
+      trap: "Treating every waiver as forbearance, or the opposite. The key is the two conditions: concession and financial difficulty."
+    },
+    {
+      title: "Supervision and resolution",
+      body: `<p>Significant eurozone banks, such as the large Dutch banks, are directly supervised by the <b>ECB</b> in the <b>SSM</b> (Single Supervisory Mechanism), together with DNB. The <b>AFM</b> supervises conduct. The local law is the <b>Wft</b> (Wet op het financieel toezicht).</p>
+<p><b>BRRD / SRM:</b> if a bank fails, it's resolved through <b>bail-in</b>: shareholders and creditors take losses in order, not the State. Banks must hold <b>MREL</b> (liabilities that can absorb losses).</p>
+<p>Under art. 55 BRRD, contracts governed by the law of a non-EU country include a <b>contractual recognition of bail-in</b> clause. The LMA has a standard clause.</p>`,
+      deal: "If you see a bail-in clause in an English-law facility agreement, now you know why: after Brexit, the UK is a \"third country\" for the BRRD.",
+      trap: "Thinking banking regulation is \"a compliance thing\". It drives the pricing, appetite and structure of every loan."
+    }
+  ],
+  cards: [
+    { front: "RWA", back: "Risk-weighted assets: exposure weighted by risk, on which minimum capital is calculated." },
+    { front: "PD / LGD / EAD", back: "Probability of default, loss given default and exposure at default. Inputs to IRB models." },
+    { front: "Output floor", back: "CRR3 floor: RWA from internal models can't fall below a % of standardised RWA. 50% in 2025, rising to 72.5% in 2030." },
+    { front: "Large exposures limit", back: "Maximum 25% of Tier 1 to a client or group of connected clients." },
+    { front: "IFRS 9 stages", back: "Stage 1: 12-month ECL. Stage 2: significant increase in risk, lifetime ECL. Stage 3: credit-impaired." },
+    { front: "Forbearance", back: "A concession to a borrower in financial difficulty (EBA). Both conditions are required." },
+    { front: "NPE", back: "Non-performing exposure: more than 90 days past due or unlikely to pay." },
+    { front: "SSM", back: "Single Supervisory Mechanism: direct ECB supervision of significant banks, together with national authorities." },
+    { front: "Bail-in", back: "Resolution tool: losses are absorbed by the bank's equity and debt, in order of priority." },
+    { front: "Contractual recognition of bail-in", back: "Clause (art. 55 BRRD) in contracts governed by third-country law, so the bail-in is effective." }
+  ],
+  quiz: [
+    { q: "Why does security improve the deal economics for an IRB bank?", options: ["Because it raises the margin the bank can charge", "Because it lowers LGD, and so RWA and capital", "Because it removes the borrower's credit risk", "Because it improves the client's internal rating"], a: 1, why: "Lower LGD → lower RWA → less capital → better return on capital." },
+    { q: "The CRR large exposures limit:", options: ["10% of total capital", "25% of Tier 1", "50% of CET1", "There's no regulatory limit"], a: 1, why: "25% of Tier 1, to a client or group of connected clients." },
+    { q: "A covenant reset for a client with temporary delivery problems but no financial difficulty…", options: ["It's always forbearance, since any waiver is a concession", "Not necessarily: there's no financial difficulty", "It becomes a non-performing exposure by definition", "It moves the loan to IFRS 9 Stage 3"], a: 1, why: "The EBA definition requires concession + financial difficulty." },
+    { q: "The CRR3 output floor reaches in 2030…", options: ["50%", "62.5%", "72.5%", "100%"], a: 2, why: "Phased in from 50% in 2025 to 72.5% in 2030." },
+    { q: "Who directly supervises the solvency of a large Dutch bank?", options: ["The AFM, as conduct supervisor", "The ECB, within the SSM", "The European Commission directly", "The Dutch Ministry of Finance"], a: 1, why: "Large Dutch banks are significant banks: direct ECB supervision within the SSM." }
+  ]
+},
+
+/* ------------------------------------------------------------------------ */
+{
+  id: "pf1", route: "pf", num: "06", icon: "◇",
+  title: "Project Finance: the logic",
+  subtitle: "SPV, risks and project contracts",
+  why: "Your next rotation: renewables, batteries and data centres. This is where your legal background counts more than in any other team.",
+  lessons: [
+    {
+      title: "What Project Finance is",
+      body: `<p>The loan goes to an <b>SPV</b> (special purpose vehicle) created only for the project. Repayment depends on the <b>project's future cash flows</b>, not on the sponsor's balance sheet.</p>
+<p><b>Non-recourse</b> (no recourse to the sponsor) or, more commonly, <b>limited recourse</b>: the sponsor is liable to a limited extent, e.g. during construction or for cost overruns.</p>
+<p>The difference with Corporate Lending: in CL you analyse a company with a track record and diversification; in PF you analyse <b>a single asset</b>, often not yet built, and a web of contracts that allocates the risks.</p>
+<p>That's why debt is high (in renewables with contracted revenues it can be 70–85% of project cost) and tenors are long: the contracts are what support the loan.</p>`,
+      deal: "PF deals typically take 3 to 12 months to originate and are held for 7 to 10 years. That long hold is why the bank cares so much about the contracts: it will live with them for a decade.",
+      trap: "Analysing a PF project like a corporate: historical ratios, diversification. There's no history: there's a financial model and contracts."
+    },
+    {
+      title: "The risk matrix",
+      body: `<p>Core principle: each risk is allocated to <b>the party best able to manage it</b>.</p>
+<ul><li><b>Construction and completion:</b> cost overruns, delays → EPC contractor and sponsor.</li>
+<li><b>Operations:</b> availability, maintenance → operator (O&M).</li>
+<li><b>Revenue / market:</b> price and volume → offtaker (PPA), subsidy (in NL, <b>SDE++</b>) or the project itself if merchant.</li>
+<li><b>Resource:</b> wind or sun. <b>P50</b> (50% probability of being exceeded) and <b>P90</b> (90%) scenarios are used. The bank sizes on P90 or one-year P99.</li>
+<li><b>Counterparty:</b> creditworthiness of the offtaker and contractor.</li>
+<li><b>Interest rate:</b> hedging swaps. <b>Regulatory/political</b>: changes in subsidies, permits.</li></ul>`,
+      deal: "Batteries (BESS): often no fixed-price contract; revenues combine several markets (revenue stacking). So tolling agreements or floors are sought, and the bank applies more cover to the merchant portion.",
+      trap: "Sizing debt on P50. The bank lends on a conservative case; P50 is usually the sponsor case."
+    },
+    {
+      title: "Project contracts",
+      body: `<p><b>EPC</b> (Engineering, Procurement, Construction), ideally <b>LSTK</b> (lump-sum turnkey): fixed price, date certain, single point of responsibility. Protections: <b>delay LDs</b> (liquidated damages for delay, which should cover debt service), <b>performance LDs</b> (if the plant underperforms), with caps, and bank guarantees from the contractor.</p>
+<p><b>O&M:</b> operation and maintenance, with availability guarantees.</p>
+<p><b>Offtake / PPA:</b> power purchase agreement, physical or financial. What matters: tenor, price, buyer creditworthiness and termination events.</p>
+<p><b>Land rights:</b> in NL, wind farms usually use an <b>opstalrecht</b> (right of superficies, art. 5:101 BW) so the turbines don't become the landowner's property by accession. That opstalrecht is mortgaged.</p>
+<p><b>Grid connection</b> (in NL, a real bottleneck because of grid congestion).</p>`,
+      deal: "Data centres: the key is the contract with the customer (often a hyperscaler) and the availability of power and grid connection.",
+      trap: "Accepting delay LDs capped at less than several months of debt service. If the project is late, who pays the interest?"
+    },
+    {
+      title: "Security package and direct agreements",
+      body: `<p>In PF the bank takes <b>everything</b>: pledge over the SPV's shares, accounts, receivables, rights under the project contracts, insurances, and a mortgage over the opstalrecht or the real estate.</p>
+<p>The goal isn't to liquidate assets (a used turbine is worth little), but to <b>take control</b> of the project and keep it running.</p>
+<p>That's what <b>direct agreements</b> with key counterparties (EPC, O&M, offtaker) are for: if the SPV defaults, the counterparty notifies the bank and gives it a <b>step-in</b> period to replace the SPV or appoint someone else, before terminating.</p>`,
+      deal: "Your legal background is a direct advantage here: checking whether the direct agreements give enough cure periods and whether step-in actually works.",
+      trap: "Assuming the counterparty can't terminate. Without a direct agreement, a project contract can fall away before the bank can act."
+    }
+  ],
+  cards: [
+    { front: "SPV", back: "Special purpose vehicle created only for the project, ring-fenced, with no other business or debt." },
+    { front: "Limited recourse", back: "The sponsor is liable to a limited extent (construction, overruns, contingent equity); afterwards the bank relies only on the project." },
+    { front: "EPC / LSTK", back: "Turnkey construction contract at a fixed price and date certain, with a single point of responsibility." },
+    { front: "Delay LDs", back: "Pre-agreed damages for contractor delay. Should cover at least the debt service for the period." },
+    { front: "Performance LDs", back: "Damages if the plant doesn't reach the guaranteed performance." },
+    { front: "PPA", back: "Power Purchase Agreement: energy sale contract (physical or financial) that gives revenue visibility." },
+    { front: "P50 / P90", back: "Production scenarios: P50 is exceeded with 50% probability; P90 with 90%. The bank sizes on conservative cases." },
+    { front: "SDE++", back: "Dutch subsidy scheme for renewable energy production and CO₂ reduction." },
+    { front: "Opstalrecht", back: "Right of superficies (art. 5:101 BW). Prevents turbines passing to the landowner; mortgaged in favour of the bank." },
+    { front: "Direct agreement", back: "Contract between the bank and a project counterparty: notice of SPV default, cure period and step-in right." },
+    { front: "Step-in rights", back: "The bank's right to step in and replace the SPV (or appoint someone) in a project contract before it's terminated." },
+    { front: "Revenue stacking", back: "In batteries: combining revenues from several markets (arbitrage, grid services, capacity). More volatile than a PPA." }
+  ],
+  quiz: [
+    { q: "What's the main goal of the security package in PF?", options: ["To sell the turbines and other assets one by one", "To take control and keep the project running", "To reduce the project's tax bill", "To satisfy the AFM's conduct rules for project lending"], a: 1, why: "The value is in the running project, not in individual assets." },
+    { q: "In a Dutch wind farm, what is the opstalrecht for?", options: ["To qualify for the SDE++ subsidy on the project's output", "To keep turbines from passing to the landowner", "To secure the grid connection", "To register the PPA with the grid operator and the Kadaster"], a: 1, why: "The right of superficies separates ownership of the turbines from ownership of the land." },
+    { q: "The bank sizes the debt of a solar park on…", options: ["The P50 case, as the most likely outcome", "A conservative case, such as P90", "The sponsor's base case, after due diligence", "The average of the last five years' output"], a: 1, why: "The debt must be repaid even in bad years." },
+    { q: "What does a direct agreement protect?", options: ["The project against interest rate movements", "The lenders' chance to cure and step in", "The sponsor's rating during construction", "The subsidy if the project changes hands"], a: 1, why: "It gives the bank time to save the contract." },
+    { q: "If delay LDs are capped low and construction is 6 months late…", options: ["Nothing, because the EPC contractor carries all delay risk", "The SPV may lack cash for interest, unless the sponsor supports it", "The bank is paid anyway through the PPA", "The EPC contractor must pay the interest"], a: 1, why: "Without revenues or sufficient LDs, debt service is uncovered." },
+    { q: "A BESS without a fixed-price contract is…", options: ["Riskier, because merchant revenues are volatile", "As safe as a wind farm with a long-term PPA", "Low-risk, because batteries have no fuel or resource risk", "Not financeable with bank debt"], a: 0, why: "It can be financed, but with more cover, floors or tolling and lower leverage." }
+  ],
+  case: {
+    title: "Solar park running late",
+    intro: "An SPV is building an 80 MW solar park in Groningen with an LSTK EPC, a 10-year PPA with a utility and a loan from the bank. Four months before the scheduled COD, the contractor announces a 5-month delay because panels are held up in customs.",
+    steps: [
+      { text: "What do you check first?", options: [
+        { t: "The PPA: whether the delay lets the offtaker terminate the contract.", s: 2, fb: "Key: if the PPA falls away, the pillar of the loan falls. You also check whether the delay LDs cover debt service." },
+        { t: "The loan margin and whether it can be repriced.", s: 0, fb: "Not the urgent issue." },
+        { t: "The sponsor's rating and its other construction projects.", s: 1, fb: "Relevant if there's sponsor support, but first you need to see which contracts are at risk." }
+      ]},
+      { text: "The delay LDs cover 3 of the 5 months of interest. How is the rest covered?", options: [
+        { t: "Draw on the DSRA to pay the missing interest.", s: 1, fb: "During construction, the DSRA is often not yet funded. Check when it's funded." },
+        { t: "Sponsor support or a contingency facility, as documented.", s: 2, fb: "Right: that's exactly what support during construction is negotiated for." },
+        { t: "Capitalise the unpaid interest into the loan without asking the lenders.", s: 0, fb: "That would require an amendment and lender approval." }
+      ]},
+      { text: "The sponsor asks to extend the PPA longstop date and the loan's completion date. What do you do?", options: [
+        { t: "Agree only if the PPA is extended too and the LTA confirms.", s: 2, fb: "Right: the dates must be aligned across all contracts and validated by the LTA." },
+        { t: "Agree straight away: a short extension costs the bank nothing at all.", s: 0, fb: "If the PPA isn't extended, the bank is exposed." }
+      ]}
+    ]
+  }
+},
+
+/* ------------------------------------------------------------------------ */
+{
+  id: "pf2", route: "pf", num: "07", icon: "∑",
+  title: "Project Finance: numbers and clauses",
+  subtitle: "CFADS, waterfall, DSCR, LLCR, reserves and lock-up",
+  why: "You were told PF involves a lot of modelling. These are the metrics you'll calculate and negotiate every day.",
+  lessons: [
+    {
+      title: "CFADS and the waterfall",
+      body: `<p><b>CFADS</b> (cash flow available for debt service) = revenues − operating costs − taxes − maintenance capex ± working capital.</p>
+<p>The <b>waterfall</b> sets the order of payments from the project's revenue account:</p>
+<ol class="map"><li>Operating costs and taxes</li><li>Senior fees, interest and swap payments</li><li>Senior principal</li><li>DSRA top-up</li><li>Maintenance reserve (MRA)</li><li>Subordinated debt</li><li>Distributions to sponsors (if the tests are passed)</li></ol>`,
+      deal: "Interest rate hedging payments (swaps) usually rank pari passu with senior interest: the hedge counterparty is another senior creditor.",
+      trap: "Confusing CFADS with EBITDA. Maintenance capex and taxes come before debt service."
+    },
+    {
+      title: "DSCR, LLCR and sculpting",
+      body: `<p><b>DSCR</b> = CFADS for the period / debt service (interest + principal) for the period.</p>
+<p><b>LLCR</b> = present value of CFADS over the loan life / outstanding debt. Measures total repayment capacity.</p>
+<p><b>Sizing</b>: maximum debt is the lower of (a) the amount that respects the target DSCR in each period and (b) a maximum gearing (e.g. 80% of cost).</p>
+<p><b>Sculpting</b>: instead of level instalments, principal is "sculpted" so the DSCR is constant: debt service for the period = CFADS / target DSCR.</p>
+<p>Target DSCRs depend on risk: lower with contracted revenues (PPA, subsidy) and higher with merchant risk.</p>`,
+      deal: "The Lab has DSCR, debt sizing and LLCR exercises with random numbers. Do them until they're automatic.",
+      trap: "Looking only at the average DSCR. What matters is the minimum and the year it falls in."
+    },
+    {
+      title: "Reserves, lock-up and cash sweep",
+      body: `<p><b>DSRA</b> (debt service reserve account): typically 6 months of debt service. Funded at COD or with a letter of credit.</p>
+<p><b>MRA</b>: reserve for major maintenance (e.g. inverter replacement in solar).</p>
+<p><b>Lock-up</b>: if the DSCR falls below a level (e.g. around 1.10x), cash is trapped in the project and not distributed to the sponsors.</p>
+<p><b>Default ratio</b>: a lower level (e.g. around 1.05x) is an Event of Default.</p>
+<p><b>Cash sweep</b>: a % of excess cash is used to prepay debt, sometimes only after a certain year or if there's merchant risk.</p>
+<p><b>Tail</b>: the loan matures before the end of the PPA or useful life, leaving cash flows as a cushion if it needs restructuring.</p>`,
+      deal: "The lock-up is the most important covenant in PF: it's how the bank protects cash without reaching default.",
+      trap: "Thinking the lock-up is an Event of Default. It isn't: it's a brake on distributions."
+    },
+    {
+      title: "Construction and COD",
+      body: `<p>During construction, drawings are made against progress certificates validated by the <b>LTA</b> (lenders' technical adviser).</p>
+<p>Order of funding: <b>equity first</b> (the sponsor puts in its capital before the bank), <b>pro rata</b>, or equity last backed by a letter of credit (<b>equity bridge loan</b>).</p>
+<p>Cost overrun protection: contingency in the budget, <b>contingent equity</b> or a cost overrun facility.</p>
+<p><b>COD / completion</b>: technical (performance, availability) and financial tests. Until completion, the sponsor usually provides <b>completion support</b>. The <b>longstop date</b> is the deadline: if missed, it's an Event of Default and may allow the offtaker to terminate.</p>`,
+      deal: "The conversion from construction to operations is when the agreement changes most: the DSRA is funded, sponsor support is released and DSCR testing starts.",
+      trap: "Not aligning the longstop dates of the loan, the EPC and the PPA. If they differ, someone is left exposed."
+    }
+  ],
+  cards: [
+    { front: "CFADS", back: "Cash flow available for debt service: revenues − opex − taxes − maintenance capex ± working capital." },
+    { front: "DSCR", back: "CFADS for the period / debt service for the period (interest + principal)." },
+    { front: "LLCR", back: "PV of CFADS over the loan life / outstanding debt. Total repayment capacity." },
+    { front: "Sculpting", back: "Repayment profile designed so the DSCR is constant: debt service = CFADS / target DSCR." },
+    { front: "DSRA", back: "Debt service reserve account: typically 6 months of debt service." },
+    { front: "Lock-up", back: "If the DSCR falls below a level, cash is trapped in the project and not distributed. Not an Event of Default." },
+    { front: "Cash sweep", back: "Mandatory use of a % of excess cash to prepay debt." },
+    { front: "Tail", back: "Period between loan maturity and the end of the PPA or useful life. A cushion for restructuring." },
+    { front: "LTA", back: "Lenders' technical adviser: validates schedule, budget, progress certificates and completion tests." },
+    { front: "Equity first", back: "The sponsor contributes all its equity before the bank funds." },
+    { front: "Longstop date", back: "Deadline for completion. If missed: Event of Default and possibly PPA termination." },
+    { front: "Gearing", back: "Debt / total project cost (or debt / debt + equity). A limit that complements the DSCR in sizing." }
+  ],
+  quiz: [
+    { q: "CFADS 12m, interest 4m, principal 6m. DSCR =", options: ["1.20x", "2.00x", "3.00x", "0.83x"], a: 0, why: "12 / (4 + 6) = 1.20x." },
+    { q: "DSCR falls from 1.15x to 1.08x, with lock-up at 1.10x and default at 1.05x. What happens?", options: ["An Event of Default under the ratio test", "Lock-up: no distributions to the sponsors", "Nothing, as long as DSCR stays above 1.00x", "Mandatory prepayment through a cash sweep"], a: 1, why: "It's below lock-up but above the default ratio." },
+    { q: "In the waterfall, the DSRA is topped up…", options: ["Before operating costs, to protect lenders first", "After debt service, before distributions", "After distributions, from the sponsors' share", "Only at COD, and never again during operations"], a: 1, why: "First opex and senior debt service, then reserves, then subordinated debt and distributions." },
+    { q: "Sculpting means…", options: ["Level instalments over the life", "Keeping the DSCR constant", "A single bullet at maturity", "Capitalising interest during construction"], a: 1, why: "Debt service = CFADS / target DSCR in each period." },
+    { q: "Why does the tail exist?", options: ["To earn more interest over a longer loan life", "To keep cash flows for a restructuring", "Because ECB rules require a minimum tenor buffer", "To fund the EPC retention after completion"], a: 1, why: "It's a cushion: if the project struggles, the loan can be extended without running out of contracted revenue." },
+    { q: "Equity first protects the bank because…", options: ["Sponsor equity absorbs construction losses first", "It lowers the interest rate on the loan", "It removes construction risk for the lenders", "It's a legal requirement in the Netherlands"], a: 0, why: "The bank only takes risk once the sponsor's capital is already invested." }
+  ]
+},
+
+/* ------------------------------------------------------------------------ */
+{
+  id: "esg", route: "pf", num: "08", icon: "❋",
+  title: "Sustainable lending",
+  subtitle: "Green loans, sustainability-linked loans and the Equator Principles",
+  why: "It cuts across CL (sustainability-linked loans for corporates) and PF (almost all renewables). Banks increasingly use it as a differentiator.",
+  lessons: [
+    {
+      title: "Green loans vs sustainability-linked loans",
+      body: `<p><b>Green Loan Principles</b> (LMA/APLMA/LSTA): the use of proceeds is green. Four components:</p>
+<ol class="map"><li>Use of proceeds (eligible green projects)</li><li>Process for project evaluation and selection</li><li>Management of proceeds</li><li>Reporting</li></ol>
+<p><b>Sustainability-Linked Loan Principles</b>: proceeds can be used freely, but the <b>margin</b> adjusts depending on whether targets are met. Five components:</p>
+<ol class="map"><li>Selection of KPIs (relevant and material to the business)</li><li>Calibration of SPTs (ambitious targets)</li><li>Loan characteristics (margin ratchet)</li><li>Reporting</li><li>External verification</li></ol>
+<p>The margin adjustment is usually a few basis points: the value is more about reputation and alignment than economics.</p>`,
+      deal: "In Transport & Mobility, typical KPIs: emissions intensity per km or per tonne-km, % of electric or zero-emission fleet.",
+      trap: "Accepting easy KPIs or ones the client would meet anyway. That's greenwashing risk for the bank."
+    },
+    {
+      title: "Equator Principles",
+      body: `<p>A voluntary framework for managing environmental and social risk in project financing. The current version is <b>EP4</b> (since October 2020). Several Dutch banks were among the first adopters in 2003.</p>
+<p>It applies, among others, to Project Finance with capital costs of <b>USD 10 million or more</b>.</p>
+<p>Projects are categorised: <b>A</b> (significant impacts), <b>B</b> (limited) and <b>C</b> (minimal). For A and B there's an independent review, an action plan (ESAP) and covenants in the agreement to comply with it, with periodic reporting.</p>`,
+      deal: "In a PF facility agreement you'll see E&S covenants: comply with the ESAP, report incidents and allow monitoring by the independent consultant.",
+      trap: "Treating the Equator Principles as a formality. An E&S breach can be an Event of Default."
+    },
+    {
+      title: "Taxonomy, CSRD and greenwashing risk",
+      body: `<p>The <b>EU Taxonomy</b> defines which economic activities are environmentally sustainable, with technical criteria and the do no significant harm principle (DNSH).</p>
+<p>The <b>CSRD</b> requires many companies to report sustainability information under European standards (ESRS). For the bank it's a data source for KPIs and for measuring its own financed emissions.</p>
+<p>The growing legal risk is <b>greenwashing</b>: marketing a loan as green or sustainable without substance. European supervisors are watching it closely.</p>`,
+      deal: "When analysing a sustainability-linked loan, always ask: is the KPI material for this business? Is the target more ambitious than the client's trend? Who verifies it?",
+      trap: "Assuming \"Taxonomy-aligned\" and \"Green Loan\" are the same. They're different frameworks with different criteria."
+    }
+  ],
+  cards: [
+    { front: "Green Loan Principles", back: "Use of proceeds, project evaluation and selection, management of proceeds and reporting." },
+    { front: "Sustainability-Linked Loan Principles", back: "KPIs, SPT calibration, loan characteristics, reporting and verification." },
+    { front: "SPT", back: "Sustainability performance target: a specific KPI target that triggers the margin adjustment." },
+    { front: "Equator Principles (EP4)", back: "E&S risk framework for PF, in force since 2020. Categories A/B/C, independent review, ESAP and covenants." },
+    { front: "ESAP", back: "Environmental and Social Action Plan: the project's action plan, incorporated as a covenant." },
+    { front: "EU Taxonomy", back: "Classification of sustainable activities, with technical criteria and the DNSH (do no significant harm) principle." },
+    { front: "CSRD", back: "Corporate Sustainability Reporting Directive, with the ESRS standards." },
+    { front: "Greenwashing", back: "Presenting a product as sustainable without sufficient substance. A growing legal and reputational risk." }
+  ],
+  quiz: [
+    { q: "What distinguishes a sustainability-linked loan from a green loan?", options: ["The SLL must fund green projects only", "In an SLL, the margin depends on KPIs", "They're the same product with two names", "A green loan has no reporting duties"], a: 1, why: "Green = use of proceeds. SLL = performance against targets." },
+    { q: "A client proposes as a KPI something it already comfortably meets. What do you comment?", options: ["Excellent: it's realistic and low-risk", "The target isn't ambitious enough: the bank faces greenwashing risk", "Irrelevant, as long as an external reviewer verifies it", "The margin should go up to compensate"], a: 1, why: "Calibration requires ambitious targets relative to the client's trajectory." },
+    { q: "The Equator Principles apply to PF from a capital cost of…", options: ["USD 1m", "USD 10m", "USD 100m", "Any amount"], a: 1, why: "USD 10 million or more, under EP4." },
+    { q: "A Category A project means…", options: ["No environmental or social impact", "Significant adverse impacts", "A small project below the EP4 financing threshold", "A solar project with a long-term PPA"], a: 1, why: "A = significant, B = limited, C = minimal." }
+  ]
+}
+,
+
+/* ------------------------------------------------------------------------ */
+{
+  id: "ll", route: "ll", num: "09", icon: "▲",
+  title: "Leveraged Lending essentials",
+  subtitle: "Sponsors, the capital stack, flexible documentation and liability management",
+  why: "Your fourth rotation. The language is different from investment grade: sponsors negotiate flexibility, lenders negotiate protection. Knowing the labels makes the first weeks much easier.",
+  lessons: [
+    {
+      title: "Sponsors, LBOs and the capital stack",
+      body: `<p>Leveraged lending finances companies owned by a <b>sponsor</b> (a private equity fund), often to fund an acquisition: the <b>LBO</b> (leveraged buyout). The sponsor buys through a chain of new companies (Topco → Holdco → Bidco), and Bidco acquires the target (Opco).</p>
+<p>Repayment comes from the target's own cash flow, and leverage is high (often 4x EBITDA or more). The <b>capital stack</b>, from first to last in ranking:</p>
+<ul><li><b>Super senior RCF:</b> small, but paid first from enforcement proceeds.</li>
+<li><b>Senior secured term loans:</b> <b>TLA</b> (amortising, bank-held) and <b>TLB</b> (bullet, longer, held by institutional investors).</li>
+<li><b>Second lien / mezzanine:</b> junior debt, more expensive.</li>
+<li><b>PIK notes:</b> interest isn't paid in cash but added to the debt.</li>
+<li><b>Shareholder loans and equity</b> from the sponsor, subordinated.</li></ul>
+<p>An increasingly common alternative is the <b>unitranche</b>: a single blended facility from a private credit fund, replacing senior and junior layers.</p>`,
+      deal: "Relationship banks typically hold the RCF and part of the senior debt, while private credit funds compete with unitranche. Knowing where the bank sits in the stack tells you what it really needs to protect.",
+      trap: "Analysing leverage only at senior level. The full stack (including PIK, which grows over time) determines whether the company can actually refinance."
+    },
+    {
+      title: "Flexible documentation: cov-lite, incremental debt and EBITDA",
+      body: `<p>Sponsors use their negotiating power to get flexibility. The key features:</p>
+<ul><li><b>Cov-lite:</b> no maintenance covenants for the term loans; often only a <b>springing</b> leverage covenant for the RCF, tested when it's drawn above a threshold (e.g. 35–40%).</li>
+<li><b>Incremental facilities:</b> the right to add debt later: a <b>free-and-clear</b> amount regardless of leverage, plus unlimited <b>ratio debt</b> as long as leverage stays below a level.</li>
+<li><b>MFN</b> (most favoured nation): if new incremental debt is priced higher, existing lenders get the same margin, usually above a cushion (e.g. 50–75 bp) and only for a period (the <b>sunset</b>).</li>
+<li><b>Portability:</b> the loan stays in place after a change of control if conditions are met (e.g. leverage below a level, approved buyer).</li>
+<li><b>EBITDA add-backs:</b> expected synergies and cost savings added to EBITDA, ideally with a cap and a realisation period.</li>
+<li><b>Certain funds</b> and a <b>clean-up period</b>: after closing, defaults caused by the target's historical issues aren't triggered for a short period.</li></ul>`,
+      deal: "These features interact: generous add-backs inflate EBITDA, which enlarges ratio debt and grower baskets, which weakens the springing covenant. Always read them together.",
+      trap: "Accepting an MFN that looks fine but has a short sunset or a wide cushion. After the sunset, the sponsor can raise expensive debt without repricing yours."
+    },
+    {
+      title: "Liability management: J.Crew, Serta, Chewy",
+      body: `<p>In a <b>liability management transaction</b> (LMT), a borrower in trouble uses gaps in its documents to get new money at the expense of existing lenders. Three famous US cases gave their names to the techniques:</p>
+<ul><li><b>J.Crew:</b> valuable assets (its brand IP) were moved into an <b>unrestricted subsidiary</b>, outside the covenants and the security, and used to raise new debt.</li>
+<li><b>Serta:</b> a majority of lenders gave the company new money and swapped their debt for new debt ranking ahead of the minority (a non-pro rata <b>uptier exchange</b>). The minority was primed. The deal was later challenged in US courts.</li>
+<li><b>Chewy</b> (PetSmart): shares in a valuable subsidiary were transferred out so it stopped being wholly owned and was released from its guarantee (a <b>drop-down</b>).</li></ul>
+<p>Lenders' answer: <b>blockers</b>. A <b>J.Crew blocker</b> forbids moving material IP or assets to unrestricted subsidiaries. A <b>Serta blocker</b> turns pro rata sharing and subordination into sacred rights. A <b>Chewy blocker</b> stops a guarantor being released just because it's no longer wholly owned.</p>`,
+      deal: "These started in US documents but now appear in European deals too. You'll hear the labels in every LL credit discussion.",
+      trap: "Thinking LMTs only happen in bankruptcy. They happen before it, in healthy-looking documents, which is why the blockers have to be negotiated at signing."
+    },
+    {
+      title: "How credit looks at a leveraged deal",
+      body: `<p>The questions credit asks:</p>
+<ul><li><b>Leverage:</b> total and senior, at closing and on the deleveraging path.</li>
+<li><b>Free cash flow conversion:</b> how much EBITDA actually becomes cash after capex, taxes and working capital.</li>
+<li><b>Interest cover</b> under higher rates.</li>
+<li><b>Quality of EBITDA:</b> how much of it is add-backs.</li>
+<li><b>Sponsor track record:</b> how it has behaved in past deals, including whether it used LMTs.</li>
+<li><b>Recovery:</b> what lenders would get back in a downside.</li></ul>
+<p>Regulatory context: the ECB's <b>guidance on leveraged transactions</b> (2017) expects total leverage above 6x EBITDA to be exceptional and requires banks to monitor these deals closely. For a significant bank supervised by the ECB, that shapes appetite and approval.</p>`,
+      deal: "LL work is typically about half new deals and half reviews, much like CL but faster. These six questions apply to both.",
+      trap: "Focusing on the sponsor's case. Credit wants the bank's own downside case, with lower EBITDA and higher rates."
+    }
+  ],
+  cards: [
+    { front: "Sponsor", back: "Private equity owner of the borrower. Negotiates documentary flexibility; its track record is a key credit point." },
+    { front: "LBO", back: "Leveraged buyout: acquisition financed largely with debt, repaid from the target's cash flow." },
+    { front: "TLA vs TLB", back: "TLA: amortising, held by banks. TLB: bullet, longer, held by institutional investors." },
+    { front: "Super senior RCF", back: "RCF that is paid first from enforcement proceeds, ahead of other senior secured debt sharing the same security." },
+    { front: "Unitranche", back: "Single blended senior/junior facility provided by private credit funds." },
+    { front: "PIK", back: "Payment-in-kind: interest is added to the debt instead of being paid in cash." },
+    { front: "Free-and-clear basket", back: "Fixed amount of incremental debt allowed regardless of leverage, on top of ratio debt." },
+    { front: "MFN", back: "Most favoured nation: if new incremental debt is priced higher (above a cushion), existing lenders get the same margin, usually only during a sunset period." },
+    { front: "Portability", back: "The loan stays in place after a change of control if agreed conditions are met." },
+    { front: "Unrestricted subsidiary", back: "Subsidiary outside the covenants, security and EBITDA. Source of J.Crew-type leakage." },
+    { front: "J.Crew / Serta / Chewy blockers", back: "Clauses against moving assets to unrestricted subsidiaries, non-pro rata uptier exchanges, and releasing guarantors that stop being wholly owned." },
+    { front: "ECB leveraged guidance", back: "ECB guidance (2017): total leverage above 6x EBITDA should be exceptional; close monitoring of leveraged deals." }
+  ],
+  quiz: [
+    { q: "What makes a cov-lite loan different?", options: ["It has no security package at all", "No maintenance covenants", "It has no Events of Default other than non-payment", "It can't be transferred to funds"], a: 1, why: "Cov-lite removes maintenance testing for the term loans; incurrence tests and, often, a springing RCF covenant remain." },
+    { q: "In the J.Crew case, how did the borrower raise new debt?", options: ["Through a non-pro rata uptier exchange with a majority", "Moving its IP outside the security net", "Through an equity cure from the sponsor", "By invoking the MFN on incremental debt"], a: 1, why: "The IP left the credit group and was used as collateral for new debt." },
+    { q: "What does a Serta blocker do?", options: ["It bans dividends while any loan is still outstanding", "Stops a majority priming the minority", "It caps EBITDA add-backs for synergies", "It forces amortisation of the term loans"], a: 1, why: "In Serta, a majority of lenders did a non-pro rata exchange that primed the minority." },
+    { q: "MFN with a 50 bp cushion and a 6-month sunset. A new incremental loan is priced 100 bp higher, 9 months after closing. What happens?", options: ["Existing lenders get +50 bp", "Existing lenders get +100 bp", "Nothing: the sunset has expired", "The new loan is prohibited under the debt covenant"], a: 2, why: "After the sunset, MFN protection no longer applies. That's why the sunset length matters." },
+    { q: "Under the ECB guidance on leveraged transactions, total leverage above… should be exceptional:", options: ["3x", "4x", "6x", "8x"], a: 2, why: "6x total debt / EBITDA." },
+    { q: "Why are generous EBITDA add-backs dangerous in LL documents?", options: ["They reduce the borrower's taxable profit in the accounts", "They inflate EBITDA, and with it debt capacity, baskets and covenants", "They aren't permitted under IFRS", "They only affect the margin grid"], a: 1, why: "EBITDA feeds almost every flexibility mechanism in the document." }
+  ],
+  case: {
+    title: "The sponsor's mark-up",
+    intro: "A sponsor is buying a Dutch food packaging company at 5.0x leverage. The bank is joint lead arranger on the RCF and TLB. The sponsor's counsel sends back the term sheet with comments.",
+    steps: [
+      { text: "MFN: the sponsor proposes a 100 bp cushion and a 6-month sunset. What do you answer?", options: [
+        { t: "Accept it: these terms are standard market for sponsor deals.", s: 0, fb: "With a wide cushion and short sunset, the MFN barely protects. That's a point worth pushing on." },
+        { t: "Counter with a narrower cushion and a much longer sunset, or none.", s: 2, fb: "Right: those two parameters decide whether the MFN means anything." },
+        { t: "Ask to delete incremental debt from the term sheet.", s: 1, fb: "Most protective, but unrealistic in a sponsor deal; you'd lose credibility." }
+      ]},
+      { text: "Investments in unrestricted subsidiaries are uncapped, and there's no restriction on moving IP. What do you ask for?", options: [
+        { t: "A J.Crew blocker on IP plus a cap on investments.", s: 2, fb: "Exactly: close the door to J.Crew-type leakage at signing." },
+        { t: "Nothing: the company is healthy and growing.", s: 0, fb: "LMTs are prepared in healthy-looking documents. Once the company is in trouble, it's too late to negotiate." }
+      ]},
+      { text: "The EBITDA definition includes expected synergies with no cap, realisable within 36 months. What's your comment?", options: [
+        { t: "Fine: the synergies come from a credible, audited business plan.", s: 0, fb: "Uncapped, long-dated synergies inflate EBITDA and every ratio built on it." },
+        { t: "Cap synergies and shorten the window.", s: 2, fb: "Right: that keeps EBITDA closer to cash reality and protects the springing covenant and baskets." },
+        { t: "Remove EBITDA as a defined term altogether.", s: 0, fb: "Not workable: the covenants and baskets depend on it." }
+      ]}
+    ]
+  }
+}
+
+];
+
+/* ------------------------------------------------------------------------ */
+const LEVELS = [
+  { xp: 0, name: "Trainee" },
+  { xp: 150, name: "Junior Analyst" },
+  { xp: 400, name: "Credit Analyst" },
+  { xp: 800, name: "Associate" },
+  { xp: 1400, name: "Vice President" },
+  { xp: 2200, name: "Director" },
+  { xp: 3200, name: "Head of Lending" }
+];
+
+const ROUTES = {
+  cl: { name: "Corporate Lending", tag: "Now", blurb: "Facility agreements, covenants, Dutch security law and the bank's regulatory logic." },
+  pf: { name: "Project Finance", tag: "Next", blurb: "SPVs, project contracts, the waterfall, DSCR and sustainable lending." },
+  ll: { name: "Leveraged Lending", tag: "Later", blurb: "Sponsors, the capital stack, flexible documentation and liability management." }
+};
+
+/* ==========================================================================
+   REDLINE — spot the flaw in a clause, then pick the best fix.
+   parts: the clause split into tappable phrases · bad: index of the flawed phrase
+   fixes: s = 2 (best), 1 (over- or under-shoots), 0 (doesn't fix it)
+   fixed: replacement text for the flawed phrase (or fixedParts: {index: text} to rewrite several phrases)
+   ========================================================================== */
+const REDLINE = [
+{ id: "r01", mod: "fa", title: "Permitted Security",
+  parts: ["\"Permitted Security\" means any Security", " listed in Schedule 9 (Existing Security),", " any lien arising by operation of law in the ordinary course of trading,", " and any other Security customary for a company of a similar nature."],
+  bad: 3,
+  fixes: [
+    { t: "Replace it with a basket capped at a fixed amount, e.g. EUR 25m.", s: 2, fb: "A measurable cap turns an open door into a negotiated limit." },
+    { t: "Delete the catch-all, so no other Security is allowed at all.", s: 1, fb: "Protective, but an investment grade borrower won't accept zero flexibility." },
+    { t: "Add \"in the reasonable opinion of the Company\" to the catch-all.", s: 0, fb: "That makes it even more subjective, and the borrower decides." }
+  ],
+  fixed: " and any other Security securing indebtedness not exceeding EUR 25,000,000 (or its equivalent) in aggregate at any time.",
+  why: "\"Customary\" can't be measured, so the negative pledge has no real limit. The fix is a closed list plus a capped basket." },
+
+{ id: "r02", mod: "fa", title: "Transfers by Lenders",
+  parts: ["A Lender may assign or transfer any of its rights and obligations", " with the prior written consent of the Company,", " which may be given or withheld in its absolute discretion,", " unless the transfer is to another Lender or an Affiliate of a Lender."],
+  bad: 2,
+  fixes: [
+    { t: "Reasonable consent, deemed after 10 days, none after a default.", s: 2, fb: "The standard investment grade balance: the borrower controls its lender group, but can't trap a lender in a deteriorating credit." },
+    { t: "Delete the Company's consent entirely for every type of transfer.", s: 1, fb: "Good for the bank, unrealistic with a strong borrower." },
+    { t: "Keep absolute discretion, but deem consent given after 30 Business Days.", s: 0, fb: "Still absolute discretion: the borrower can simply refuse." }
+  ],
+  fixed: " such consent not to be unreasonably withheld or delayed, deemed given after 10 Business Days and not required while an Event of Default is continuing,",
+  why: "Absolute discretion means the bank can never exit, even when the credit deteriorates or it needs to free up capital." },
+
+{ id: "r03", mod: "fa", title: "Majority Lenders",
+  parts: ["\"Majority Lenders\" means a Lender or Lenders", " whose Commitments aggregate more than 50 per cent.", " of the Total Commitments."],
+  bad: 1,
+  fixes: [
+    { t: "Raise it to 66⅔ per cent.", s: 2, fb: "The LMA market standard." },
+    { t: "Raise it to 60 per cent.", s: 1, fb: "Better, but below market standard without a reason." },
+    { t: "Require 100 per cent. for every decision.", s: 0, fb: "Unworkable: every waiver would need unanimity." }
+  ],
+  fixed: " whose Commitments aggregate more than 66⅔ per cent.",
+  why: "With a simple majority, a single large lender could approve waivers alone. 66⅔% is the LMA standard." },
+
+{ id: "r04", mod: "fa", title: "Repetition of representations",
+  parts: ["On the date of this Agreement only,", " the Repeating Representations are deemed to be made by each Obligor", " by reference to the facts and circumstances then existing."],
+  bad: 0,
+  fixes: [
+    { t: "Each Utilisation Request and the start of each Interest Period.", s: 2, fb: "The LMA standard: the bank re-checks the borrower's position whenever it funds or rolls." },
+    { t: "Each day while any amount under the Facilities is outstanding.", s: 1, fb: "Maximum protection, but a borrower will push back hard." },
+    { t: "Delete the clause and rely on the representations given at signing.", s: 0, fb: "Then nothing is repeated at all." }
+  ],
+  fixed: "On the date of each Utilisation Request and on the first day of each Interest Period,",
+  why: "If the representations are only made at signing, a misrepresentation later in the life of the loan isn't an Event of Default." },
+
+{ id: "r05", mod: "cov", title: "EBITDA definition",
+  parts: ["\"EBITDA\" means consolidated operating profit before taxation,", " before deducting any Finance Charges, depreciation and amortisation,", " and including the amount of cost savings and synergies", " reasonably expected to be realised at any time,", " in each case determined in accordance with the Accounting Principles."],
+  bad: 3,
+  fixes: [
+    { t: "Limit them to 12 months and cap them at 10% of EBITDA before the adjustment.", s: 2, fb: "Time limit plus cap keeps EBITDA close to cash reality." },
+    { t: "Delete cost savings and synergies from the definition entirely.", s: 1, fb: "Cleanest, but often not achievable, especially with a sponsor." },
+    { t: "Require the CFO to certify the synergies in each Compliance Certificate.", s: 0, fb: "Certification doesn't limit the amount." }
+  ],
+  fixed: " reasonably expected to be realised within 12 months, not exceeding 10 per cent. of EBITDA (calculated before such adjustment),",
+  why: "Uncapped synergies with no time limit inflate EBITDA, and with it every covenant and ratio basket." },
+
+{ id: "r06", mod: "cov", title: "Negative pledge",
+  parts: ["The Company shall not", " create or permit to subsist any Security over any of its assets,", " other than Permitted Security."],
+  bad: 0,
+  fixes: [
+    { t: "Extend it to every member of the Group, not just the parent.", s: 2, fb: "Now it covers the subsidiaries, where most assets usually sit." },
+    { t: "Add quasi-security such as sale and leaseback and recourse factoring.", s: 1, fb: "Useful, but it doesn't solve the main gap: the subsidiaries." },
+    { t: "Add \"material\" before \"assets\" to focus on what matters.", s: 0, fb: "That narrows the clause even more." }
+  ],
+  fixed: "No Obligor shall (and the Company shall ensure that no other member of the Group will)",
+  why: "Only the parent is restricted. Subsidiaries could grant security over the group's real assets." },
+
+{ id: "r07", mod: "cov", title: "Cross-default threshold",
+  ctx: "Group EBITDA: EUR 200m. Total debt: EUR 600m.",
+  parts: ["No Event of Default will occur under this Clause", " if the aggregate amount of Financial Indebtedness falling within it", " is less than EUR 500,000,000", " (or its equivalent in any other currency)."],
+  bad: 2,
+  fixes: [
+    { t: "Size it to the group's debt, e.g. EUR 20,000,000.", s: 2, fb: "High enough to avoid trivial disputes, low enough to catch real trouble." },
+    { t: "Remove the threshold entirely, so any amount of debt counts.", s: 1, fb: "Any small invoice dispute could trigger a default. Unrealistic." },
+    { t: "Halve it to EUR 250,000,000 to show some movement.", s: 0, fb: "Still almost half the group's total debt." }
+  ],
+  fixed: " is less than EUR 20,000,000",
+  why: "A threshold close to the group's total debt means the cross-default would almost never trigger." },
+
+{ id: "r08", mod: "cov", title: "Financial covenant testing",
+  ctx: "Mid-market borrower with volatile earnings.",
+  parts: ["Leverage in respect of any Relevant Period shall not exceed 3.50:1,", " tested annually", " on the basis of the consolidated financial statements for that period."],
+  bad: 1,
+  fixes: [
+    { t: "Test it semi-annually on a rolling 12-month basis, with a Compliance Certificate.", s: 2, fb: "Gives the bank early warning." },
+    { t: "Monthly, using the borrower's management accounts.", s: 1, fb: "Heavy reporting burden and noisy results; hard to justify." },
+    { t: "Once, at the final maturity date, using audited accounts.", s: 0, fb: "Then the covenant protects nothing." }
+  ],
+  fixed: " tested semi-annually on a rolling 12-month basis",
+  why: "With volatile earnings, annual testing means the bank finds out about problems up to a year late." },
+
+{ id: "r09", mod: "cov", title: "Equity cure",
+  parts: ["If the Company fails to comply with the leverage covenant,", " the Sponsor may cure that failure by New Shareholder Injections,", " which shall be deemed to increase EBITDA,", " with no limit on the number of times this right may be exercised.", " Each cure shall be notified to the Agent in writing."],
+  bad: 3,
+  fixes: [
+    { t: "Max 4 cures, never consecutive, only what's needed.", s: 2, fb: "The usual limits: a cure is a bridge, not a permanent substitute for performance." },
+    { t: "Allow only one cure over the whole life of the facility.", s: 1, fb: "Very tight; sponsors will push back." },
+    { t: "Extend the cure period to 120 days after the test date.", s: 0, fb: "Makes it more borrower-friendly, not less." }
+  ],
+  fixed: " provided that this right may not be exercised more than four times, nor in consecutive Relevant Periods, and no injection may exceed the amount required to cure.",
+  why: "Unlimited EBITDA cures let the sponsor permanently mask a deteriorating business." },
+
+{ id: "r10", mod: "cov", title: "Change of control",
+  parts: ["If any person or group of persons acting in concert gains control of the Company,", " the Company shall promptly notify the Agent", " and the Lenders shall continue to be bound by their Commitments."],
+  bad: 2,
+  fixes: [
+    { t: "Each Lender may exit and be prepaid after a 30-day talk period.", s: 2, fb: "The investment grade standard: an individual exit right, not a default." },
+    { t: "Make it an immediate Event of Default for the whole facility.", s: 1, fb: "Protective, but heavier than investment grade borrowers accept." },
+    { t: "Increase the Margin by 0.10% per annum after the change of control.", s: 0, fb: "Doesn't address the risk of a new, possibly leveraging, owner." }
+  ],
+  fixed: " and, after a negotiation period of 30 days, any Lender may cancel its Commitment and require prepayment of its participation.",
+  why: "The bank lent based on who owns the borrower. A new owner (e.g. a sponsor) could change the credit completely." },
+
+{ id: "r11", mod: "nl", title: "Pledge to the Security Agent",
+  parts: ["Each Obligor grants a right of pledge to the Security Agent", " over its present and future receivables", " as security for the Secured Obligations owed to each Finance Party."],
+  bad: 2,
+  fixes: [
+    { t: "Make the pledge secure the Parallel Debt owed to the Security Agent itself.", s: 2, fb: "The agent now holds a claim of its own, so the accessory pledge works." },
+    { t: "Grant a separate pledge to each Finance Party individually instead.", s: 1, fb: "Legally workable, but heavy to manage as lenders change." },
+    { t: "Make the pledge irrevocable and unconditional in the deed.", s: 0, fb: "Doesn't solve the accessoriness problem." }
+  ],
+  fixed: " as security for the Parallel Debt owed to the Security Agent.",
+  why: "Under Dutch law a pledge is accessory: it can only secure a claim the pledgee itself holds. The agent isn't the creditor of the other banks' claims." },
+
+{ id: "r12", mod: "nl", title: "Pledge over bank accounts",
+  parts: ["Each Obligor pledges to the Security Agent its rights against the Account Bank", " in respect of the Accounts.", " The Account Bank's general banking conditions shall continue to apply in full."],
+  bad: 2,
+  fixes: [
+    { t: "Account Bank waives its set-off and pledge, except fees.", s: 2, fb: "Now the account balance actually backs the lenders' claim." },
+    { t: "Account Bank waives every right, including its fees and charges.", s: 1, fb: "No account bank will accept that." },
+    { t: "The Obligor notifies the Account Bank of the pledge every year.", s: 0, fb: "Notification doesn't remove the account bank's priority." }
+  ],
+  fixed: " The Account Bank waives (or subordinates) its right of pledge and set-off under its general banking conditions, save in respect of fees and charges relating to the Accounts.",
+  why: "The account bank's general conditions usually give it its own pledge and set-off with priority. Your pledge can end up worth nothing." },
+
+{ id: "r13", mod: "nl", title: "Collecting pledged receivables",
+  parts: ["The Security Agent may notify the debtors of the Pledged Receivables", " only after the Secured Obligations have been accelerated and the Obligor has been declared bankrupt.", " Until then, the Obligor may collect the Pledged Receivables in the ordinary course of business."],
+  bad: 1,
+  fixes: [
+    { t: "Once an Event of Default is continuing or reasonably feared.", s: 2, fb: "Lets the bank act early, before the estate and the curator are involved." },
+    { t: "At any time, at the Security Agent's sole discretion.", s: 1, fb: "Borrowers resist it: notifying customers can damage the business." },
+    { t: "Only with the Obligor's prior written consent to each notice.", s: 0, fb: "The Obligor in trouble won't consent." }
+  ],
+  fixed: " upon the occurrence of an Event of Default which is continuing (or if it has good reason to fear that the Obligor will not perform).",
+  why: "Waiting for bankruptcy means dealing with the curator and a possible cooling-off period before collecting." },
+
+{ id: "r14", mod: "grp", title: "Guarantor coverage",
+  parts: ["The Company shall ensure that the Guarantors", " together account for at least 40 per cent.", " of consolidated EBITDA,", " tested annually."],
+  bad: 1,
+  fixes: [
+    { t: "80% of EBITDA and assets; Material Subsidiaries accede.", s: 2, fb: "The usual level, with a mechanism to add subsidiaries over time." },
+    { t: "Require 100 per cent. of EBITDA, so every subsidiary guarantees.", s: 1, fb: "Impractical: small and foreign subsidiaries face legal limits and costs." },
+    { t: "Keep 40 per cent. but test it every quarter instead of annually.", s: 0, fb: "More frequent testing of a weak level is still weak." }
+  ],
+  fixedParts: { 1: " together account for at least 80 per cent.", 2: " of consolidated EBITDA and gross assets (and each Material Subsidiary is a Guarantor)," },
+  why: "With 40% coverage, most of the group's value sits outside the guarantors: structural subordination." },
+
+{ id: "r15", mod: "grp", title: "Repaying shareholder loans",
+  parts: ["The Company may repay any Shareholder Loan", " at any time", " provided that no Event of Default has occurred on the date of payment."],
+  bad: 1,
+  fixes: [
+    { t: "Only from excess cash flow, while leverage stays below an agreed level.", s: 2, fb: "Turns it into a controlled payment instead of open leakage." },
+    { t: "Never repay them until the Facilities are repaid in full.", s: 1, fb: "Very protective; acceptable in some deals, but often too rigid." },
+    { t: "Allow it with 5 Business Days' prior notice to the Agent.", s: 0, fb: "Notice doesn't stop the cash leaving." }
+  ],
+  fixed: " only out of Excess Cashflow, while Leverage is below 2.50:1 and subject to the Subordination Agreement,",
+  why: "Repaying shareholders at any time is leakage: cash leaves the credit group ahead of the bank." },
+
+{ id: "r16", mod: "reg", title: "Increased costs carve-out",
+  parts: ["The Company shall pay any Increased Costs incurred by a Finance Party", " as a result of any change in law after the date of this Agreement,", " except any Increased Costs attributable to the implementation of Basel III or CRD IV/CRR.", " The Finance Party shall provide reasonable details of the claim."],
+  bad: 2,
+  fixes: [
+    { t: "Delete the carve-out, or limit it to costs known at signing.", s: 2, fb: "The bank keeps protection against future capital rule changes." },
+    { t: "Accept the carve-out in exchange for a small margin step-up.", s: 1, fb: "Prices part of the risk, but the bank still carries the uncertainty." },
+    { t: "Accept it as drafted, since Basel III is already in force.", s: 0, fb: "The bank absorbs future capital costs alone." }
+  ],
+  fixed: " except any Increased Costs known and quantified at the date of this Agreement.",
+  why: "Capital rules keep changing (CRR3 and the output floor phase in until 2030). An open carve-out leaves those costs with the bank." },
+
+{ id: "r17", mod: "pf1", title: "Delay liquidated damages",
+  ctx: "Contract Price: EUR 60m. Monthly senior debt service after COD: EUR 1.2m.",
+  parts: ["If the Plant has not achieved Commercial Operation by the Scheduled Completion Date,", " the Contractor shall pay Delay Liquidated Damages of EUR 40,000 per day,", " capped in aggregate at 2 per cent. of the Contract Price.", " Payment is due within 30 days of the Employer's invoice."],
+  bad: 2,
+  fixes: [
+    { t: "Cap it to cover 6 months of debt service (≈15%).", s: 2, fb: "Covers a realistic delay; caps around this range are common." },
+    { t: "Remove the cap so the contractor bears the full cost of delay.", s: 1, fb: "No contractor will sign, or the price goes up sharply." },
+    { t: "Keep the 2% cap but have the contractor pay it monthly.", s: 0, fb: "Timing changes; the gap doesn't." }
+  ],
+  fixed: " capped in aggregate at 15 per cent. of the Contract Price.",
+  why: "2% of EUR 60m is EUR 1.2m: about one month of debt service. Any longer delay leaves interest uncovered." },
+
+{ id: "r18", mod: "pf1", title: "Direct agreement cure period",
+  parts: ["Before terminating the Offtake Agreement, the Offtaker shall give the Security Agent", " 5 Business Days' notice,", " during which the Security Agent may remedy the default or step in."],
+  bad: 1,
+  fixes: [
+    { t: "60 days' notice, extended while a cure is pursued, plus a right to transfer.", s: 2, fb: "Realistic time for lenders to organise a cure or replacement." },
+    { t: "The Offtaker may never terminate while the loan is outstanding.", s: 1, fb: "No offtaker will accept giving up termination entirely." },
+    { t: "Extend the notice period from 5 to 10 Business Days.", s: 0, fb: "Still far too short to organise a step-in." }
+  ],
+  fixedParts: { 1: " 60 days' notice (extended for so long as the Security Agent is diligently pursuing a cure),", 2: " during which the Security Agent may remedy the default, step in or transfer the agreement to a substitute." },
+  why: "Lenders can't organise a step-in in a week. Without a real cure period, the PPA (the pillar of the loan) can disappear." },
+
+{ id: "r19", mod: "pf2", title: "Distribution conditions",
+  parts: ["The Borrower may make a Distribution", " provided that the historic DSCR for the last Calculation Period", " is at least 1.00:1."],
+  bad: 2,
+  fixes: [
+    { t: "1.15x historic and projected DSCR, DSRA full and no Default.", s: 2, fb: "A typical lock-up package." },
+    { t: "Raise the test to 1.60x to keep almost all cash in the project.", s: 1, fb: "So tight the sponsor would rarely receive cash; it hurts equity returns." },
+    { t: "Lower the test to 0.95x but add a projected DSCR test too.", s: 0, fb: "Allows distributions when cash doesn't even cover debt service." }
+  ],
+  fixed: " and the projected DSCR are each at least 1.15:1, the DSRA is fully funded and no Default is continuing.",
+  why: "At 1.00x the project barely covers debt service, yet cash could still go to the sponsors. There's no lock-up cushion." },
+
+{ id: "r20", mod: "pf2", title: "Cash waterfall",
+  parts: ["Amounts in the Proceeds Account shall be applied: first, operating costs;", " second, Distributions to the Shareholders;", " third, senior interest and principal;", " fourth, top-up of the Debt Service Reserve Account."],
+  bad: 1,
+  fixes: [
+    { t: "Move Distributions to the very end, after debt service and reserves.", s: 2, fb: "The standard waterfall order." },
+    { t: "Move Distributions after debt service but before the DSRA top-up.", s: 1, fb: "Better, but the reserve can stay empty while sponsors get paid." },
+    { t: "Keep the order but add a cash sweep of excess cash after step four.", s: 0, fb: "The sweep comes after the sponsors have already been paid." }
+  ],
+  fixedParts: { 1: " second, senior interest and principal;", 2: " third, top-up of the Debt Service Reserve Account;", 3: " last, Distributions to the Shareholders (subject to the lock-up test)." },
+  why: "Shareholders are paid before the lenders. In a waterfall, distributions always come last." },
+
+{ id: "r21", mod: "esg", title: "Sustainability-linked margin",
+  ctx: "The client's fleet CO₂ intensity has fallen about 6% a year for five years.",
+  parts: ["The Margin shall decrease by 2.5 basis points", " if the Group reduces its fleet CO₂ intensity by 2 per cent.", " by the end of the Facility term,", " as verified by an external reviewer."],
+  bad: 1,
+  fixes: [
+    { t: "Set a target well above the client's trend, e.g. 7% a year.", s: 2, fb: "Ambitious relative to what the client would do anyway." },
+    { t: "Require a 50% reduction within the first year of the Facility.", s: 1, fb: "Ambitious, but unrealistic: the client won't sign up to it." },
+    { t: "Keep the target but double the margin reduction to 5 bp.", s: 0, fb: "Rewards the same easy target even more." }
+  ],
+  fixedParts: { 1: " if the Group reduces its fleet CO₂ intensity by at least 7 per cent. in each financial year", 2: " against the agreed baseline," },
+  why: "A 2% reduction over the whole term is far below the client's existing trend: an easy target, and greenwashing risk for the bank." },
+
+{ id: "r22", mod: "ll", title: "MFN protection",
+  parts: ["If the Margin on any Incremental Facility exceeds the Margin on Facility B", " by more than 0.50 per cent. per annum,", " the Margin on Facility B shall be increased accordingly,", " provided that this paragraph ceases to apply 6 months after the Closing Date."],
+  bad: 3,
+  fixes: [
+    { t: "Remove the sunset entirely, or extend it to at least 18–24 months.", s: 2, fb: "Keeps the protection for when incremental debt is actually likely." },
+    { t: "Apply MFN to all future debt, including bonds, with no end date.", s: 1, fb: "Overreach; no sponsor will accept it." },
+    { t: "Shorten the sunset to 3 months but narrow the cushion to 0.25%.", s: 0, fb: "Weakens it further." }
+  ],
+  fixed: " provided that this paragraph ceases to apply 24 months after the Closing Date.",
+  why: "After 6 months the sponsor can raise much more expensive incremental debt without repricing Facility B." },
+
+{ id: "r23", mod: "ll", title: "Unrestricted subsidiaries",
+  parts: ["The Company may designate any Subsidiary as an Unrestricted Subsidiary", " and may make Investments in Unrestricted Subsidiaries", " in an unlimited amount,", " provided no Event of Default is continuing."],
+  bad: 2,
+  fixes: [
+    { t: "Cap it with a basket and add a J.Crew blocker.", s: 2, fb: "Closes the J.Crew door at signing." },
+    { t: "Ban Unrestricted Subsidiaries altogether for the life of the loan.", s: 1, fb: "Possible in some mid-market deals, but sponsors usually resist." },
+    { t: "Require 5 Business Days' prior notice to the Agent of each Investment.", s: 0, fb: "Notice doesn't stop the value leaving." }
+  ],
+  fixed: " not exceeding the greater of EUR 15,000,000 and 10 per cent. of EBITDA (and no material intellectual property may be transferred to an Unrestricted Subsidiary),",
+  why: "Unlimited investments let valuable assets leave the security net: exactly the J.Crew technique." },
+
+{ id: "r24", mod: "ll", title: "Amendments and sacred rights",
+  parts: ["Any amendment or waiver may be made with the consent of the Majority Lenders,", " including any amendment to pro rata sharing, the order of payments or the subordination of the Facilities to other debt.", " Any amendment to the Margin requires the consent of all Lenders."],
+  bad: 1,
+  fixes: [
+    { t: "Make sharing, payment order and subordination sacred rights.", s: 2, fb: "A majority can no longer prime the minority." },
+    { t: "Require the consent of all Lenders for every amendment or waiver.", s: 1, fb: "Protective, but makes ordinary waivers impossible." },
+    { t: "Raise the Majority Lenders threshold from 66⅔% to 75%.", s: 0, fb: "A large enough group could still prime the rest." }
+  ],
+  fixed: " save that any amendment to pro rata sharing, the order of payments or the subordination of the Facilities requires the consent of each affected Lender.",
+  why: "A majority could subordinate the minority's debt or change who gets paid first: the Serta technique." }
+];
+
+</script>
+<script>
+/* ==========================================================================
+   CLÁUSULA — app logic
+   ========================================================================== */
+(function () {
+"use strict";
+
+const KEY = "clausula.v1";
+const DAILY_GOAL = 60;
+const BOX_DAYS = [0, 1, 3, 7, 16, 35];   // review intervals per box (Leitner)
+const NEW_PER_DAY = 10;
+
+/* ---------- state (saved in the browser) ---------- */
+const blank = () => ({ xp: 0, days: {}, lessons: {}, cards: {}, quizOk: {}, quizBest: {}, caseBest: {}, lab: 0, newToday: { d: "", n: 0 }, red: {}, redBest: 0 });
+let S = load();
+function load() {
+  try { const raw = localStorage.getItem(KEY); if (raw) return Object.assign(blank(), JSON.parse(raw)); } catch (e) {}
+  return blank();
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* ---------- utilities ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const app = $("#app");
+const today = () => dkey(new Date());
+function dkey(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function addDays(k, n) { const [y, m, d] = k.split("-").map(Number); const x = new Date(y, m - 1, d); x.setDate(x.getDate() + n); return dkey(x); }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const strip = s => String(s).replace(/<[^>]+>/g, "");
+const fmt = (n, d = 2) => Number(n).toLocaleString("en-GB", { minimumFractionDigits: d, maximumFractionDigits: d });
+const rnd = (a, b, step = 1) => Math.round((a + Math.random() * (b - a)) / step) * step;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const mod = id => MODULES.find(m => m.id === id);
+
+/* ---------- XP, levels, streak ---------- */
+function level(xp = S.xp) {
+  let i = 0; while (i + 1 < LEVELS.length && xp >= LEVELS[i + 1].xp) i++;
+  const cur = LEVELS[i], nxt = LEVELS[i + 1];
+  return { i, name: cur.name, next: nxt ? nxt.name : null, pct: nxt ? (xp - cur.xp) / (nxt.xp - cur.xp) : 1, toNext: nxt ? nxt.xp - xp : 0 };
+}
+function gain(n, why) {
+  if (!n) return;
+  const before = level().i;
+  S.xp += n; const t = today(); S.days[t] = (S.days[t] || 0) + n; save();
+  toast("+" + n + " XP" + (why ? " · " + why : ""));
+  const after = level();
+  if (after.i > before) setTimeout(() => toast("New level: " + after.name + " ✦", true), 600);
+  updatePill();
+}
+function streak() {
+  let k = today(), n = 0;
+  if (!S.days[k]) k = addDays(k, -1);
+  while (S.days[k]) { n++; k = addDays(k, -1); }
+  return n;
+}
+function toast(msg, gold) {
+  const t = document.createElement("div"); t.className = "toast" + (gold ? " gold" : ""); t.textContent = msg;
+  $("#toasts").appendChild(t); setTimeout(() => t.remove(), 2500);
+}
+function updatePill() { const p = $("#xp-pill"); if (p) p.innerHTML = `<span class="dot">✦</span>${S.xp} XP · ${streak()}🔥`; }
+
+/* ---------- mastery per module ---------- */
+function mastery(m) {
+  const L = m.lessons.filter((_, i) => S.lessons[m.id + ":" + i]).length / m.lessons.length;
+  const C = m.cards.filter((_, i) => (S.cards[m.id + ":" + i] || {}).box >= 3).length / m.cards.length;
+  const Q = S.quizBest[m.id] || 0;
+  return { L, C, Q, total: (L + C + Q) / 3 };
+}
+
+/* ---------- spaced repetition ---------- */
+function dueCards() {
+  const t = today(), due = [], fresh = [];
+  MODULES.forEach(m => m.cards.forEach((c, i) => {
+    const k = m.id + ":" + i, st = S.cards[k];
+    if (st && st.due <= t) due.push({ m, c, i, k });
+    else if (!st) fresh.push({ m, c, i, k });
+  }));
+  if (S.newToday.d !== t) S.newToday = { d: t, n: 0 };
+  const room = Math.max(0, NEW_PER_DAY - S.newToday.n);
+  // current-route modules first
+  fresh.sort((a, b) => ({ cl: 0, pf: 1, ll: 2 }[a.m.route]) - ({ cl: 0, pf: 1, ll: 2 }[b.m.route]));
+  return shuffle(due).concat(fresh.slice(0, room));
+}
+function rate(k, knew) {
+  const st = S.cards[k], isNew = !st;
+  let box = st ? st.box : 0;
+  box = knew ? Math.min(5, box + 1) : 1;
+  S.cards[k] = { box, due: addDays(today(), knew ? BOX_DAYS[box] : 0) };
+  if (isNew) { if (S.newToday.d !== today()) S.newToday = { d: today(), n: 0 }; S.newToday.n++; }
+  save();
+  if (knew) gain(isNew ? 2 : 3);
+}
+
+/* ---------- router ---------- */
+/* Navigation works even where the page address can't change (e.g. in-app previews). */
+let CUR = (location.hash || "#/").replace(/^#\/?/, "");
+function go(href) {
+  CUR = href.replace(/^#\/?/, "");
+  try { if (location.hash !== href) history.pushState(null, "", href); } catch (e) {}
+  render();
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a || e.metaKey || e.ctrlKey) return;
+  e.preventDefault(); go(a.getAttribute("href"));
+});
+window.addEventListener("popstate", () => { CUR = (location.hash || "#/").replace(/^#\/?/, ""); render(); });
+window.addEventListener("hashchange", () => { CUR = (location.hash || "#/").replace(/^#\/?/, ""); render(); });
+function route() { return (CUR || "").split("/"); }
+function render() {
+  const r = route();
+  const v = r[0] || "";
+  document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === (v || "home") || (v === "m" && a.dataset.nav === "home")));
+  window.scrollTo(0, 0);
+  if (v === "m" && mod(r[1])) viewModule(mod(r[1]), r[2] || "theory");
+  else if (v === "review") viewReview();
+  else if (v === "lab") viewLab(r[1]);
+  else if (v === "redline") viewRedline();
+  else if (v === "glossary") viewGlossary();
+  else if (v === "progress") viewProgress();
+  else viewHome();
+  updatePill();
+}
+
+/* ========================================================================
+   HOME
+   ======================================================================== */
+function ring(pct, label, size = 64, col = "var(--terra)") {
+  const r = size / 2 - 5, c = 2 * Math.PI * r;
+  return `<div class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="var(--paper-2)" stroke-width="6" fill="none"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="${col}" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - Math.min(1, pct))}"/></svg><b>${label}</b></div>`;
+}
+function nextStep() {
+  for (const m of MODULES) {
+    const i = m.lessons.findIndex((_, j) => !S.lessons[m.id + ":" + j]);
+    if (i >= 0) return { m, href: `#/m/${m.id}/theory`, label: `${m.lessons[i].title}`, sub: `Module ${m.num} · ${m.title}` };
+    if (!S.quizBest[m.id]) return { m, href: `#/m/${m.id}/quiz`, label: `Quiz: ${m.title}`, sub: `Module ${m.num}` };
+  }
+  return null;
+}
+function viewHome() {
+  const lv = level(), st = streak(), td = S.days[today()] || 0, due = dueCards().length, nx = nextStep();
+  const hour = new Date().getHours();
+  const hi = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  const modCard = m => {
+    const ms = mastery(m);
+    return `<a class="card mod ${m.route}" href="#/m/${m.id}/theory">
+      <div class="mod-top"><div class="mod-ico">${m.icon}</div><div><div class="mod-num">MODULE ${m.num}</div></div></div>
+      <h3>${m.title}</h3><p>${m.subtitle}</p>
+      <div class="mod-foot"><div class="bar"><i style="width:${Math.round(ms.total * 100)}%"></i></div>${Math.round(ms.total * 100)}%</div></a>`;
+  };
+  const routeBlock = key => {
+    const R = ROUTES[key];
+    return `<div class="route-head ${key}"><div><span class="tag">${R.tag}</span><h2>${R.name}</h2></div><p>${R.blurb}</p></div>
+      <div class="mods">${MODULES.filter(m => m.route === key).map(modCard).join("")}</div>`;
+  };
+  app.innerHTML = `<div class="fade-in">
+    <div class="hero">
+      <div class="card hero-main">
+        <div class="eyebrow">${hi}</div>
+        <h1>${nx ? "Pick up where you left off" : "You've covered the whole syllabus"}</h1>
+        <p>${nx ? `<b style="color:#fff">${nx.label}</b><br>${nx.sub}` : "Now it's about keeping it fresh: daily card review and the Lab."}</p>
+        <div class="row">
+          ${nx ? `<a class="btn btn-primary" href="${nx.href}">Continue →</a>` : ""}
+          <a class="btn btn-ghost" href="#/review">Daily review · ${due}</a>
+        </div>
+      </div>
+      <div class="card stats">
+        <div class="row" style="gap:16px;flex-wrap:nowrap">
+          ${ring(td / DAILY_GOAL, Math.min(100, Math.round(td / DAILY_GOAL * 100)) + "%")}
+          <div><div class="eyebrow">Daily goal</div><div class="muted" style="font-size:14px">${td} of ${DAILY_GOAL} XP today</div></div>
+        </div>
+        <div>
+          <div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="level-name">${lv.name}</span><span class="muted" style="font-size:13px">${lv.next ? lv.toNext + " XP to " + lv.next : "Top level"}</span></div>
+          <div class="bar"><i style="width:${Math.round(lv.pct * 100)}%"></i></div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini"><b>${st}</b><span>day streak</span></div>
+          <div class="mini"><b>${Object.keys(S.lessons).length}</b><span>lessons</span></div>
+          <div class="mini"><b>${Object.values(S.cards).filter(c => c.box >= 3).length}</b><span>terms mastered</span></div>
+        </div>
+      </div>
+    </div>
+    <a class="card red-banner" href="#/redline"><div class="red-ico"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></div><div style="flex:1"><div class="eyebrow">Redline</div><b>Spot the flaw in real clauses</b><span class="muted">${redDue().length ? redDue().length + " to revisit · " : ""}${REDLINE.length} clauses across all modules</span></div><span class="btn btn-line">Play →</span></a>
+    ${routeBlock("cl")}
+    ${routeBlock("pf")}
+    ${routeBlock("ll")}
+  </div>`;
+}
+
+/* ========================================================================
+   MODULE
+   ======================================================================== */
+function viewModule(m, tab) {
+  const tabs = [["theory", "Theory", m.lessons.length], ["cards", "Cards", m.cards.length], ["quiz", "Quiz", m.quiz.length]];
+  if (m.case) tabs.push(["case", "Case", m.case.steps.length]);
+  app.innerHTML = `<div class="fade-in">
+    <a class="back" href="#/">← Home</a>
+    <div class="card mod-hero ${m.route}">
+      <div class="mod-ico">${m.icon}</div>
+      <div><div class="eyebrow" style="${m.route === "pf" ? "color:var(--sage)" : m.route === "ll" ? "color:#8A6524" : ""}">Module ${m.num} · ${ROUTES[m.route].name}</div>
+      <h1>${m.title}</h1><p class="muted">${m.subtitle}</p>
+      <div class="why"><b>Why it matters:</b> ${m.why}</div></div>
+    </div>
+    <nav class="tabs">${tabs.map(t => `<a href="#/m/${m.id}/${t[0]}" class="${t[0] === tab ? "on" : ""}">${t[1]}<span class="n">${t[2]}</span></a>`).join("")}</nav>
+    <div id="pane"></div></div>`;
+  const pane = $("#pane");
+  if (tab === "cards") Flash(pane, m.cards.map((c, i) => ({ m, c, i, k: m.id + ":" + i })), "Module cards", false);
+  else if (tab === "quiz") Quiz(pane, m);
+  else if (tab === "case" && m.case) Case(pane, m);
+  else Lessons(pane, m);
+}
+
+function Lessons(pane, m) {
+  let cur = Math.max(0, m.lessons.findIndex((_, i) => !S.lessons[m.id + ":" + i]));
+  function draw() {
+    const L = m.lessons[cur], k = m.id + ":" + cur, done = !!S.lessons[k];
+    pane.innerHTML = `<div class="lesson-wrap">
+      <div class="lesson-list">${m.lessons.map((l, i) => `<button data-i="${i}" class="${i === cur ? "on" : ""}"><span class="chk ${S.lessons[m.id + ":" + i] ? "ok" : ""}">${S.lessons[m.id + ":" + i] ? "✓" : i + 1}</span>${l.title}</button>`).join("")}</div>
+      <article class="card lesson fade-in">
+        <div class="eyebrow" style="margin-bottom:8px">Lesson ${cur + 1} of ${m.lessons.length}</div>
+        <h2>${L.title}</h2>
+        <div class="prose">${L.body}</div>
+        <div class="callouts">
+          <div class="callout deal"><h4>In your day-to-day</h4>${L.deal}</div>
+          <div class="callout trap"><h4>Common trap</h4>${L.trap}</div>
+        </div>
+        <div class="lesson-nav">
+          ${cur > 0 ? `<button class="btn btn-ghost" data-go="-1">← Previous</button>` : ""}
+          <span class="spacer"></span>
+          ${done ? `<span class="muted" style="font-size:14px">✓ Read</span>` : `<button class="btn btn-primary" id="mark">Got it · +10 XP</button>`}
+          ${cur < m.lessons.length - 1 ? `<button class="btn btn-line" data-go="1">Next →</button>` : `<a class="btn btn-line" href="#/m/${m.id}/cards">Go to cards →</a>`}
+        </div>
+      </article></div>`;
+    pane.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { cur = +b.dataset.i; draw(); });
+    pane.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { cur += +b.dataset.go; draw(); pane.scrollIntoView({ behavior: "smooth" }); });
+    const mk = $("#mark", pane);
+    if (mk) mk.onclick = () => {
+      S.lessons[k] = 1; save(); gain(10, "lesson");
+      if (cur < m.lessons.length - 1) cur++;
+      draw(); pane.scrollIntoView({ behavior: "smooth" });
+    };
+  }
+  draw();
+}
+
+/* ---------- flashcards ---------- */
+function Flash(pane, deck, title, isReview) {
+  let i = 0, known = 0;
+  function draw() {
+    if (!deck.length) {
+      pane.innerHTML = `<div class="card empty fade-in"><div class="big">✦</div><h3>Nothing due today</h3><p class="muted">Come back tomorrow: cards reappear just before you'd forget them.</p><div class="row" style="justify-content:center;margin-top:18px"><a class="btn btn-primary" href="#/lab">Go to the Lab</a></div></div>`;
+      return;
+    }
+    if (i >= deck.length) {
+      pane.innerHTML = `<div class="card empty fade-in"><div class="big">${known}/${deck.length}</div><h3>${known === deck.length ? "Flawless" : "Round complete"}</h3><p class="muted">The ones you marked for review come back today in your daily review.</p><div class="row" style="justify-content:center;margin-top:18px"><button class="btn btn-primary" id="again">Another round</button><a class="btn btn-ghost" href="#/">Home</a></div></div>`;
+      $("#again", pane).onclick = () => { deck = isReview ? dueCards() : shuffle(deck); i = 0; known = 0; draw(); };
+      return;
+    }
+    const d = deck[i], st = S.cards[d.k];
+    const boxLbl = st ? "BOX " + st.box + "/5" : "NEW";
+    pane.innerHTML = `<div class="fc-stage fade-in">
+      <div class="fc-meta"><span>${title}${isReview ? " · " + d.m.title : ""}</span><span>${i + 1} / ${deck.length}</span></div>
+      <div class="flip" id="flip"><div class="flip-in">
+        <div class="face front"><span class="box">${boxLbl}</span><div class="term">${d.c.front}</div><div class="hint">Tap to see the explanation</div></div>
+        <div class="face back"><span class="box">${boxLbl}</span><div class="term-s">${d.c.front}</div><div>${d.c.back}</div></div>
+      </div></div>
+      <div class="fc-actions"><button class="btn btn-again" id="no">Review again</button><button class="btn btn-know" id="yes">I knew it</button></div>
+      <p class="muted kbd-hint" style="text-align:center;font-size:12px;margin-top:12px">Shortcuts: space to flip · ← review again · → I knew it</p>
+    </div>`;
+    const flip = $("#flip", pane);
+    flip.onclick = () => flip.classList.toggle("on");
+    $("#no", pane).onclick = () => next(false);
+    $("#yes", pane).onclick = () => next(true);
+  }
+  function next(k) { rate(deck[i].k, k); if (k) known++; i++; draw(); }
+  document.onkeydown = e => {
+    if (!$("#flip")) return;
+    if (e.key === " ") { e.preventDefault(); $("#flip").classList.toggle("on"); }
+    if (e.key === "ArrowLeft") next(false);
+    if (e.key === "ArrowRight") next(true);
+  };
+  draw();
+}
+
+/* ---------- quiz ---------- */
+function Quiz(pane, m) {
+  let qs, i, ok, res;
+  function start() { qs = shuffle(m.quiz.map((q, idx) => ({ ...q, idx }))); i = 0; ok = 0; res = []; draw(); }
+  function draw() {
+    if (i >= qs.length) {
+      const sc = ok / qs.length, prev = S.quizBest[m.id] || 0;
+      if (sc > prev) { S.quizBest[m.id] = sc; save(); }
+      pane.innerHTML = `<div class="card quiz empty fade-in"><div class="score-big">${ok}/${qs.length}</div><h3>${sc === 1 ? "Perfect" : sc >= .7 ? "Well done" : "Time to review"}</h3>
+        <p class="muted">${sc > prev && prev ? "New best for this module." : "Best score: " + Math.round(Math.max(sc, prev) * 100) + "%"}</p>
+        <div class="row" style="justify-content:center;margin-top:18px"><button class="btn btn-primary" id="re">Try again</button>${m.case ? `<a class="btn btn-ghost" href="#/m/${m.id}/case">Go to the case →</a>` : `<a class="btn btn-ghost" href="#/">Home</a>`}</div></div>`;
+      $("#re", pane).onclick = start; return;
+    }
+    const q = qs[i], order = shuffle(q.options.map((t, j) => ({ t, j })));
+    pane.innerHTML = `<div class="card quiz fade-in">
+      <div class="q-progress">${qs.map((_, j) => `<i class="${j < i ? (res[j] ? "ok" : "ko") : j === i ? "cur" : ""}"></i>`).join("")}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="opts" id="opts">${order.map((o, n) => `<button class="opt" data-j="${o.j}"><span class="k">${"ABCD"[n]}</span><span>${o.t}</span></button>`).join("")}</div>
+      <div id="after"></div></div>`;
+    pane.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      const j = +b.dataset.j, right = j === q.a;
+      $("#opts", pane).classList.add("done");
+      b.classList.add(right ? "ok" : "ko");
+      if (!right) pane.querySelector(`.opt[data-j="${q.a}"]`).classList.add("ok");
+      res.push(right); if (right) ok++;
+      const k = m.id + ":" + q.idx;
+      if (right && !S.quizOk[k]) { S.quizOk[k] = 1; save(); gain(10, "answer"); }
+      $("#after", pane).innerHTML = `<div class="explain fade-in"><b>${right ? "Correct." : "Not quite."}</b>${q.why}</div>
+        <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn btn-primary" id="nx">${i < qs.length - 1 ? "Next →" : "See result"}</button></div>`;
+      $("#nx", pane).onclick = () => { i++; draw(); };
+    });
+  }
+  start();
+}
+
+/* ---------- case ---------- */
+function Case(pane, m) {
+  const C = m.case; let i = 0, pts = 0;
+  function draw() {
+    const max = C.steps.length * 2;
+    if (i >= C.steps.length) {
+      const prev = S.caseBest[m.id] || 0;
+      if (pts > prev) { S.caseBest[m.id] = pts; save(); gain((pts - prev) * 5, "case"); }
+      pane.innerHTML = `<div class="card case empty fade-in"><div class="score-big">${pts}/${max}</div><h3>${pts === max ? "Senior-level judgement" : pts >= max * .6 ? "Good judgement" : "Review the lessons and try again"}</h3>
+        <p class="muted">Each decision scores 0, 1 or 2 points depending on how well it protects the bank without damaging the client relationship.</p>
+        <div class="row" style="justify-content:center;margin-top:18px"><button class="btn btn-primary" id="re">Play again</button><a class="btn btn-ghost" href="#/">Home</a></div></div>`;
+      $("#re", pane).onclick = () => { i = 0; pts = 0; draw(); }; return;
+    }
+    const s = C.steps[i];
+    pane.innerHTML = `<div class="card case fade-in">
+      <div class="eyebrow" style="margin-bottom:6px">Case · step ${i + 1} of ${C.steps.length}</div>
+      <h2 style="font-size:26px;margin-bottom:14px">${C.title}</h2>
+      ${i === 0 ? `<div class="case-intro">${C.intro}</div>` : ""}
+      <div class="case-step">${s.text}</div>
+      <div class="opts" id="opts">${shuffle(s.options.map((o, n) => ({ o, n }))).map((x, k) => `<button class="opt" data-n="${x.n}"><span class="k">${"ABC"[k]}</span><span>${x.o.t}</span></button>`).join("")}</div>
+      <div id="after"></div></div>`;
+    pane.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      const o = s.options[+b.dataset.n]; pts += o.s;
+      $("#opts", pane).classList.add("done");
+      if (o.s !== 1) b.classList.add(o.s === 2 ? "ok" : "ko");
+      b.insertAdjacentHTML("beforeend", `<span class="pts p${o.s}">+${o.s}</span>`);
+      const best = s.options.reduce((a, x, n) => x.s > s.options[a].s ? n : a, 0);
+      if (o.s < 2) pane.querySelector(`.opt[data-n="${best}"]`).classList.add("ok");
+      $("#after", pane).innerHTML = `<div class="explain fade-in">${o.fb}</div><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn btn-primary" id="nx">${i < C.steps.length - 1 ? "Next decision →" : "See result"}</button></div>`;
+      $("#nx", pane).onclick = () => { i++; draw(); };
+    });
+  }
+  draw();
+}
+
+/* ========================================================================
+   DAILY REVIEW
+   ======================================================================== */
+function viewReview() {
+  const deck = dueCards();
+  app.innerHTML = `<div class="fade-in"><div class="eyebrow">Spaced repetition</div><h1 style="font-size:34px;margin:6px 0 6px">Daily review</h1>
+    <p class="muted" style="max-width:60ch;margin-bottom:26px">Cards you know come back at growing intervals (1, 3, 7, 16 and 35 days). Cards you miss come back today. Up to ${NEW_PER_DAY} new cards a day, starting with Corporate Lending.</p><div id="pane"></div></div>`;
+  Flash($("#pane"), deck, "Review", true);
+  const rd = redDue().length;
+  if (rd) $("#pane").insertAdjacentHTML("beforebegin", `<a class="card red-banner" href="#/redline" style="margin-bottom:22px"><div class="red-ico"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></div><div style="flex:1"><b>${rd} Redline clause${rd === 1 ? "" : "s"} to revisit</b><span class="muted">Clauses you missed come back here first.</span></div><span class="btn btn-line">Play →</span></a>`);
+}
+
+/* ========================================================================
+   LAB — numeric exercises with random data
+   ======================================================================== */
+const PV = (c, r, n) => c * (1 - Math.pow(1 + r, -n)) / r;
+const LAB = [
+  { id: "lev", route: "cl", name: "Leverage test", desc: "Net Debt / EBITDA and headroom", gen() {
+      const ebitda = rnd(80, 420, 5), cov = pick([3, 3.5, 4]), lev = rnd(cov - 1.2, cov + .4, .05);
+      const cash = rnd(10, 80, 5), net = Math.round(lev * ebitda), gross = net + cash, nl = net / ebitda, hr = (1 - net / (cov * ebitda)) * 100;
+      return { title: "December compliance certificate", given: [["Gross financial debt", gross + "m"], ["Cash", cash + "m"], ["LTM EBITDA", ebitda + "m"], ["Covenant", "max. " + fmt(cov) + "x"]],
+        fields: [{ label: "Net leverage", ans: nl, tol: .02, unit: "x" }, { label: "How far can EBITDA fall before a breach?", ans: hr, tol: 1, unit: "%" }, { label: "Result", choice: ["Compliant", "Breach"], ans: nl <= cov + 1e-9 ? 0 : 1 }],
+        explain: `Net Debt = ${gross} − ${cash} = <b>${net}m</b>. Leverage = ${net} / ${ebitda} = <b>${fmt(nl)}x</b> vs max. ${fmt(cov)}x → <b>${nl <= cov ? "compliant" : "breach"}</b>.<br>Headroom = 1 − ${net} / (${fmt(cov)} × ${ebitda}) = <b>${fmt(hr, 1)}%</b>${hr < 0 ? " (negative: already in breach)" : ""}.` };
+  }},
+  { id: "icr", route: "cl", name: "Interest cover", desc: "EBITDA / Net Finance Charges", gen() {
+      const ebitda = rnd(60, 300, 5), cov = pick([3.5, 4, 4.5]), icr = rnd(cov - .8, cov + 3, .1), nfc = +(ebitda / icr).toFixed(1), real = ebitda / nfc, hr = (1 - cov * nfc / ebitda) * 100;
+      return { title: "Interest cover test", given: [["LTM EBITDA", ebitda + "m"], ["Net Finance Charges", fmt(nfc, 1) + "m"], ["Covenant", "min. " + fmt(cov) + "x"]],
+        fields: [{ label: "Interest cover", ans: real, tol: .02, unit: "x" }, { label: "How far can EBITDA fall before a breach?", ans: hr, tol: 1, unit: "%" }],
+        explain: `ICR = ${ebitda} / ${fmt(nfc, 1)} = <b>${fmt(real)}x</b> (min. ${fmt(cov)}x).<br>Minimum EBITDA = ${fmt(cov)} × ${fmt(nfc, 1)} = ${fmt(cov * nfc, 1)}m → it can fall <b>${fmt(hr, 1)}%</b>.` };
+  }},
+  { id: "cure", route: "cl", name: "Equity cure", desc: "How much equity cures the breach", gen() {
+      const ebitda = rnd(80, 300, 5), cov = pick([3.5, 4, 4.5]), lev = rnd(cov + .15, cov + .9, .05), net = Math.round(lev * ebitda), cure = net - cov * ebitda, ebc = net / cov - ebitda;
+      return { title: "The sponsor offers an equity cure", given: [["Net Debt", net + "m"], ["LTM EBITDA", ebitda + "m"], ["Covenant", "max. " + fmt(cov) + "x"]],
+        fields: [{ label: "Debt cure: minimum injection to reduce debt", ans: cure, tol: .6, unit: "m" }, { label: "EBITDA cure: minimum injection added to EBITDA", ans: ebc, tol: .6, unit: "m" }],
+        explain: `Debt cure: maximum Net Debt = ${fmt(cov)} × ${ebitda} = ${fmt(cov * ebitda, 1)}m → injection = ${net} − ${fmt(cov * ebitda, 1)} = <b>${fmt(cure, 1)}m</b>.<br>EBITDA cure: required EBITDA = ${net} / ${fmt(cov)} = ${fmt(net / cov, 1)}m → injection = <b>${fmt(ebc, 1)}m</b>. That's why banks prefer debt cures: it takes more money to cure.` };
+  }},
+  { id: "dscr", route: "pf", name: "DSCR and lock-up", desc: "Debt service coverage", gen() {
+      const int = rnd(3, 12, .5), prin = rnd(5, 20, .5), d = rnd(1.0, 1.45, .01), cfads = +((int + prin) * d).toFixed(1), real = cfads / (int + prin);
+      const stt = real < 1.05 ? 2 : real < 1.10 ? 1 : 0;
+      return { title: "Six months of operations at a wind farm", given: [["CFADS", fmt(cfads, 1) + "m"], ["Interest", fmt(int, 1) + "m"], ["Principal", fmt(prin, 1) + "m"], ["Lock-up / Default", "1.10x / 1.05x"]],
+        fields: [{ label: "DSCR", ans: real, tol: .02, unit: "x" }, { label: "Status", choice: ["Distributes", "Lock-up", "Event of Default"], ans: stt }],
+        explain: `DSCR = ${fmt(cfads, 1)} / (${fmt(int, 1)} + ${fmt(prin, 1)}) = <b>${fmt(real)}x</b>.<br>${stt === 0 ? "Above 1.10x: it can distribute to the sponsors (if the other tests are met)." : stt === 1 ? "Between 1.05x and 1.10x: <b>lock-up</b>. Cash stays in the project, but it's not an Event of Default." : "Below 1.05x: <b>Event of Default</b>."}` };
+  }},
+  { id: "size", route: "pf", name: "Debt sizing", desc: "Maximum debt from a target DSCR", gen() {
+      const cf = rnd(8, 30, .5), n = pick([10, 12, 15, 18]), r = pick([.04, .045, .05, .055]), d = pick([1.20, 1.25, 1.30, 1.35]), ds = cf / d, debt = PV(ds, r, n);
+      return { title: "Sizing a solar loan (flat CFADS)", given: [["Annual CFADS (P90)", fmt(cf, 1) + "m"], ["Tenor", n + " years"], ["All-in rate", fmt(r * 100, 1) + "%"], ["Target DSCR", fmt(d) + "x"]],
+        fields: [{ label: "Maximum annual debt service", ans: ds, tol: .1, unit: "m" }, { label: "Maximum debt (PV of debt service)", ans: debt, tol: Math.max(.5, debt * .01), unit: "m" }],
+        explain: `Maximum debt service = ${fmt(cf, 1)} / ${fmt(d)} = <b>${fmt(ds)}m</b> per year.<br>Maximum debt = PV of an annuity: ${fmt(ds)} × (1 − (1+${fmt(r * 100, 1)}%)<sup>−${n}</sup>) / ${fmt(r * 100, 1)}% = <b>${fmt(debt, 1)}m</b>.<br>In real life it's also compared with the maximum gearing and the lower one is taken.` };
+  }},
+  { id: "llcr", route: "pf", name: "LLCR", desc: "Coverage over the loan life", gen() {
+      const cf = rnd(6, 25, .5), n = pick([8, 10, 12, 15]), r = pick([.04, .05, .06]), l = rnd(1.05, 1.6, .01), pv = PV(cf, r, n), debt = Math.round(pv / l), real = pv / debt;
+      return { title: "Annual review of an operating project", given: [["Expected annual CFADS", fmt(cf, 1) + "m"], ["Remaining years", n], ["Discount rate", fmt(r * 100, 1) + "%"], ["Outstanding debt", debt + "m"]],
+        fields: [{ label: "PV of CFADS", ans: pv, tol: Math.max(.5, pv * .01), unit: "m" }, { label: "LLCR", ans: real, tol: .02, unit: "x" }],
+        explain: `PV of CFADS = ${fmt(cf, 1)} × (1 − (1+${fmt(r * 100, 1)}%)<sup>−${n}</sup>) / ${fmt(r * 100, 1)}% = <b>${fmt(pv, 1)}m</b>.<br>LLCR = ${fmt(pv, 1)} / ${debt} = <b>${fmt(real)}x</b>.` };
+  }}
+];
+function viewLab(id) {
+  const ex = LAB.find(x => x.id === id) || LAB[0];
+  app.innerHTML = `<div class="fade-in"><div class="eyebrow">Practice with numbers</div><h1 style="font-size:34px;margin:6px 0 6px">Lab</h1>
+    <p class="muted" style="max-width:60ch;margin-bottom:24px">Every exercise generates new numbers. Decimals work with a point or a comma. +15 XP per solved exercise.</p>
+    <div class="lab-grid"><div class="lab-list">${LAB.map(x => `<a class="lab-item ${x.id === ex.id ? "on" : ""}" href="#/lab/${x.id}" style="text-decoration:none"><span class="chip ${x.route}">${x.route === "cl" ? "CORPORATE LENDING" : "PROJECT FINANCE"}</span><b>${x.name}</b><span>${x.desc}</span></a>`).join("")}</div>
+    <div id="pane"></div></div></div>`;
+  const pane = $("#pane");
+  function draw() {
+    const P = ex.gen(); const chosen = {};
+    pane.innerHTML = `<div class="card lab-ex fade-in"><span class="chip ${ex.route}" style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px">${ex.name.toUpperCase()}</span>
+      <h2 style="margin-top:10px">${P.title}</h2>
+      <div class="given">${P.given.map(g => `<div><span>${g[0]}</span><b>${g[1]}</b></div>`).join("")}</div>
+      <div class="fields">${P.fields.map((f, n) => `<div class="field" data-n="${n}"><label>${f.label}</label>${f.choice ? `<div class="seg">${f.choice.map((c, j) => `<button data-c="${j}">${c}</button>`).join("")}</div>` : `<div class="inp"><input inputmode="decimal" autocomplete="off" placeholder="0.00"><span class="unit">${f.unit}</span></div>`}<div class="ans"></div></div>`).join("")}</div>
+      <div class="row"><button class="btn btn-primary" id="chk">Check</button><button class="btn btn-ghost" id="new">New numbers</button></div>
+      <div id="after"></div></div>`;
+    pane.querySelectorAll(".seg").forEach(sg => sg.querySelectorAll("button").forEach(b => b.onclick = () => { sg.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on"); chosen[sg.parentElement.dataset.n] = +b.dataset.c; }));
+    $("#new", pane).onclick = draw;
+    $("#chk", pane).onclick = () => {
+      let all = true;
+      P.fields.forEach((f, n) => {
+        const el = pane.querySelector(`.field[data-n="${n}"]`); let good;
+        if (f.choice) { good = chosen[n] === f.ans; el.querySelector(".ans").innerHTML = good ? "" : `Answer: <b>${f.choice[f.ans]}</b>`; }
+        else { const v = (raw => parseFloat(raw.includes(".") ? raw.replace(/,/g, "") : raw.replace(",", ".")))(el.querySelector("input").value.trim()); good = isFinite(v) && Math.abs(v - f.ans) <= f.tol; el.querySelector(".ans").innerHTML = good ? "" : `Answer: <b>${fmt(f.ans)} ${f.unit}</b>`; }
+        el.classList.remove("ok", "ko"); el.classList.add(good ? "ok" : "ko"); if (!good) all = false;
+      });
+      $("#after", pane).innerHTML = `<div class="explain fade-in"><b>${all ? "All correct." : "Here's how it's calculated:"}</b>${P.explain}</div>`;
+      $("#chk", pane).disabled = true;
+      if (all) { S.lab++; save(); gain(15, "exercise"); }
+    };
+  }
+  draw();
+}
+
+/* ========================================================================
+   REDLINE — spot the flaw, pick the fix
+   ======================================================================== */
+function redDue() { const t = today(); return REDLINE.filter(r => S.red[r.id] && S.red[r.id].due <= t); }
+function redRound() {
+  const t = today();
+  const due = shuffle(redDue()), fresh = shuffle(REDLINE.filter(r => !S.red[r.id])), rest = shuffle(REDLINE.filter(r => S.red[r.id] && S.red[r.id].due > t));
+  return due.concat(fresh, rest).slice(0, 5);
+}
+function viewRedline() {
+  const solid = REDLINE.filter(r => (S.red[r.id] || {}).box >= 3).length, due = redDue().length;
+  app.innerHTML = `<div class="fade-in"><div class="eyebrow">Practice on real drafting</div><h1 style="font-size:34px;margin:6px 0 6px">Redline</h1>
+    <p class="muted" style="max-width:62ch;margin-bottom:24px">Each clause hides one problem for the lender. Tap the phrase that creates the risk, then choose how you'd fix it. Up to 3 points per clause: 1 for spotting the problem, 2 for the best fix.</p><div id="pane"></div></div>`;
+  const pane = $("#pane");
+  pane.innerHTML = `<div class="card red-start fade-in">
+      <div class="red-stats">
+        <div><b>${REDLINE.length}</b><span>clauses</span></div>
+        <div><b>${solid}</b><span>mastered</span></div>
+        <div><b>${due}</b><span>to revisit</span></div>
+        <div><b>${S.redBest || 0}/15</b><span>best round</span></div>
+      </div>
+      <div class="red-demo"><span class="ph-demo">"…and any other Security</span> <span class="ph-demo bad">customary for a company of a similar nature</span><span class="ph-demo">."</span></div>
+      <p class="muted" style="font-size:14px">Rounds of 5 clauses. Clauses you miss come back first; the ones you nail come back later and later.</p>
+      <button class="btn btn-primary" id="go">Start a round →</button></div>`;
+  $("#go", pane).onclick = () => Redline(pane, redRound());
+}
+function Redline(pane, round) {
+  let i = 0, pts = 0;
+  function draw() {
+    if (i >= round.length) {
+      const max = round.length * 3, prev = S.redBest || 0;
+      if (pts > prev) { S.redBest = pts; save(); }
+      pane.innerHTML = `<div class="card case empty fade-in"><div class="score-big">${pts}/${max}</div>
+        <h3>${pts === max ? "Clean redline" : pts >= max * .7 ? "Sharp eye" : "Worth another round"}</h3>
+        <p class="muted">${pts > prev && prev ? "New best round." : "Best round: " + Math.max(pts, prev) + "/15"}</p>
+        <div class="row" style="justify-content:center;margin-top:18px"><button class="btn btn-primary" id="again">Another round</button><a class="btn btn-ghost" href="#/">Home</a></div></div>`;
+      $("#again", pane).onclick = () => { round = redRound(); i = 0; pts = 0; draw(); };
+      return;
+    }
+    const r = round[i], m = mod(r.mod);
+    pane.innerHTML = `<div class="card case fade-in">
+      <div class="q-progress">${round.map((_, j) => `<i class="${j < i ? "ok" : j === i ? "cur" : ""}"></i>`).join("")}</div>
+      <div class="row" style="gap:8px"><span class="chip ${m.route}">MODULE ${m.num}</span><span class="muted" style="font-size:13px">${m.title}</span></div>
+      <h2 style="font-size:26px;margin:10px 0 0">${r.title}</h2>
+      ${r.ctx ? `<div class="ctx">${r.ctx}</div>` : ""}
+      <div class="clause" id="cl">${r.parts.map((p, n) => `<span class="ph" data-p="${n}">${esc(p)}</span>`).join("")}</div>
+      <div class="instr" id="instr">Step 1 · Tap the phrase that creates the risk</div>
+      <div id="act"></div></div>`;
+    const cl = $("#cl", pane);
+    cl.querySelectorAll(".ph").forEach(sp => sp.onclick = () => {
+      if (cl.classList.contains("locked")) return;
+      cl.classList.add("locked");
+      const pick = +sp.dataset.p, hit = pick === r.bad;
+      if (hit) sp.classList.add("hit"); else { sp.classList.add("miss"); cl.querySelector(`.ph[data-p="${r.bad}"]`).classList.add("bad"); }
+      if (hit) pts++;
+      $("#instr", pane).textContent = hit ? "Spotted · Step 2 · How would you fix it?" : "Not quite: the risk is in the red phrase · Step 2 · How would you fix it?";
+      const order = shuffle(r.fixes.map((f, n) => ({ ...f, n })));
+      $("#act", pane).innerHTML = `<div class="opts" id="opts" style="margin-top:14px">${order.map((f, k) => `<button class="opt" data-n="${f.n}"><span class="k">${"ABC"[k]}</span><span>${f.t}</span></button>`).join("")}</div><div id="after"></div>`;
+      pane.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+        const f = r.fixes[+b.dataset.n];
+        $("#opts", pane).classList.add("done");
+        if (f.s !== 1) b.classList.add(f.s === 2 ? "ok" : "ko");
+        b.insertAdjacentHTML("beforeend", `<span class="pts p${f.s}">+${f.s}</span>`);
+        if (f.s < 2) pane.querySelector(`.opt[data-n="${r.fixes.findIndex(x => x.s === 2)}"]`).classList.add("ok");
+        pts += f.s;
+        const st = S.red[r.id], good = hit && f.s === 2;
+        const box = good ? Math.min(5, (st ? st.box : 0) + 1) : 1;
+        S.red[r.id] = { box, due: addDays(today(), good ? BOX_DAYS[box] : 0) }; save();
+        gain((hit ? 5 : 0) + f.s * 5, "redline");
+        const rep = r.fixedParts || { [r.bad]: r.fixed };
+        const red = r.parts.map((p, n) => n in rep ? `<del>${esc(p)}</del><ins>${esc(rep[n])}</ins>` : esc(p)).join("");
+        $("#after", pane).innerHTML = `<div class="explain fade-in"><b>${f.s === 2 ? "Good fix." : f.s === 1 ? "Partly there." : "That doesn't fix it."}</b>${f.fb}<br><br><b style="display:inline">Why it matters:</b> ${r.why}</div>
+          <div class="eyebrow" style="margin:20px 0 6px">Suggested redline</div><div class="clause redlined">${red}</div>
+          <div class="row" style="justify-content:flex-end"><button class="btn btn-primary" id="nx">${i < round.length - 1 ? "Next clause →" : "See result"}</button></div>`;
+        $("#nx", pane).onclick = () => { i++; draw(); pane.scrollIntoView({ behavior: "smooth" }); };
+      });
+    });
+  }
+  draw();
+}
+
+/* ========================================================================
+   GLOSSARY
+   ======================================================================== */
+function viewGlossary() {
+  const all = [];
+  MODULES.forEach(m => m.cards.forEach(c => all.push({ m, c })));
+  all.sort((a, b) => a.c.front.localeCompare(b.c.front, "en"));
+  app.innerHTML = `<div class="fade-in"><div class="eyebrow">${all.length} terms</div><h1 style="font-size:34px;margin:6px 0 20px">Glossary</h1>
+    <div class="search"><span style="font-size:18px;color:var(--ink-3)">⌕</span><input id="q" placeholder="Search: pledge, DSCR, WHOA…" autocomplete="off"></div>
+    <div class="gl" id="gl"></div></div>`;
+  const gl = $("#gl"), q = $("#q");
+  function hl(t, s) { if (!s) return t; const i = t.toLowerCase().indexOf(s); return i < 0 ? t : t.slice(0, i) + "<mark>" + t.slice(i, i + s.length) + "</mark>" + t.slice(i + s.length); }
+  function draw() {
+    const s = q.value.trim().toLowerCase();
+    const list = all.filter(x => !s || (x.c.front + " " + strip(x.c.back)).toLowerCase().includes(s));
+    gl.innerHTML = list.length ? list.map(x => `<div class="card gl-item"><h3>${hl(esc(x.c.front), s)}</h3><p>${hl(esc(strip(x.c.back)), s)}</p><div class="src">Module ${x.m.num} · ${x.m.title}</div></div>`).join("") : `<p class="muted">No results.</p>`;
+  }
+  q.oninput = draw; draw();
+}
+
+/* ========================================================================
+   PROGRESS
+   ======================================================================== */
+function viewProgress() {
+  const days = []; for (let n = 13; n >= 0; n--) { const k = addDays(today(), -n); days.push({ k, v: S.days[k] || 0 }); }
+  const max = Math.max(DAILY_GOAL, ...days.map(d => d.v)), W = 560, H = 180, bw = W / 14;
+  const goalY = H - 24 - (DAILY_GOAL / max) * (H - 44);
+  const chart = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="XP per day">
+    <line x1="0" x2="${W}" y1="${goalY}" y2="${goalY}" stroke="var(--gold)" stroke-dasharray="4 4" stroke-width="1"/>
+    <text x="${W - 4}" y="${goalY - 6}" text-anchor="end" font-size="11" fill="var(--gold)">goal ${DAILY_GOAL}</text>
+    ${days.map((d, n) => { const h = (d.v / max) * (H - 44), x = n * bw + bw * .18, w = bw * .64, dd = d.k.slice(8); return `<rect x="${x}" y="${H - 24 - h}" width="${w}" height="${Math.max(h, 2)}" rx="5" fill="${d.v >= DAILY_GOAL ? "var(--terra)" : d.v ? "#D9A07F" : "var(--paper-2)"}"><title>${d.k}: ${d.v} XP</title></rect><text x="${x + w / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--ink-3)">${dd}</text>${d.v ? `<text x="${x + w / 2}" y="${H - 30 - h}" text-anchor="middle" font-size="10" fill="var(--ink-2)">${d.v}</text>` : ""}`; }).join("")}
+  </svg>`;
+  const boxes = [0, 0, 0, 0, 0, 0]; let tot = 0;
+  MODULES.forEach(m => m.cards.forEach((_, i) => { tot++; const st = S.cards[m.id + ":" + i]; boxes[st ? st.box : 0]++; }));
+  const bmax = Math.max(1, ...boxes);
+  const lv = level();
+  app.innerHTML = `<div class="fade-in"><div class="eyebrow">${lv.name} · ${S.xp} XP</div><h1 style="font-size:34px;margin:6px 0 22px">Your progress</h1>
+    <div class="prog-grid">
+      <div class="card prog-card"><h3>Last 14 days</h3><p class="muted" style="font-size:14px">${streak()}-day streak · ${days.reduce((a, d) => a + d.v, 0)} XP in the period</p><div class="chart">${chart}</div></div>
+      <div class="card prog-card"><h3>Term memory</h3><p class="muted" style="font-size:14px">${tot} cards by review box. The most solid ones are on the right.</p>
+        <div class="leitner">${boxes.map((b, n) => `<div><b>${b}</b><div class="col ${n === 5 ? "b5" : ""}" style="height:${(b / bmax) * 90}px;${n ? `opacity:${.45 + n * .11}` : "background:var(--paper-2)"}"></div><span>${n ? "Box " + n : "New"}</span></div>`).join("")}</div></div>
+      <div class="card prog-card" style="grid-column:1/-1"><h3>Mastery by module</h3><p class="muted" style="font-size:14px">Average of lessons read, cards mastered (box 3 or higher) and best quiz score.</p>
+        <div class="mastery">${MODULES.map(m => { const ms = mastery(m); return `<div class="m-row"><div><div class="lbl">${m.num} · ${m.title} <span>${ROUTES[m.route].name}</span></div>
+          <div class="seg3"><i style="width:${ms.L * 33.33}%;background:var(--gold)"></i><i style="width:${ms.C * 33.33}%;background:var(--terra)"></i><i style="width:${ms.Q * 33.33}%;background:var(--sage)"></i></div></div><div class="pct">${Math.round(ms.total * 100)}%</div></div>`; }).join("")}</div>
+        <div class="legend"><span><i style="background:var(--gold)"></i>Lessons</span><span><i style="background:var(--terra)"></i>Cards</span><span><i style="background:var(--sage)"></i>Quiz</span></div></div>
+      <div class="card prog-card" style="grid-column:1/-1"><h3>Your data</h3><p class="muted" style="font-size:14px;max-width:62ch">Progress is saved only in this browser. To move it to your phone or another computer, export it here and import it there.</p>
+        <div class="row" style="margin-top:16px"><button class="btn btn-line" id="exp">Export progress</button><label class="btn btn-line" style="cursor:pointer">Import<input type="file" id="imp" accept="application/json" hidden></label><span class="spacer"></span><button class="btn btn-ghost" id="rst" style="color:var(--rose)">Reset</button></div></div>
+    </div></div>`;
+  $("#exp").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" })); a.download = "clausula-progress-" + today() + ".json"; a.click(); };
+  $("#imp").onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { S = Object.assign(blank(), JSON.parse(t)); save(); toast("Progress imported"); render(); } catch (x) { toast("Invalid file"); } }); };
+  let armed = false;
+  $("#rst").onclick = e => { if (!armed) { armed = true; e.target.textContent = "Tap again to confirm"; setTimeout(() => { armed = false; if (e.target.isConnected) e.target.textContent = "Reset"; }, 3000); return; } S = blank(); save(); toast("Progress reset"); render(); };
+}
+
+render();
+})();
+
+</script>
+</body>
+</html>
