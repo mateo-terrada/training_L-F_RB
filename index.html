@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cláusula · Financial law for Lending</title>
@@ -344,6 +344,12 @@ mark{background:var(--gold-soft);color:inherit;border-radius:3px;padding:0 2px}
 
 .chip{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:6px;line-height:1.4}
 .red-ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Sync */
+.sync-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:22px;letter-spacing:.04em;word-break:break-all;font-weight:600;color:var(--ink);background:var(--paper);border:1px dashed var(--line-2);border-radius:12px;padding:12px 18px;display:inline-block;margin:14px 0 8px}
+.sdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:7px;background:var(--ink-3);vertical-align:1px}
+.sdot.ok{background:var(--sage)}.sdot.busy{background:var(--gold);animation:pulse 1s infinite}.sdot.error{background:var(--rose)}
+@keyframes pulse{50%{opacity:.35}}
 
 </style>
 </head>
@@ -1444,7 +1450,80 @@ function load() {
   try { const raw = localStorage.getItem(KEY); if (raw) return Object.assign(blank(), JSON.parse(raw)); } catch (e) {}
   return blank();
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function save() { saveLocal(); schedulePush(); }
+function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* ---------- sync across devices (Cloudflare Worker) ---------- */
+const SYNC_URL = "https://clausula-sync.jterrada.workers.dev";   // ← address of your Worker
+const SYNC_KEY = "clausula.sync";
+const SYNC_WORDS = "amber anchor apple arrow aspen autumn badge bamboo banner basil beacon birch bison blossom breeze bridge bronze cabin cactus candle canyon canvas cedar cherry cinder citrus clover cobalt comet copper coral cotton crystal dawn delta desert dune ember falcon fern fjord forest fossil garnet ginger glacier granite harbor hazel heron honey indigo island ivory jasmine juniper kettle lagoon lantern lemon linen lotus maple marble meadow mint mirror mosaic nectar nutmeg oasis olive onyx orchid otter pebble pepper pine planet plum poppy prairie quartz raven reef river saffron sage salmon sapphire satin shell sierra silver spruce stone summit sunset tango thistle tide timber topaz tulip tundra velvet violet walnut willow winter zephyr".split(" ");
+let syncCode = (() => { try { return localStorage.getItem(SYNC_KEY) || ""; } catch (e) { return ""; } })();
+let sync = { state: syncCode ? "busy" : "off", at: 0 }, pushTimer = null, syncing = null;
+
+function suggestCode() {
+  const r = new Uint32Array(3); crypto.getRandomValues(r);
+  return Array.from(r, x => SYNC_WORDS[x % SYNC_WORDS.length]).join("-");
+}
+/* Any phrase works: lower case, spaces become dashes. 8–40 characters. */
+function cleanCode(v) {
+  const c = String(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim()
+    .replace(/[\s_]+/g, "-").replace(/[^a-z0-9-]/g, "").replace(/-+/g, "-").replace(/^-|-$/g, "");
+  return c.length >= 8 && c.length <= 40 ? c : "";
+}
+/* Combine two progress records so nothing done on either device is lost. */
+function mergeState(a, b) {
+  a = Object.assign(blank(), a); b = Object.assign(blank(), b || {});
+  // A reset or import starts a new "epoch": the newest epoch wins outright on every device.
+  if ((b.epoch || 0) > (a.epoch || 0)) return b;
+  if ((a.epoch || 0) > (b.epoch || 0)) return a;
+  const union = (x, y) => Object.assign({}, x, y);
+  const maxOf = (x, y) => { const r = { ...x }; for (const k in y) r[k] = Math.max(r[k] || 0, y[k] || 0); return r; };
+  const newer = (x, y) => { const r = { ...x }; for (const k in y) { const p = r[k], q = y[k]; if (!p || (q.t || 0) > (p.t || 0) || (!q.t && !p.t && q.due > p.due)) r[k] = q; } return r; };
+  const m = blank();
+  m.lessons = union(a.lessons, b.lessons); m.quizOk = union(a.quizOk, b.quizOk);
+  m.quizBest = maxOf(a.quizBest, b.quizBest); m.caseBest = maxOf(a.caseBest, b.caseBest); m.days = maxOf(a.days, b.days);
+  m.cards = newer(a.cards, b.cards); m.red = newer(a.red, b.red);
+  m.lab = Math.max(a.lab || 0, b.lab || 0); m.redBest = Math.max(a.redBest || 0, b.redBest || 0);
+  m.xp = Math.max(Object.values(m.days).reduce((s, v) => s + v, 0), a.xp || 0, b.xp || 0);
+  m.newToday = a.newToday && a.newToday.d === today() ? a.newToday : b.newToday;
+  m.epoch = a.epoch || 0;
+  return m;
+}
+function setSync(state) { sync.state = state; if (state === "ok") sync.at = Date.now(); updatePill(); const el = $("#sync-status"); if (el) el.innerHTML = syncStatusText(); }
+function schedulePush() { if (!syncCode) return; clearTimeout(pushTimer); pushTimer = setTimeout(() => syncNow(), 1500); }
+/* Pull the saved copy, merge it with this device, save the result back. replace=true overwrites the server copy. */
+function syncNow(replace) {
+  if (!syncCode || !SYNC_URL) return Promise.resolve(false);
+  if (syncing) return syncing.then(() => syncNow(replace));
+  const url = SYNC_URL + "/sync/" + syncCode;
+  setSync("busy");
+  syncing = (async () => {
+    try {
+      const before = JSON.stringify(S);
+      if (!replace) {
+        const r = await fetch(url, { cache: "no-store" });
+        if (!r.ok) throw new Error(r.status);
+        const remote = await r.json();
+        if (remote && remote.s) S = mergeState(S, remote.s);
+      }
+      const w = await fetch(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ v: 1, at: Date.now(), s: S }) });
+      if (!w.ok) throw new Error(w.status);
+      saveLocal(); setSync("ok");
+      return JSON.stringify(S) !== before;
+    } catch (e) { setSync("error"); return false; }
+    finally { syncing = null; }
+  })();
+  return syncing;
+}
+function syncStatusText() {
+  if (!syncCode) return "Off on this device.";
+  if (sync.state === "busy") return "Syncing…";
+  if (sync.state === "error") return "Can't reach the sync server right now. Your progress is safe on this device and will sync next time.";
+  if (sync.state === "ok") return "Synced at " + new Date(sync.at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + ".";
+  return "";
+}
+function refreshAfterSync(changed) { if (!changed) return; const v = route()[0] || ""; if (v === "" || v === "progress" || v === "home") render(); else updatePill(); }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && syncCode) syncNow().then(refreshAfterSync); });
 
 /* ---------- utilities ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -1485,7 +1564,7 @@ function toast(msg, gold) {
   const t = document.createElement("div"); t.className = "toast" + (gold ? " gold" : ""); t.textContent = msg;
   $("#toasts").appendChild(t); setTimeout(() => t.remove(), 2500);
 }
-function updatePill() { const p = $("#xp-pill"); if (p) p.innerHTML = `<span class="dot">✦</span>${S.xp} XP · ${streak()}🔥`; }
+function updatePill() { const p = $("#xp-pill"); if (p) p.innerHTML = `<span class="dot">✦</span>${S.xp} XP · ${streak()}🔥${typeof syncCode !== "undefined" && syncCode ? `<span class="sdot ${sync.state}" title="Sync: ${sync.state}"></span>` : ""}`; }
 
 /* ---------- mastery per module ---------- */
 function mastery(m) {
@@ -1513,7 +1592,7 @@ function rate(k, knew) {
   const st = S.cards[k], isNew = !st;
   let box = st ? st.box : 0;
   box = knew ? Math.min(5, box + 1) : 1;
-  S.cards[k] = { box, due: addDays(today(), knew ? BOX_DAYS[box] : 0) };
+  S.cards[k] = { box, due: addDays(today(), knew ? BOX_DAYS[box] : 0), t: Date.now() };
   if (isNew) { if (S.newToday.d !== today()) S.newToday = { d: today(), n: 0 }; S.newToday.n++; }
   save();
   if (knew) gain(isNew ? 2 : 3);
@@ -1936,7 +2015,7 @@ function Redline(pane, round) {
         pts += f.s;
         const st = S.red[r.id], good = hit && f.s === 2;
         const box = good ? Math.min(5, (st ? st.box : 0) + 1) : 1;
-        S.red[r.id] = { box, due: addDays(today(), good ? BOX_DAYS[box] : 0) }; save();
+        S.red[r.id] = { box, due: addDays(today(), good ? BOX_DAYS[box] : 0), t: Date.now() }; save();
         gain((hit ? 5 : 0) + f.s * 5, "redline");
         const rep = r.fixedParts || { [r.bad]: r.fixed };
         const red = r.parts.map((p, n) => n in rep ? `<del>${esc(p)}</del><ins>${esc(rep[n])}</ins>` : esc(p)).join("");
@@ -1995,16 +2074,30 @@ function viewProgress() {
         <div class="mastery">${MODULES.map(m => { const ms = mastery(m); return `<div class="m-row"><div><div class="lbl">${m.num} · ${m.title} <span>${ROUTES[m.route].name}</span></div>
           <div class="seg3"><i style="width:${ms.L * 33.33}%;background:var(--gold)"></i><i style="width:${ms.C * 33.33}%;background:var(--terra)"></i><i style="width:${ms.Q * 33.33}%;background:var(--sage)"></i></div></div><div class="pct">${Math.round(ms.total * 100)}%</div></div>`; }).join("")}</div>
         <div class="legend"><span><i style="background:var(--gold)"></i>Lessons</span><span><i style="background:var(--terra)"></i>Cards</span><span><i style="background:var(--sage)"></i>Quiz</span></div></div>
-      <div class="card prog-card" style="grid-column:1/-1"><h3>Your data</h3><p class="muted" style="font-size:14px;max-width:62ch">Progress is saved only in this browser. To move it to your phone or another computer, export it here and import it there.</p>
+      <div class="card prog-card" style="grid-column:1/-1"><h3>Sync across devices</h3>
+        ${syncCode ? `<p class="muted" style="font-size:14px;max-width:62ch">Your progress is saved online under this code. Enter the same code on your other devices to share it.</p>
+          <div class="sync-code">${syncCode}</div><p class="muted" id="sync-status" style="font-size:13px">${syncStatusText()}</p>
+          <div class="row" style="margin-top:14px"><button class="btn btn-primary" id="snow">Sync now</button><button class="btn btn-line" id="scopy">Copy code</button><span class="spacer"></span><button class="btn btn-ghost" id="soff">Turn off on this device</button></div>`
+        : `<p class="muted" style="font-size:14px;max-width:62ch">Keep the same progress on your phone and laptop. Pick a sync code (any phrase of 8 or more characters, or keep the suggestion) and type the same code on each device.</p>
+          <div class="row" style="margin-top:14px"><div class="field" style="margin:0;flex:1;min-width:220px"><div class="inp" style="max-width:340px"><input id="scode" value="${suggestCode()}" autocomplete="off" autocapitalize="none" spellcheck="false"></div></div><button class="btn btn-primary" id="sjoin">Start syncing</button></div>`}
+      </div>
+      <div class="card prog-card" style="grid-column:1/-1"><h3>Your data</h3><p class="muted" style="font-size:14px;max-width:62ch">Download a copy of your progress as a backup, or load one back in.</p>
         <div class="row" style="margin-top:16px"><button class="btn btn-line" id="exp">Export progress</button><label class="btn btn-line" style="cursor:pointer">Import<input type="file" id="imp" accept="application/json" hidden></label><span class="spacer"></span><button class="btn btn-ghost" id="rst" style="color:var(--rose)">Reset</button></div></div>
     </div></div>`;
   $("#exp").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" })); a.download = "clausula-progress-" + today() + ".json"; a.click(); };
-  $("#imp").onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { S = Object.assign(blank(), JSON.parse(t)); save(); toast("Progress imported"); render(); } catch (x) { toast("Invalid file"); } }); };
+  $("#imp").onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { S = Object.assign(blank(), JSON.parse(t), { epoch: Date.now() }); saveLocal(); syncNow(true); toast("Progress imported"); render(); } catch (x) { toast("Invalid file"); } }); };
   let armed = false;
-  $("#rst").onclick = e => { if (!armed) { armed = true; e.target.textContent = "Tap again to confirm"; setTimeout(() => { armed = false; if (e.target.isConnected) e.target.textContent = "Reset"; }, 3000); return; } S = blank(); save(); toast("Progress reset"); render(); };
+  $("#rst").onclick = e => { if (!armed) { armed = true; e.target.textContent = "Tap again to confirm"; setTimeout(() => { armed = false; if (e.target.isConnected) e.target.textContent = "Reset"; }, 3000); return; } S = Object.assign(blank(), { epoch: Date.now() }); saveLocal(); syncNow(true); toast("Progress reset"); render(); };
+  const setCode = c => { syncCode = c; try { c ? localStorage.setItem(SYNC_KEY, c) : localStorage.removeItem(SYNC_KEY); } catch (e) {} };
+  if ($("#sjoin")) $("#sjoin").onclick = () => { const c = cleanCode($("#scode").value); if (!c) { toast("Use at least 8 letters or numbers"); return; } setCode(c); render(); syncNow().then(ch => { render(); toast(sync.state === "ok" ? (ch ? "Synced · progress combined" : "Sync is on") : "Code saved · will sync when online"); }); };
+  if ($("#snow")) $("#snow").onclick = () => syncNow().then(ch => { render(); toast(sync.state === "ok" ? (ch ? "Synced · new progress loaded" : "Up to date") : "Couldn't sync right now"); });
+  if ($("#scopy")) $("#scopy").onclick = () => { try { navigator.clipboard.writeText(syncCode).then(() => toast("Code copied"), () => toast(syncCode)); } catch (e) { toast(syncCode); } };
+  let offArmed = false;
+  if ($("#soff")) $("#soff").onclick = e => { if (!offArmed) { offArmed = true; e.target.textContent = "Tap again to turn off"; setTimeout(() => { offArmed = false; if (e.target.isConnected) e.target.textContent = "Turn off on this device"; }, 3000); return; } setCode(""); sync.state = "off"; updatePill(); toast("Sync turned off here · progress kept on this device"); render(); };
 }
 
 render();
+if (syncCode) syncNow().then(refreshAfterSync);
 })();
 
 </script>
