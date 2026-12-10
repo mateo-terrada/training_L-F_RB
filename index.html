@@ -2427,7 +2427,7 @@ function viewLab(id) {
   const ex = LAB.find(x => x.id === id) || LAB[0];
   app.innerHTML = `<div class="fade-in"><div class="eyebrow">Practice with numbers</div><h1 style="font-size:34px;margin:6px 0 6px">Lab</h1>
     <p class="muted" style="max-width:60ch;margin-bottom:24px">Every exercise generates new numbers. Decimals work with a point or a comma. +15 XP per solved exercise.</p>
-    <div class="lab-grid"><div class="lab-list">${LAB.map(x => `<a class="lab-item ${x.id === ex.id ? "on" : ""}" href="#/lab/${x.id}" style="text-decoration:none"><span class="chip ${x.route}">${x.route === "cl" ? "CORPORATE LENDING" : "PROJECT FINANCE"}</span><b>${x.name}</b><span>${x.desc}</span></a>`).join("")}</div>
+    <div class="lab-grid"><div class="lab-list">${LAB.map(x => `<a class="lab-item ${x.id === ex.id ? "on" : ""}" href="#/lab/${x.id}" style="text-decoration:none"><span class="chip ${x.route}">${ROUTES[x.route].name.toUpperCase()}</span><b>${x.name}</b><span>${x.desc}</span></a>`).join("")}</div>
     <div id="pane"></div></div></div>`;
   const pane = $("#pane");
   function draw() {
