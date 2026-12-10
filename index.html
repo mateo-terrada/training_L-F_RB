@@ -450,6 +450,19 @@ const MODULES = [
 <p>Then the question that matters most: <b>what is non-standard compared with the LMA template or the bank's precedent?</b> Every deviation needs a reason and a price.</p>`,
       deal: "For your investment grade Transport & Mobility clients, most of the action is in questions 4, 6 (if there's a covenant) and 8, plus change of control.",
       trap: "Commenting on everything. A good comment picks the two or three points that actually move risk, and explains why."
+    },
+    {
+      title: "Syndication and the secondary market",
+      body: `<p>A <b>syndicated loan</b> is one agreement with several lenders. Each lends on a <b>several</b> basis: if one bank fails to fund, the others don't have to cover for it.</p>
+<p>Three ways to build the syndicate:</p>
+<ul><li><b>Underwritten:</b> the arrangers guarantee the full amount and sell it down afterwards; whatever they can't sell, they keep. Higher fees. Standard in leveraged deals.</li>
+<li><b>Best-efforts:</b> the arrangers commit part and try to find the rest; the borrower bears the risk of a shortfall.</li>
+<li><b>Club deal:</b> a smaller loan agreed upfront with relationship banks, often in equal shares.</li></ul>
+<p><b>Who does what:</b> the mandated lead arranger negotiates the terms; the bookrunner runs the sale to other lenders; the facility agent acts for the lenders (not the borrower) as postman and paying agent during the life of the loan; the security agent holds the security for everyone.</p>
+<p><b>Selling a loan later:</b> by <b>novation</b> (the buyer takes over all rights and obligations, the usual route), <b>assignment</b> (rights only) or <b>sub-participation</b> (a private deal between seller and buyer: the borrower isn't involved and the buyer has no direct claim against it). Once a price is agreed, "a trade is a trade": if the borrower refuses consent, the parties settle by sub-participation instead.</p>
+<p>Two concepts added after 2008: a <b>Defaulting Lender</b> (a bank that fails to fund) can be replaced and loses its vote, and an <b>Impaired Agent</b> can be removed by the Majority Lenders.</p>`,
+      deal: "When you look at who holds a deal, check the roles: a bank that is arranger and bookrunner carries underwriting risk until it sells down; a plain participant relies on the agent for information.",
+      trap: "Assuming a bank that sold by sub-participation has left the deal. It's still the lender of record and still votes, while someone else carries the economic risk."
     }
   ],
   cards: [
@@ -465,7 +478,11 @@ const MODULES = [
     { front: "Transfer certificate", back: "Standard LMA document to transfer a lender's position by novation; the agent signs it and the transfer takes effect." },
     { front: "Commitment fee", back: "Fee on the undrawn part of the commitment (typically a % of the margin). Compensates the bank for reserving capital." },
     { front: "Margin ratchet", back: "Margin that moves up or down with an indicator: leverage, rating or, in sustainable loans, ESG KPIs." },
-    { front: "Sacred rights", back: "Matters that need every lender's consent: payment dates, margin, amounts, currency, release of guarantees or security, voting thresholds." }
+    { front: "Sacred rights", back: "Matters that need every lender's consent: payment dates, margin, amounts, currency, release of guarantees or security, voting thresholds." },
+    { front: "Underwritten deal", back: "The arrangers guarantee the full loan amount and sell it down later; whatever they can't sell, they keep. Higher fees than best-efforts." },
+    { front: "Sub-participation", back: "A private deal in which the buyer takes the economic risk of a loan, but the seller stays lender of record. The borrower isn't a party." },
+    { front: "Defaulting Lender", back: "A lender that fails to fund or repudiates the documents. It can be replaced and its vote is disregarded." },
+    { front: "\"A trade is a trade\"", back: "Once a loan trade is agreed, it stands even if the borrower refuses consent; the parties then settle by sub-participation." }
   ],
   quiz: [
     { q: "Which decision normally requires the consent of ALL lenders?", options: ["Waiving a breach of the leverage covenant", "Extending the final maturity date", "Approving the accession of a new Guarantor", "Instructing the agent to accelerate the loans"], a: 1, why: "Maturity, margin and amount touch each bank's economics: they are All Lender matters. A covenant waiver is typically Majority Lenders." },
@@ -474,7 +491,8 @@ const MODULES = [
     { q: "Which part of a term sheet is usually binding?", options: ["The margin, fees and repayment schedule, once both sides sign", "The financial covenants, if signed by the borrower", "Confidentiality, costs, exclusivity, governing law", "The whole term sheet, as a pre-contract"], a: 2, why: "The commercial terms don't bind; the \"procedural\" clauses do, so they're drafted as binding." },
     { q: "An investment grade transport client asks to remove the RCF clean-down. What risk does that clause address?", options: ["Interest rate risk on the revolving loans", "The RCF being used as permanent debt", "Withholding tax on payments to the lenders", "The arrangers failing to syndicate the RCF"], a: 1, why: "The clean-down shows the RCF covers temporary needs. In IG it's often dropped; in leveraged it's more commonly requested." },
     { q: "The increased costs clause protects the bank against…", options: ["A downgrade of the borrower's credit rating", "New regulatory costs of keeping the loan", "The borrower prepaying earlier than expected", "A negative reference rate reducing the yield"], a: 1, why: "It passes new costs arising from regulatory changes, such as higher capital requirements, to the borrower." },
-    { q: "You get a new term sheet. Which question adds the most value to your comment?", options: ["Is the margin above the bank's average for this sector?", "What deviates from the template or precedent, and why?", "Is the agreement governed by English or Dutch law?", "How many lenders will join the syndicate at closing?"], a: 1, why: "Knowing the template lets you spot what's unusual. Every deviation needs a reason and a price." }
+    { q: "You get a new term sheet. Which question adds the most value to your comment?", options: ["Is the margin above the bank's average for this sector?", "What deviates from the template or precedent, and why?", "Is the agreement governed by English or Dutch law?", "How many lenders will join the syndicate at closing?"], a: 1, why: "Knowing the template lets you spot what's unusual. Every deviation needs a reason and a price." },
+    { q: "A bank sells its loan by sub-participation. Who votes on a later waiver?", options: ["The buyer, as the new owner of the economic risk", "The selling bank, still the lender of record", "Both, each for half of the commitment", "Nobody, until the borrower consents to the sale"], a: 1, why: "Sub-participation doesn't transfer the loan itself: the seller stays lender of record and keeps the vote." }
   ],
   case: {
     title: "First term sheet in Transport & Mobility",
@@ -866,6 +884,17 @@ const MODULES = [
 <p>That's what <b>direct agreements</b> with key counterparties (EPC, O&M, offtaker) are for: if the SPV defaults, the counterparty notifies the bank and gives it a <b>step-in</b> period to replace the SPV or appoint someone else, before terminating.</p>`,
       deal: "Your legal background is a direct advantage here: checking whether the direct agreements give enough cure periods and whether step-in actually works.",
       trap: "Assuming the counterparty can't terminate. Without a direct agreement, a project contract can fall away before the bank can act."
+    },
+    {
+      title: "Dutch renewables: subsidy, prices and the grid",
+      body: `<p><b>How SDE++ works.</b> The subsidy pays the gap between a fixed <b>base amount</b> (basisbedrag: the cost price per kWh, fixed for the whole subsidy period) and the <b>correction amount</b> (correctiebedrag: roughly the market value of what the project produces). When market prices rise, the subsidy shrinks; when they fall, it grows.</p>
+<p><b>The floor.</b> The correction amount can't go below the <b>base energy price</b> (basisenergieprijs). If market prices fall below that floor, the subsidy stops growing: from there down, the project carries the price risk itself. That's why the bank's downside cases look at prices at and below the floor.</p>
+<p><b>Cash timing.</b> The subsidy is paid in monthly advances based on a provisional correction amount, then settled after each year, which can mean paying money back. Subsidised production is also capped at a maximum number of full-load hours.</p>
+<p><b>Negative prices.</b> For SDE++ rounds from 2023 onwards, no subsidy is paid for any period with a negative day-ahead price; for the 2016–2022 rounds, for blocks of six hours or more. As more solar comes online, negative-price hours increase, so the subsidy protects less than its headline suggests.</p>
+<p><b>Capture price.</b> Solar parks all produce at the same hours, pushing prices down exactly when they sell ("cannibalisation"). The price a project actually captures is often well below the average market price. This matters for any merchant revenue or market-indexed PPA.</p>
+<p><b>The grid.</b> In large parts of the country the grid is full, and thousands of parties are queuing for feed-in capacity. A connection without transport capacity is worthless. Watch for <b>non-firm or flexible grid contracts</b> (the grid operator can limit output), the curtailment assumed in the model, and the timing risk of the connection itself.</p>`,
+      deal: "This is why batteries keep coming up: next to a solar park, a battery can move output away from negative-price hours and ease grid limits. Expect PF deals that combine the two.",
+      trap: "Reading SDE++ as a fixed tariff. It's a top-up with a floor and exclusions, and the lender's downside sits in those gaps."
     }
   ],
   cards: [
@@ -880,7 +909,11 @@ const MODULES = [
     { front: "Opstalrecht", back: "Right of superficies (art. 5:101 BW). Prevents turbines passing to the landowner; mortgaged in favour of the bank." },
     { front: "Direct agreement", back: "Contract between the bank and a project counterparty: notice of SPV default, cure period and step-in right." },
     { front: "Step-in rights", back: "The bank's right to step in and replace the SPV (or appoint someone) in a project contract before it's terminated." },
-    { front: "Revenue stacking", back: "In batteries: combining revenues from several markets (arbitrage, grid services, capacity). More volatile than a PPA." }
+    { front: "Revenue stacking", back: "In batteries: combining revenues from several markets (arbitrage, grid services, capacity). More volatile than a PPA." },
+    { front: "SDE++ base amount", back: "Basisbedrag: the cost price per kWh, fixed for the whole subsidy period. The subsidy tops the market value up to this amount." },
+    { front: "SDE++ floor (base energy price)", back: "Basisenergieprijs: the correction amount can't fall below it, so below this market price the subsidy stops growing and the project carries the price risk." },
+    { front: "Capture price", back: "The average price a project actually earns for its output. For solar it's often well below the market average, because all parks produce at the same hours." },
+    { front: "Non-firm grid connection", back: "A connection where the grid operator can limit the project's output at congested times. Curtailment must be in the banking case." }
   ],
   quiz: [
     { q: "What's the main goal of the security package in PF?", options: ["To sell the turbines and other assets one by one", "To take control and keep the project running", "To reduce the project's tax bill", "To satisfy the AFM's conduct rules for project lending"], a: 1, why: "The value is in the running project, not in individual assets." },
@@ -888,7 +921,8 @@ const MODULES = [
     { q: "The bank sizes the debt of a solar park on…", options: ["The P50 case, as the most likely outcome", "A conservative case, such as P90", "The sponsor's base case, after due diligence", "The average of the last five years' output"], a: 1, why: "The debt must be repaid even in bad years." },
     { q: "What does a direct agreement protect?", options: ["The project against interest rate movements", "The lenders' chance to cure and step in", "The sponsor's rating during construction", "The subsidy if the project changes hands"], a: 1, why: "It gives the bank time to save the contract." },
     { q: "If delay LDs are capped low and construction is 6 months late…", options: ["Nothing, because the EPC contractor carries all delay risk", "The SPV may lack cash for interest, unless the sponsor supports it", "The bank is paid anyway through the PPA", "The EPC contractor must pay the interest"], a: 1, why: "Without revenues or sufficient LDs, debt service is uncovered." },
-    { q: "A BESS without a fixed-price contract is…", options: ["Riskier, because merchant revenues are volatile", "As safe as a wind farm with a long-term PPA", "Low-risk, because batteries have no fuel or resource risk", "Not financeable with bank debt"], a: 0, why: "It can be financed, but with more cover, floors or tolling and lower leverage." }
+    { q: "A BESS without a fixed-price contract is…", options: ["Riskier, because merchant revenues are volatile", "As safe as a wind farm with a long-term PPA", "Low-risk, because batteries have no fuel or resource risk", "Not financeable with bank debt"], a: 0, why: "It can be financed, but with more cover, floors or tolling and lower leverage." },
+    { q: "Market prices fall below the SDE++ base energy price. What happens?", options: ["The subsidy keeps rising to cover the full gap", "The subsidy stops rising; the project bears further falls", "The subsidy is suspended until prices recover", "The base amount is reset to the new market level"], a: 1, why: "The correction amount has a floor. Below it, the subsidy no longer grows, so the project carries the rest of the price fall." }
   ],
   case: {
     title: "Solar park running late",
@@ -956,6 +990,31 @@ const MODULES = [
 <p><b>COD / completion</b>: technical (performance, availability) and financial tests. Until completion, the sponsor usually provides <b>completion support</b>. The <b>longstop date</b> is the deadline: if missed, it's an Event of Default and may allow the offtaker to terminate.</p>`,
       deal: "The conversion from construction to operations is when the agreement changes most: the DSRA is funded, sponsor support is released and DSCR testing starts.",
       trap: "Not aligning the longstop dates of the loan, the EPC and the PPA. If they differ, someone is left exposed."
+    },
+    {
+      title: "Base case, banking case and sensitivities",
+      body: `<p>The sponsor's <b>base case</b> shows the most likely outcome: typically P50 production and its own price view. The bank sizes and tests the debt on its own <b>banking case</b>: P90 (or one-year P99) production, conservative prices, the technical adviser's view on availability and operating costs, and the agreed hedging.</p>
+<p>On top of the banking case, credit asks for <b>sensitivities</b>, one variable at a time, for example:</p>
+<ul><li>production down (P99, lower availability, more curtailment)</li><li>prices down (lower capture price, more negative-price hours)</li><li>operating costs up (e.g. +10%)</li><li>interest rates up on the unhedged part of the debt</li><li>construction delay of a few months</li><li>a combined downside</li></ul>
+<p>For each one you check the minimum DSCR and whether it stays above the lock-up and default levels.</p>
+<p><b>Breakevens</b> ask the reverse question: how far can one variable move before the project hits lock-up, or a DSCR of 1.00x? Because operating costs are largely fixed, a 10% fall in revenue cuts CFADS by more than 10%. A project that only breaks even after a 35% revenue fall is robust; one that breaks at 8% is not.</p>
+<p>The analyst's job is to understand why each assumption is what it is, check the model against the contracts (PPA price, EPC cost, O&M fees, subsidy terms) and explain the results in plain language.</p>`,
+      deal: "Ask for the model audit report too: large PF models are checked by an independent model auditor before financial close. The Lab now has a breakeven exercise.",
+      trap: "Running sensitivities only on the sponsor's case. Stressing an optimistic base just gives an optimistic range."
+    },
+    {
+      title: "Monitoring a project after closing",
+      body: `<p>After financial close, the project moves into portfolio monitoring. The routine:</p>
+<ul><li><b>Ratio compliance:</b> on each calculation date, check the DSCR certificate (historic and projected) against the lock-up and default levels, and rebuild it from the operating figures.</li>
+<li><b>Accounts and waterfall:</b> confirm the cash went through the accounts in the right order, and that the DSRA and maintenance reserve are fully funded, or that any letter of credit replacing them is valid and from an acceptable bank.</li>
+<li><b>Distributions:</b> before any payment to the sponsor, check every distribution condition: ratios, reserves, no Default.</li>
+<li><b>Operations:</b> production against P50 and P90, availability, curtailment and major incidents, from the operating reports and the technical adviser.</li>
+<li><b>Insurance:</b> renewed every year, with the lenders named as loss payee.</li>
+<li><b>Hedging:</b> swaps still in place for the required share of the debt.</li>
+<li><b>Annual review, waivers and amendments:</b> e.g. adding a battery to a solar park, changing the O&M contractor, or a late report.</li></ul>
+<p>Most monitoring questions come down to one: is the cash going where the documents say, and is the downside still covered?</p>`,
+      deal: "A request to add a battery or repower a wind farm is a small new deal in itself: new contracts, new risks, a fresh look at the model.",
+      trap: "Treating a late or incomplete report as admin. Late reporting is often the first sign of trouble, and usually a Default in its own right."
     }
   ],
   cards: [
@@ -970,7 +1029,11 @@ const MODULES = [
     { front: "LTA", back: "Lenders' technical adviser: validates schedule, budget, progress certificates and completion tests." },
     { front: "Equity first", back: "The sponsor contributes all its equity before the bank funds." },
     { front: "Longstop date", back: "Deadline for completion. If missed: Event of Default and possibly PPA termination." },
-    { front: "Gearing", back: "Debt / total project cost (or debt / debt + equity). A limit that complements the DSCR in sizing." }
+    { front: "Gearing", back: "Debt / total project cost (or debt / debt + equity). A limit that complements the DSCR in sizing." },
+    { front: "Banking case", back: "The lender's own model case: P90 or one-year P99 production, conservative prices and the technical adviser's assumptions. Debt is sized on it." },
+    { front: "Breakeven", back: "How far one variable (e.g. revenue) can move before the DSCR reaches lock-up or 1.00x." },
+    { front: "Model audit", back: "Independent check of the financial model's logic and formulas before financial close." },
+    { front: "Loss payee", back: "The lenders named on the project's insurance, so claim payouts go to them (or through the accounts they control)." }
   ],
   quiz: [
     { q: "CFADS 12m, interest 4m, principal 6m. DSCR =", options: ["1.20x", "2.00x", "3.00x", "0.83x"], a: 0, why: "12 / (4 + 6) = 1.20x." },
@@ -978,7 +1041,9 @@ const MODULES = [
     { q: "In the waterfall, the DSRA is topped up…", options: ["Before operating costs, to protect lenders first", "After debt service, before distributions", "After distributions, from the sponsors' share", "Only at COD, and never again during operations"], a: 1, why: "First opex and senior debt service, then reserves, then subordinated debt and distributions." },
     { q: "Sculpting means…", options: ["Level instalments over the life", "Keeping the DSCR constant", "A single bullet at maturity", "Capitalising interest during construction"], a: 1, why: "Debt service = CFADS / target DSCR in each period." },
     { q: "Why does the tail exist?", options: ["To earn more interest over a longer loan life", "To keep cash flows for a restructuring", "Because ECB rules require a minimum tenor buffer", "To fund the EPC retention after completion"], a: 1, why: "It's a cushion: if the project struggles, the loan can be extended without running out of contracted revenue." },
-    { q: "Equity first protects the bank because…", options: ["Sponsor equity absorbs construction losses first", "It lowers the interest rate on the loan", "It removes construction risk for the lenders", "It's a legal requirement in the Netherlands"], a: 0, why: "The bank only takes risk once the sponsor's capital is already invested." }
+    { q: "Equity first protects the bank because…", options: ["Sponsor equity absorbs construction losses first", "It lowers the interest rate on the loan", "It removes construction risk for the lenders", "It's a legal requirement in the Netherlands"], a: 0, why: "The bank only takes risk once the sponsor's capital is already invested." },
+    { q: "Revenue 20m, fixed opex 6m, debt service 10m. How far can revenue fall before the DSCR reaches 1.00x?", options: ["20%", "30%", "40%", "50%"], a: 0, why: "CFADS is 14m. At 1.00x it must equal 10m, so revenue can fall to 16m: a 20% fall (CFADS falls 29%)." },
+    { q: "Why does credit run sensitivities on the banking case rather than the sponsor's case?", options: ["Because the sponsor case is confidential to the sponsor", "An optimistic base only gives an optimistic range", "Because regulators require a banking case for every deal", "Because the sponsor case excludes debt service"], a: 1, why: "Stresses on top of an optimistic base still look optimistic. The bank stresses its own conservative case." }
   ]
 },
 
@@ -1089,6 +1154,19 @@ const MODULES = [
 <p>Regulatory context: the ECB's <b>guidance on leveraged transactions</b> (2017) expects total leverage above 6x EBITDA to be exceptional and requires banks to monitor these deals closely. For a significant bank supervised by the ECB, that shapes appetite and approval.</p>`,
       deal: "LL work is typically about half new deals and half reviews, much like CL but faster. These six questions apply to both.",
       trap: "Focusing on the sponsor's case. Credit wants the bank's own downside case, with lower EBITDA and higher rates."
+    },
+    {
+      title: "Investment grade vs leveraged documents",
+      body: `<p>Both LMA templates share the same skeleton. What changes is how much control the lenders have over the borrower.</p>
+<ul><li><b>Financial covenants:</b> in the investment grade template the clause is left blank, to be agreed deal by deal (often one covenant, or none). The leveraged template fills it: leverage, interest cover, cashflow cover and a capex limit, usually tested quarterly against the base case model.</li>
+<li><b>General undertakings:</b> a few pages in investment grade (negative pledge, disposals, mergers, change of business); many more in leveraged, with baskets controlling every way value can leave the group.</li>
+<li><b>Mandatory prepayment:</b> in investment grade mainly illegality and change of control. In leveraged also the proceeds of disposals, insurance claims and claims under the acquisition, plus a share of excess cashflow every year.</li>
+<li><b>Security and guarantees:</b> usually none in investment grade. In leveraged, a full package from the target group, shaped by the <b>Agreed Security Principles</b> and a <b>guarantor coverage</b> test.</li>
+<li><b>Acquisition protections:</b> <b>certain funds</b> (the bank must fund the acquisition except for major defaults, typically for 3–6 months) and a <b>clean-up period</b> (around 3–4 months to fix inherited breaches in the target).</li>
+<li><b>Voting:</b> loans bought by sponsor affiliates are counted as zero in votes, and some changes need a super majority.</li></ul>
+<p><b>The structure:</b> the sponsor invests in a Topco; the money flows down (equity plus a subordinated intra-group loan) to the bidco, which borrows the senior facilities and buys the target. Term Loan A amortises and is held by banks; Term Loan B is a longer bullet, held largely by institutional investors. A <b>hedging letter</b> obliges the borrower to fix the interest rate on part of the debt.</p>`,
+      deal: "Reading the two templates side by side is the fastest way to prepare for LL: for each clause you know from your investment grade deals, ask what the leveraged version adds and why the lender needs it.",
+      trap: "Thinking leveraged documents are simply stricter. In places they give the borrower more room (baskets, cures, incremental debt): the negotiation is protection versus room to operate."
     }
   ],
   cards: [
@@ -1103,7 +1181,11 @@ const MODULES = [
     { front: "Portability", back: "The loan stays in place after a change of control if agreed conditions are met." },
     { front: "Unrestricted subsidiary", back: "Subsidiary outside the covenants, security and EBITDA. Source of J.Crew-type leakage." },
     { front: "J.Crew / Serta / Chewy blockers", back: "Clauses against moving assets to unrestricted subsidiaries, non-pro rata uptier exchanges, and releasing guarantors that stop being wholly owned." },
-    { front: "ECB leveraged guidance", back: "ECB guidance (2017): total leverage above 6x EBITDA should be exceptional; close monitoring of leveraged deals." }
+    { front: "ECB leveraged guidance", back: "ECB guidance (2017): total leverage above 6x EBITDA should be exceptional; close monitoring of leveraged deals." },
+    { front: "Excess cashflow sweep", back: "Mandatory prepayment of a share of the year's spare cash, usually stepping down as leverage falls." },
+    { front: "Clean-up period", back: "A few months after closing during which inherited breaches in the target aren't Events of Default, if they can be and are being fixed." },
+    { front: "Agreed Security Principles", back: "Rules limiting which security the group must give, e.g. none where it breaches corporate benefit or costs too much for the benefit." },
+    { front: "Sponsor affiliate disenfranchisement", back: "Loans bought by the sponsor's affiliates are counted as zero in lender votes, so the owner can't vote on its own waivers." }
   ],
   quiz: [
     { q: "What makes a cov-lite loan different?", options: ["It has no security package at all", "No maintenance covenants", "It has no Events of Default other than non-payment", "It can't be transferred to funds"], a: 1, why: "Cov-lite removes maintenance testing for the term loans; incurrence tests and, often, a springing RCF covenant remain." },
@@ -1111,7 +1193,9 @@ const MODULES = [
     { q: "What does a Serta blocker do?", options: ["It bans dividends while any loan is still outstanding", "Stops a majority priming the minority", "It caps EBITDA add-backs for synergies", "It forces amortisation of the term loans"], a: 1, why: "In Serta, a majority of lenders did a non-pro rata exchange that primed the minority." },
     { q: "MFN with a 50 bp cushion and a 6-month sunset. A new incremental loan is priced 100 bp higher, 9 months after closing. What happens?", options: ["Existing lenders get +50 bp", "Existing lenders get +100 bp", "Nothing: the sunset has expired", "The new loan is prohibited under the debt covenant"], a: 2, why: "After the sunset, MFN protection no longer applies. That's why the sunset length matters." },
     { q: "Under the ECB guidance on leveraged transactions, total leverage above… should be exceptional:", options: ["3x", "4x", "6x", "8x"], a: 2, why: "6x total debt / EBITDA." },
-    { q: "Why are generous EBITDA add-backs dangerous in LL documents?", options: ["They reduce the borrower's taxable profit in the accounts", "They inflate EBITDA, and with it debt capacity, baskets and covenants", "They aren't permitted under IFRS", "They only affect the margin grid"], a: 1, why: "EBITDA feeds almost every flexibility mechanism in the document." }
+    { q: "Why are generous EBITDA add-backs dangerous in LL documents?", options: ["They reduce the borrower's taxable profit in the accounts", "They inflate EBITDA, and with it debt capacity, baskets and covenants", "They aren't permitted under IFRS", "They only affect the margin grid"], a: 1, why: "EBITDA feeds almost every flexibility mechanism in the document." },
+    { q: "In the LMA investment grade template, the financial covenants clause…", options: ["Sets leverage and interest cover at market levels", "Is left blank, to be agreed deal by deal", "Copies the four leveraged covenants", "Is replaced by a rating trigger"], a: 1, why: "It's a blank placeholder: investment grade deals often have one covenant, or none." },
+    { q: "Why do leveraged deals include a clean-up period?", options: ["To give the sponsor time to refinance the bridge loan", "To let the buyer fix inherited breaches in the target", "To delay the first covenant test by a full year", "To allow the arrangers to finish syndication"], a: 1, why: "The buyer only gets full control of the target at closing; it needs a few months to find and fix problems it inherited." }
   ],
   case: {
     title: "The sponsor's mark-up",
@@ -1427,7 +1511,107 @@ const REDLINE = [
     { t: "Raise the Majority Lenders threshold from 66⅔% to 75%.", s: 0, fb: "A large enough group could still prime the rest." }
   ],
   fixed: " save that any amendment to pro rata sharing, the order of payments or the subordination of the Facilities requires the consent of each affected Lender.",
-  why: "A majority could subordinate the minority's debt or change who gets paid first: the Serta technique." }
+  why: "A majority could subordinate the minority's debt or change who gets paid first: the Serta technique." },
+
+{ id: "r25", mod: "ll", title: "Sponsor affiliates voting",
+  parts: ["Commitments held by any Sponsor Affiliate shall be disregarded", " in determining whether the Majority Lenders have consented to any waiver,", " save that a Sponsor Affiliate may vote as a Lender on any amendment to the financial covenants."],
+  bad: 2,
+  fixes: [
+    { t: "Delete the carve-out, so affiliates never vote on any matter.", s: 2, fb: "The owner can't approve changes to its own covenants." },
+    { t: "Ban Sponsor Affiliates from buying any Commitments, at any time.", s: 1, fb: "Protective, but sponsors resist an outright ban; limiting votes is the usual answer." },
+    { t: "Let affiliates vote on covenants only below 10% of Commitments.", s: 0, fb: "Even a small vote can swing a close waiver in the owner's favour." }
+  ],
+  fixed: " including any vote on the financial covenants.",
+  why: "The sponsor owns the borrower. If its affiliates vote as lenders, it can approve relaxing its own covenants." },
+
+{ id: "r26", mod: "ll", title: "Agreed Security Principles",
+  parts: ["Security shall not be granted to the extent it would breach corporate benefit or financial assistance rules,", " or result in costs that, in the opinion of the Parent, are disproportionate to the benefit to the Lenders.", " Security over the shares in each Material Company shall in all cases be granted."],
+  bad: 1,
+  fixes: [
+    { t: "Let the Agent, not the Parent, judge whether cost is excessive.", s: 2, fb: "The bank side decides what's worth securing, as in the LMA template." },
+    { t: "Delete the cost test: secure every asset, whatever it costs.", s: 1, fb: "Some assets cost more to secure than they're worth; borrowers won't accept this." },
+    { t: "Keep the Parent's view but require it in writing to the Agent.", s: 0, fb: "A written explanation doesn't change who decides." }
+  ],
+  fixed: " or result in costs that, in the opinion of the Agent, are disproportionate to the benefit to the Lenders.",
+  why: "If the borrower decides what's disproportionate, it decides which security the bank gets." },
+
+{ id: "r27", mod: "ll", title: "Excess cashflow sweep",
+  ctx: "Leverage at closing: 5.0x.",
+  parts: ["The Parent shall prepay the Term Loans by the Sweep Percentage of Excess Cashflow for each Financial Year,", " where the Sweep Percentage is 50 per cent. while Leverage exceeds 5.50:1 and 0 per cent. otherwise.", " Excess Cashflow is calculated after scheduled debt service and permitted capex."],
+  bad: 1,
+  fixes: [
+    { t: "Sweep 50%, stepping down as leverage falls below set levels.", s: 2, fb: "The sweep works from day one and relaxes as the risk falls." },
+    { t: "Sweep 100% of Excess Cashflow every year, whatever the leverage.", s: 1, fb: "Very protective, but leaves the group no cash to invest; sponsors won't accept it." },
+    { t: "Keep the 5.50x trigger but test leverage every quarter.", s: 0, fb: "More frequent testing doesn't help if the trigger is never reached." }
+  ],
+  fixed: " where the Sweep Percentage is 50 per cent. while Leverage exceeds 4.00:1, 25 per cent. while it exceeds 3.00:1 and 0 per cent. otherwise.",
+  why: "With leverage at 5.0x at closing, a sweep that only applies above 5.5x never kicks in: deleveraging depends on the sponsor's goodwill." },
+
+{ id: "r28", mod: "ll", title: "Clean-up period",
+  parts: ["During the Clean-Up Period, a breach of a representation or undertaking relating to the Target Group", " shall not be an Event of Default if it is capable of remedy and reasonable steps are being taken to remedy it,", " where the Clean-Up Period ends 18 months after the Closing Date."],
+  bad: 2,
+  fixes: [
+    { t: "Shorten it to around 90 to 120 days after the Closing Date.", s: 2, fb: "Enough time to fix inherited problems, in line with market practice." },
+    { t: "Delete it, so every inherited breach counts from day one.", s: 1, fb: "Unrealistic: the buyer can't fix the target's past before it owns it." },
+    { t: "Keep 18 months but require monthly reports on the remedies.", s: 0, fb: "Reports don't shorten an 18-month holiday from default." }
+  ],
+  fixed: " where the Clean-Up Period ends 120 days after the Closing Date.",
+  why: "A clean-up period gives the buyer a few months to fix what it inherited. At 18 months it becomes a long holiday from default." },
+
+{ id: "r29", mod: "ll", title: "Capex covenant",
+  parts: ["Capital Expenditure in any Financial Year shall not exceed the Base Case Model amount plus 15 per cent.,", " and any unused amount may be carried forward to the next Financial Year", " and to every subsequent Financial Year without limit."],
+  bad: 2,
+  fixes: [
+    { t: "Carry forward to next year only, capped at half the unused amount.", s: 2, fb: "Some flexibility for delayed projects, without a growing pile." },
+    { t: "No carry-forward at all, even for spending delayed by weeks.", s: 1, fb: "Too rigid: a project slipping past year-end would cause a breach." },
+    { t: "Allow unlimited carry-forward but report it to the Agent yearly.", s: 0, fb: "Reporting doesn't stop the unused budget from piling up." }
+  ],
+  fixed: " only, capped at 50 per cent. of the unused amount.",
+  why: "Unlimited carry-forward lets unused budget accumulate, so years later the group can spend far beyond the base case the bank approved." },
+
+{ id: "r30", mod: "fa", title: "Transfers during a default",
+  parts: ["A Lender may transfer its participation with the consent of the Company (not to be unreasonably withheld),", " deemed given after 10 Business Days,", " and such consent shall be required at all times, including while an Event of Default is continuing."],
+  bad: 2,
+  fixes: [
+    { t: "No consent needed while an Event of Default continues.", s: 2, fb: "The standard balance: the borrower controls its lenders only while it performs." },
+    { t: "Drop the consent requirement for every transfer, at any time.", s: 1, fb: "Good for the bank, but more than a strong borrower will accept." },
+    { t: "Keep consent in default but deem it after 5 Business Days.", s: 0, fb: "The borrower can still refuse at the moment the bank needs to sell." }
+  ],
+  fixed: " and no consent shall be required while an Event of Default is continuing.",
+  why: "When the credit deteriorates is exactly when the bank may need to sell. Letting the borrower block that traps the bank." },
+
+{ id: "r31", mod: "pf2", title: "Interest rate hedging",
+  parts: ["The Borrower shall enter into interest rate hedging", " for at least 30 per cent. of the Senior Loans", " for the full scheduled tenor of the Senior Loans."],
+  bad: 1,
+  fixes: [
+    { t: "Raise it to a large majority, e.g. 75–100% of the Senior Loans.", s: 2, fb: "Revenues are fixed or subsidy-based, so the debt cost should be fixed too." },
+    { t: "Hedge 100% at all times, including any future prepayments.", s: 1, fb: "Over-hedging: if the loan is prepaid, the swap can cost a lot to unwind." },
+    { t: "Keep 30% but test the hedging ratio every quarter.", s: 0, fb: "Testing a low ratio more often doesn't fix it." }
+  ],
+  fixed: " for at least 75 per cent. of the Senior Loans",
+  why: "With fixed or subsidy-based revenue and 70% of the debt floating, a rate rise eats straight into the DSCR while revenue stays put." },
+
+{ id: "r32", mod: "pf1", title: "PPA change in law",
+  parts: ["The Offtaker may terminate this Agreement on 30 days' notice", " if any change in law increases its cost of performing it,", " without any compensation to the Seller."],
+  bad: 2,
+  fixes: [
+    { t: "Require a termination payment covering at least the debt.", s: 2, fb: "If the PPA ends, there's money to repay the lenders." },
+    { t: "Delete the Offtaker's right to terminate for any reason whatsoever.", s: 1, fb: "No offtaker will accept giving up termination entirely." },
+    { t: "Extend the notice period to 90 days before termination.", s: 0, fb: "A longer notice doesn't replace the lost revenue." }
+  ],
+  fixed: " in which case the Offtaker shall pay a termination amount at least equal to the outstanding Senior Debt.",
+  why: "A change in law could end the PPA, the pillar of the loan, leaving nothing to repay the bank." },
+
+{ id: "r33", mod: "pf2", title: "Letter of credit for the DSRA",
+  parts: ["The DSRA may be funded by a letter of credit from an Acceptable Bank,", " being a bank rated at least A- when the letter of credit is issued,", " with no obligation to replace it if that rating is later lost."],
+  bad: 2,
+  fixes: [
+    { t: "Replace it or fund in cash within 30 days of a downgrade.", s: 2, fb: "The reserve stays backed by a strong bank, or by cash." },
+    { t: "Ban letters of credit: the DSRA must always be funded in cash.", s: 1, fb: "Safe, but it ties up sponsor cash; letters of credit are standard market practice." },
+    { t: "Lower the rating so a downgraded bank still qualifies.", s: 0, fb: "That accepts the weaker credit instead of fixing it." }
+  ],
+  fixed: " and, if it ceases to be an Acceptable Bank, the Borrower shall replace the letter of credit or fund the DSRA in cash within 30 days.",
+  why: "The reserve is only as good as the bank behind the letter of credit. If that bank is downgraded and nothing happens, the DSRA may not pay out when it's needed." }
 ];
 
 </script>
@@ -1913,6 +2097,13 @@ const LAB = [
       return { title: "Annual review of an operating project", given: [["Expected annual CFADS", fmt(cf, 1) + "m"], ["Remaining years", n], ["Discount rate", fmt(r * 100, 1) + "%"], ["Outstanding debt", debt + "m"]],
         fields: [{ label: "PV of CFADS", ans: pv, tol: Math.max(.5, pv * .01), unit: "m" }, { label: "LLCR", ans: real, tol: .02, unit: "x" }],
         explain: `PV of CFADS = ${fmt(cf, 1)} × (1 − (1+${fmt(r * 100, 1)}%)<sup>−${n}</sup>) / ${fmt(r * 100, 1)}% = <b>${fmt(pv, 1)}m</b>.<br>LLCR = ${fmt(pv, 1)} / ${debt} = <b>${fmt(real)}x</b>.` };
+  }},
+  { id: "break", route: "pf", name: "Revenue breakeven", desc: "How far revenue can fall", gen() {
+      const ds = rnd(5, 15, .5), d = rnd(1.18, 1.65, .01), share = rnd(.2, .45, .01), cf = ds * d, rev = +(cf / (1 - share)).toFixed(1), opex = +(rev - cf).toFixed(1);
+      const cfa = rev - opex, dscr = cfa / ds, lock = (1 - (opex + 1.10 * ds) / rev) * 100, be = (1 - (opex + ds) / rev) * 100;
+      return { title: "Downside check on an operating solar park", given: [["Annual revenue", fmt(rev, 1) + "m"], ["Operating costs (fixed)", fmt(opex, 1) + "m"], ["Annual debt service", fmt(ds, 1) + "m"], ["Lock-up level", "1.10x"]],
+        fields: [{ label: "DSCR today", ans: dscr, tol: .02, unit: "x" }, { label: "Revenue fall that hits lock-up (1.10x)", ans: lock, tol: 1, unit: "%" }, { label: "Revenue fall that hits 1.00x", ans: be, tol: 1, unit: "%" }],
+        explain: `CFADS = ${fmt(rev, 1)} − ${fmt(opex, 1)} = <b>${fmt(cfa, 1)}m</b>, so DSCR = ${fmt(cfa, 1)} / ${fmt(ds, 1)} = <b>${fmt(dscr)}x</b>.<br>Lock-up: CFADS must stay at 1.10 × ${fmt(ds, 1)} = ${fmt(1.1 * ds, 1)}m, so revenue must stay above ${fmt(opex + 1.1 * ds, 1)}m → it can fall <b>${fmt(lock, 1)}%</b>${lock < 0 ? " (negative: already in lock-up)" : ""}.<br>1.00x: revenue must cover ${fmt(opex, 1)} + ${fmt(ds, 1)} = ${fmt(opex + ds, 1)}m → it can fall <b>${fmt(be, 1)}%</b>. Because operating costs are fixed, CFADS falls faster than revenue.` };
   }}
 ];
 function viewLab(id) {
