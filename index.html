@@ -405,7 +405,7 @@ const MODULES = [
 <li><b>Events of Default</b> — when the bank can stop lending and accelerate.</li>
 <li><b>Changes to the Lenders / Obligors, The Agent, Administration, Governing Law</b>.</li>
 </ol>`,
-      deal: "Your Transport & Mobility clients are investment grade: they usually use the LMA <b>Investment Grade</b> template, much lighter than the <b>Leveraged</b> one (which you'll see in LL). Fewer covenants, fewer restrictions, more carve-outs in the borrower's favour.",
+      deal: "T&M clients are typically investment grade: they usually use the LMA <b>Investment Grade</b> template, much lighter than the <b>Leveraged</b> one (which you'll see in LL). Fewer covenants, fewer restrictions, more carve-outs in the borrower's favour.",
       trap: "Reading only the operative clauses and skipping the definitions. A 3.50x leverage covenant means nothing until you read how EBITDA and Net Debt are defined."
     },
     {
@@ -448,7 +448,7 @@ const MODULES = [
 <li><b>Events of Default and voting:</b> cross-default or cross-acceleration, MAC, thresholds, sacred rights, transfer limits.</li>
 </ol>
 <p>Then the question that matters most: <b>what is non-standard compared with the LMA template or the bank's precedent?</b> Every deviation needs a reason and a price.</p>`,
-      deal: "For your investment grade Transport & Mobility clients, most of the action is in questions 4, 6 (if there's a covenant) and 8, plus change of control.",
+      deal: "For investment grade T&M clients, most of the action is in questions 4, 6 (if there's a covenant) and 8, plus change of control.",
       trap: "Commenting on everything. A good comment picks the two or three points that actually move risk, and explains why."
     },
     {
@@ -570,7 +570,7 @@ const MODULES = [
 <li><b>Ratio-based:</b> allowed as long as leverage stays below a level.</li>
 <li><b>Builder:</b> built up from retained profits over time.</li></ul>
 <p>Together they control <b>leakage</b>: value leaving the credit group (towards shareholders or entities that don't guarantee the debt).</p>`,
-      deal: "In investment grade you'll mostly see the negative pledge plus limits on disposals and mergers. In LL this is the main battleground, so learning it now makes your fourth rotation much easier.",
+      deal: "In investment grade you'll mostly see the negative pledge plus limits on disposals and mergers. In LL this is the main battleground, so learning it now makes the LL rotation much easier.",
       trap: "Reading each basket on its own. What matters is the total: several generous baskets together can let a lot of value leave the group."
     }
   ],
@@ -651,7 +651,7 @@ const MODULES = [
 <p><b>Undisclosed pledge</b> (stil pandrecht, art. 3:239 BW): no notification. Created by notarial deed or a <b>registered private deed</b> (geregistreerde onderhandse akte). Key limitation: only over <b>existing</b> receivables or those arising directly from an <b>existing legal relationship</b>.</p>
 <p>Practical consequence: banks have <b>lists of receivables</b> (verpandingslijsten) registered periodically to capture new receivables.</p>
 <p>To collect, the pledgee must notify the debtors (art. 3:246 BW). The agreement allows this upon default or a well-founded fear of default.</p>`,
-      deal: "This is exactly what you saw in VCF with receivables: the undisclosed pledge is the backbone of Dutch asset-based lending.",
+      deal: "This is the core of VCF deals on receivables: the undisclosed pledge is the backbone of Dutch asset-based lending.",
       trap: "Believing an undisclosed pledge automatically covers all future receivables. If the legal relationship didn't exist yet at registration, that receivable isn't pledged."
     },
     {
@@ -844,7 +844,7 @@ const MODULES = [
   id: "pf1", route: "pf", num: "06", icon: "◇",
   title: "Project Finance: the logic",
   subtitle: "SPV, risks and project contracts",
-  why: "Your next rotation: renewables, batteries and data centres. This is where your legal background counts more than in any other team.",
+  why: "The PF rotation: renewables, batteries and data centres. This is where a legal background counts more than in any other team.",
   lessons: [
     {
       title: "What Project Finance is",
@@ -895,6 +895,31 @@ const MODULES = [
 <p><b>The grid.</b> In large parts of the country the grid is full, and thousands of parties are queuing for feed-in capacity. A connection without transport capacity is worthless. Watch for <b>non-firm or flexible grid contracts</b> (the grid operator can limit output), the curtailment assumed in the model, and the timing risk of the connection itself.</p>`,
       deal: "This is why batteries keep coming up: next to a solar park, a battery can move output away from negative-price hours and ease grid limits. Expect PF deals that combine the two.",
       trap: "Reading SDE++ as a fixed tariff. It's a top-up with a floor and exclusions, and the lender's downside sits in those gaps."
+    },
+    {
+      title: "Operating risk in wind: turbines, warranties and insurance",
+      body: `<p>Once a wind farm is built, most of the risk is in the turbines and the contracts around them.</p>
+<ul><li><b>Serial defects:</b> the race for ever larger turbines means components (gearboxes, generators, main bearings, blades, converters) sometimes fail across a whole fleet. Service agreements define when failures count as a serial defect, which obliges the manufacturer to fix every turbine, not just the broken one. Expect long technical and legal discussions, sometimes arbitration.</li>
+<li><b>Availability warranty:</b> the manufacturer's service agreement usually guarantees a minimum availability. Below it, the manufacturer pays liquidated damages; above it, the project may owe a bonus. LDs rarely compensate the full lost revenue.</li>
+<li><b>The tenor gap:</b> service agreements often run around 15 years, while the loan may run longer. For the years after the agreement ends, the bank looks at reserves, spare parts and the operator's ability to run the farm itself.</li>
+<li><b>Warranty period ends:</b> before the defect notification period expires, a good owner inspects the farm and notifies every defect it can find.</li>
+<li><b>Insurance:</b> property damage plus business interruption (BI), which pays lost revenue after a deductible measured in days and up to a maximum indemnity period. Repeated failures of the same kind can be classed as a serial issue, reducing BI cover just when it's needed.</li>
+<li><b>Manufacturer credit:</b> the warranties are only as good as the turbine manufacturer standing behind them, so its rating matters.</li></ul>
+<p><b>Energy yield:</b> actual production is compared with P50 and P90. Newer energy yield assessments can differ a lot from the one at financial close, for example because of wake losses from wind farms built nearby since.</p>`,
+      deal: "When the manufacturer's service agreement ends before the loan does, look at the reserves, the spare parts strategy and the operator's track record. Some owners build their own maintenance capability to depend less on the manufacturer.",
+      trap: "Treating high availability as the end of the story. A turbine can run today with a known crack or a defective part; what matters is the plan and who pays when it fails."
+    },
+    {
+      title: "How subsidy schemes are designed",
+      body: `<p>Renewable support schemes differ in ways that change the lender's risk a lot. The main design choices:</p>
+<ul><li><b>Feed-in tariff vs top-up:</b> a fixed price per MWh, or a payment on top of the market price up to a target level (like the Dutch SDE++).</li>
+<li><b>One-sided vs two-sided CfD:</b> in a one-sided contract for difference, the project receives a top-up when prices are low but keeps the upside when prices are high. In a two-sided CfD it pays back the excess above the strike price. Two-sided schemes give up upside in exchange for more stability, which lenders like.</li>
+<li><b>Deemed vs actual production:</b> some schemes pay for an assumed number of full-load hours regardless of actual output, removing resource risk for that period; most pay only for actual production.</li>
+<li><b>Negative prices:</b> whether support stops during negative-price hours, and whether there's a cap on how many such hours the project absorbs per year.</li>
+<li><b>Indexation and extension:</b> whether the support level is indexed to inflation, and whether the support period can be extended if production falls short.</li></ul>
+<p>The scheme's length also sets the <b>tail</b>: the loan should be repaid comfortably before support ends, because after that the project sells at market prices.</p>`,
+      deal: "When you meet a project in another country, start by mapping its scheme on these five points. It tells you quickly where the price and volume risk sits.",
+      trap: "Assuming all subsidies protect against low prices in the same way. The details (floors, negative-price rules, deemed production) decide how much risk is left with the project."
     }
   ],
   cards: [
@@ -913,7 +938,13 @@ const MODULES = [
     { front: "SDE++ base amount", back: "Basisbedrag: the cost price per kWh, fixed for the whole subsidy period. The subsidy tops the market value up to this amount." },
     { front: "SDE++ floor (base energy price)", back: "Basisenergieprijs: the correction amount can't fall below it, so below this market price the subsidy stops growing and the project carries the price risk." },
     { front: "Capture price", back: "The average price a project actually earns for its output. For solar it's often well below the market average, because all parks produce at the same hours." },
-    { front: "Non-firm grid connection", back: "A connection where the grid operator can limit the project's output at congested times. Curtailment must be in the banking case." }
+    { front: "Non-firm grid connection", back: "A connection where the grid operator can limit the project's output at congested times. Curtailment must be in the banking case." },
+    { front: "Serial defect", back: "A failure affecting the same component across many turbines. The service agreement defines when it applies; then the manufacturer must fix the whole fleet." },
+    { front: "Availability warranty", back: "Minimum availability guaranteed by the turbine manufacturer. Below it, it pays liquidated damages; above it, the project may owe a bonus." },
+    { front: "Service agreement tenor gap", back: "Years between the end of the manufacturer's service agreement and the loan's final maturity." },
+    { front: "Business interruption insurance", back: "Pays lost revenue after damage, after a deductible in days and up to a maximum indemnity period." },
+    { front: "Two-sided CfD", back: "Support scheme that tops up low prices and claws back prices above the strike. Less upside, more stability." },
+    { front: "Deemed production", back: "Subsidy paid on an assumed number of full-load hours, regardless of actual output." }
   ],
   quiz: [
     { q: "What's the main goal of the security package in PF?", options: ["To sell the turbines and other assets one by one", "To take control and keep the project running", "To reduce the project's tax bill", "To satisfy the AFM's conduct rules for project lending"], a: 1, why: "The value is in the running project, not in individual assets." },
@@ -922,7 +953,9 @@ const MODULES = [
     { q: "What does a direct agreement protect?", options: ["The project against interest rate movements", "The lenders' chance to cure and step in", "The sponsor's rating during construction", "The subsidy if the project changes hands"], a: 1, why: "It gives the bank time to save the contract." },
     { q: "If delay LDs are capped low and construction is 6 months late…", options: ["Nothing, because the EPC contractor carries all delay risk", "The SPV may lack cash for interest, unless the sponsor supports it", "The bank is paid anyway through the PPA", "The EPC contractor must pay the interest"], a: 1, why: "Without revenues or sufficient LDs, debt service is uncovered." },
     { q: "A BESS without a fixed-price contract is…", options: ["Riskier, because merchant revenues are volatile", "As safe as a wind farm with a long-term PPA", "Low-risk, because batteries have no fuel or resource risk", "Not financeable with bank debt"], a: 0, why: "It can be financed, but with more cover, floors or tolling and lower leverage." },
-    { q: "Market prices fall below the SDE++ base energy price. What happens?", options: ["The subsidy keeps rising to cover the full gap", "The subsidy stops rising; the project bears further falls", "The subsidy is suspended until prices recover", "The base amount is reset to the new market level"], a: 1, why: "The correction amount has a floor. Below it, the subsidy no longer grows, so the project carries the rest of the price fall." }
+    { q: "Market prices fall below the SDE++ base energy price. What happens?", options: ["The subsidy keeps rising to cover the full gap", "The subsidy stops rising; the project bears further falls", "The subsidy is suspended until prices recover", "The base amount is reset to the new market level"], a: 1, why: "The correction amount has a floor. Below it, the subsidy no longer grows, so the project carries the rest of the price fall." },
+    { q: "A wind farm's availability falls below the level the manufacturer guaranteed. What usually happens?", options: ["The manufacturer must buy back the turbines", "The manufacturer pays liquidated damages", "The loan goes straight into default", "The offtaker can terminate the PPA at once"], a: 1, why: "The availability warranty is backed by liquidated damages, which usually cover only part of the lost revenue." },
+    { q: "In a two-sided CfD, what does the project give up compared with a one-sided one?", options: ["The protection against low prices", "Revenue above the strike price", "The right to sell to the grid at all", "Its share of the negative-price hours"], a: 1, why: "A two-sided CfD claws back revenue above the strike, in exchange for stability." }
   ],
   case: {
     title: "Solar park running late",
@@ -1033,7 +1066,9 @@ const MODULES = [
     { front: "Banking case", back: "The lender's own model case: P90 or one-year P99 production, conservative prices and the technical adviser's assumptions. Debt is sized on it." },
     { front: "Breakeven", back: "How far one variable (e.g. revenue) can move before the DSCR reaches lock-up or 1.00x." },
     { front: "Model audit", back: "Independent check of the financial model's logic and formulas before financial close." },
-    { front: "Loss payee", back: "The lenders named on the project's insurance, so claim payouts go to them (or through the accounts they control)." }
+    { front: "Loss payee", back: "The lenders named on the project's insurance, so claim payouts go to them (or through the accounts they control)." },
+    { front: "Historic vs projected DSCR", back: "Historic: last 12 months, what happened. Projected: next 12 months, from the model. Compare both." },
+    { front: "Wake losses", back: "Production lost because nearby wind farms slow the wind reaching the turbines." }
   ],
   quiz: [
     { q: "CFADS 12m, interest 4m, principal 6m. DSCR =", options: ["1.20x", "2.00x", "3.00x", "0.83x"], a: 0, why: "12 / (4 + 6) = 1.20x." },
@@ -1043,8 +1078,29 @@ const MODULES = [
     { q: "Why does the tail exist?", options: ["To earn more interest over a longer loan life", "To keep cash flows for a restructuring", "Because ECB rules require a minimum tenor buffer", "To fund the EPC retention after completion"], a: 1, why: "It's a cushion: if the project struggles, the loan can be extended without running out of contracted revenue." },
     { q: "Equity first protects the bank because…", options: ["Sponsor equity absorbs construction losses first", "It lowers the interest rate on the loan", "It removes construction risk for the lenders", "It's a legal requirement in the Netherlands"], a: 0, why: "The bank only takes risk once the sponsor's capital is already invested." },
     { q: "Revenue 20m, fixed opex 6m, debt service 10m. How far can revenue fall before the DSCR reaches 1.00x?", options: ["20%", "30%", "40%", "50%"], a: 0, why: "CFADS is 14m. At 1.00x it must equal 10m, so revenue can fall to 16m: a 20% fall (CFADS falls 29%)." },
-    { q: "Why does credit run sensitivities on the banking case rather than the sponsor's case?", options: ["Because the sponsor case is confidential to the sponsor", "An optimistic base only gives an optimistic range", "Because regulators require a banking case for every deal", "Because the sponsor case excludes debt service"], a: 1, why: "Stresses on top of an optimistic base still look optimistic. The bank stresses its own conservative case." }
-  ]
+    { q: "Why does credit run sensitivities on the banking case rather than the sponsor's case?", options: ["Because the sponsor case is confidential to the sponsor", "An optimistic base only gives an optimistic range", "Because regulators require a banking case for every deal", "Because the sponsor case excludes debt service"], a: 1, why: "Stresses on top of an optimistic base still look optimistic. The bank stresses its own conservative case." },
+    { q: "A project's historic DSCR is 1.70x but its projected DSCR is 1.20x. What do you check first?", options: ["Whether the historic figure included a one-off insurance payment", "What the model assumes for next year that's worse than last year", "Whether the sponsor wants to distribute cash", "The covenant level in the facility agreement"], a: 1, why: "A big gap means the model expects something to get worse, or uses assumptions (like warranted availability) that may not hold." }
+  ],
+  case: {
+    title: "Annual review of an operating wind farm",
+    intro: "You prepare the annual review of a wind farm that has been operating for several years. Production was below P90 because of a weak wind year, availability was below the manufacturer's guarantee, and two gearboxes failed.",
+    steps: [
+      { text: "The historic DSCR is comfortable, but the projected DSCR drops close to the lock-up level. The model assumes the warranted availability next year. What do you write?", options: [
+        { t: "Flag the availability assumption and run a case with actual figures.", s: 2, fb: "Right: the projection is only as good as its assumptions, and this one has been missed two years running." },
+        { t: "The project is compliant with every covenant, so no comment is needed this year.", s: 0, fb: "Compliance today doesn't answer whether the cover holds next year." },
+        { t: "Propose downgrading the project's internal rating straight away in the review.", s: 1, fb: "Maybe later, but first understand the gap and the mitigants (LDs, insurance, sponsor)." }
+      ]},
+      { text: "The manufacturer's service agreement ends about two years before the loan matures. What mitigants do you look for?", options: [
+        { t: "Reserves, spares and the operator's own maintenance capability.", s: 2, fb: "Right: those decide how the project copes once the manufacturer's guarantees fall away." },
+        { t: "None: the manufacturer will surely extend the agreement when it expires.", s: 0, fb: "That's a hope, not a mitigant." }
+      ]},
+      { text: "After the gearbox failures, the insurer may treat further failures of the same kind as a serial issue. Why does that matter?", options: [
+        { t: "Business interruption cover may shrink just when failures pile up.", s: 2, fb: "Right: the lenders' protection against lost revenue gets weaker exactly when it's needed most." },
+        { t: "The premium will rise at renewal, which slightly lowers the projected DSCR.", s: 1, fb: "True, but the bigger risk is losing the cover itself." },
+        { t: "It doesn't: the manufacturer pays for all repairs anyway.", s: 0, fb: "Repairs may be covered, but the lost revenue in the meantime is what insurance protects." }
+      ]}
+    ]
+  }
 },
 
 /* ------------------------------------------------------------------------ */
@@ -1105,7 +1161,7 @@ const MODULES = [
   id: "ll", route: "ll", num: "09", icon: "▲",
   title: "Leveraged Lending essentials",
   subtitle: "Sponsors, the capital stack, flexible documentation and liability management",
-  why: "Your fourth rotation. The language is different from investment grade: sponsors negotiate flexibility, lenders negotiate protection. Knowing the labels makes the first weeks much easier.",
+  why: "The LL rotation. The language is different from investment grade: sponsors negotiate flexibility, lenders negotiate protection. Knowing the labels makes the first weeks much easier.",
   lessons: [
     {
       title: "Sponsors, LBOs and the capital stack",
@@ -1214,6 +1270,196 @@ const MODULES = [
         { t: "Fine: the synergies come from a credible, audited business plan.", s: 0, fb: "Uncapped, long-dated synergies inflate EBITDA and every ratio built on it." },
         { t: "Cap synergies and shorten the window.", s: 2, fb: "Right: that keeps EBITDA closer to cash reality and protects the springing covenant and baskets." },
         { t: "Remove EBITDA as a defined term altogether.", s: 0, fb: "Not workable: the covenants and baskets depend on it." }
+      ]}
+    ]
+  }
+}
+,
+
+/* ------------------------------------------------------------------------ */
+{
+  id: "ll2", route: "ll", num: "10", icon: "◭",
+  title: "LBO credit analysis",
+  subtitle: "Sources and uses, deleveraging, downside and recovery, the sponsor",
+  why: "In LL, about half the work is analysing new deals. These are the numbers and questions behind every leveraged credit paper.",
+  lessons: [
+    {
+      title: "Sources and uses",
+      body: `<p>Every LBO starts with a <b>sources and uses</b> table.</p>
+<ul><li><b>Uses:</b> the price paid for the target's shares, refinancing its existing debt, and transaction fees.</li>
+<li><b>Sources:</b> the new debt (term loans; the RCF is usually undrawn at closing) and the sponsor's equity.</li></ul>
+<p>The key ratios:</p>
+<ul><li><b>Entry multiple:</b> enterprise value / EBITDA, i.e. what the sponsor pays for the business.</li>
+<li><b>Total and senior leverage:</b> debt / EBITDA.</li>
+<li><b>Equity contribution:</b> sponsor equity / total sources. In recent European deals it's often around 40–50%.</li>
+<li><b>Loan-to-value (LTV):</b> debt / enterprise value. The lower it is, the bigger the equity cushion that absorbs losses before the lenders do.</li></ul>
+<p>Check what counts as "equity": if part of it is a shareholder loan, it must be fully subordinated, or it's really more debt.</p>`,
+      deal: "The Lab has an LBO exercise: from the entry multiple, leverage and fees, work out the equity cheque and the LTV.",
+      trap: "Looking at leverage without the entry multiple. 5x leverage on a 12x purchase (about 42% LTV) is a very different risk from 5x on a 7x purchase (about 71% LTV)."
+    },
+    {
+      title: "Cash conversion and the deleveraging path",
+      body: `<p>Leverage at closing matters less than where it goes. Deleveraging comes from two sources: <b>EBITDA growth</b> and <b>debt repayment</b>.</p>
+<p>Repayment depends on <b>free cash flow</b>: EBITDA minus capex, tax, working capital needs and cash interest. Credit looks at <b>cash conversion</b> (free cash flow as a % of EBITDA). A business turning 60% of EBITDA into cash deleverages far faster than one turning 20%.</p>
+<p>With a bullet TLB, scheduled repayment is small, so deleveraging relies on growth and the excess cashflow sweep. Credit typically wants to see leverage falling to a target level within 3–5 years in the bank's own case, not just the sponsor's.</p>
+<p>Two more checks: <b>interest cover</b> with higher rates (leveraged debt is mostly floating; how much is hedged?), and debt <b>outside</b> the credit group, such as PIK notes at a holding company, which grow every year.</p>`,
+      deal: "When you read a sponsor model, find the year in which leverage gets back below the level the bank is comfortable with, and see what has to go right for that to happen.",
+      trap: "Relying on EBITDA growth to deleverage. With a bullet TLB, if the growth doesn't come, leverage simply doesn't fall."
+    },
+    {
+      title: "Downside case and recovery",
+      body: `<p>The bank builds a <b>downside case</b>: EBITDA falling (e.g. 20–30%), margins under pressure, higher rates. Two questions:</p>
+<ul><li><b>Covenants and liquidity:</b> does the springing covenant trip? How many months of liquidity (cash plus undrawn RCF) does the group have?</li>
+<li><b>Recovery:</b> if it defaults, how much do lenders get back?</li></ul>
+<p>A simple recovery analysis: <b>distressed enterprise value</b> = downside EBITDA × a lower multiple. That value is then paid out in ranking order: super senior RCF first, then senior term loans and hedging, then second lien, then everything else. Each class's recovery = what's left for it / its claim.</p>
+<p>Recovery drives the loss given default, so it feeds straight into the bank's capital and pricing for the deal.</p>`,
+      deal: "The Lab has a recovery exercise: work out how much the super senior RCF and the term loan recover in a downside sale.",
+      trap: "Assuming the RCF is undrawn in a default. Borrowers typically draw it fully before trouble hits, so recovery should assume a fully drawn RCF."
+    },
+    {
+      title: "The sponsor and the business",
+      body: `<p>Numbers are only half of a leveraged credit paper. The other half:</p>
+<ul><li><b>The business:</b> market position, cyclicality, customer concentration, how capex-heavy it is, and whether earnings are recurring.</li>
+<li><b>Quality of earnings:</b> the financial due diligence report (QoE) shows how much of the EBITDA is real and recurring, and which add-backs it supports.</li>
+<li><b>The sponsor:</b> track record in the sector, how it behaved when past deals got into trouble (did it inject money, or use liability management tactics?), and its history of dividend recaps.</li>
+<li><b>The plan:</b> what the sponsor's value creation plan relies on (acquisitions, price increases, cost cuts), and how realistic it is.</li>
+<li><b>Carve-outs:</b> if the target is bought from a larger group, the transitional services agreement (TSA) and the cost of standing alone.</li></ul>`,
+      deal: "Sponsors repeat themselves: their behaviour in past deals is the best predictor of how they'll act in yours. It's worth asking colleagues about a sponsor's history.",
+      trap: "Treating the sponsor's equity as support. Equity is a cushion, not a promise: a sponsor has no obligation to put in more money when things go wrong."
+    }
+  ],
+  cards: [
+    { front: "Sources and uses", back: "Table of where the money comes from (debt, sponsor equity) and where it goes (purchase price, refinancing, fees)." },
+    { front: "Entry multiple", back: "Enterprise value paid for the target / its EBITDA." },
+    { front: "Equity contribution", back: "Sponsor equity / total sources. Often around 40–50% in recent European LBOs." },
+    { front: "Loan-to-value (LTV)", back: "Debt / enterprise value. Shows how much equity cushion sits below the lenders." },
+    { front: "Cash conversion", back: "Free cash flow (after capex, tax, working capital and cash interest) as a % of EBITDA." },
+    { front: "Deleveraging path", back: "How leverage falls over time through EBITDA growth and debt repayment, tested in the bank's own case." },
+    { front: "Distressed enterprise value", back: "Downside EBITDA × a lower multiple: what the group could be sold for in a default." },
+    { front: "Recovery", back: "Share of a creditor class's claim repaid from the distressed value, paid out in ranking order." },
+    { front: "Quality of earnings (QoE)", back: "Financial due diligence report on how real and recurring EBITDA is, and which add-backs are justified." },
+    { front: "Dividend recap", back: "New debt raised to pay a dividend to the sponsor. Raises leverage without improving the business." }
+  ],
+  quiz: [
+    { q: "Enterprise value 600m, debt 300m, fees 20m. How much equity does the sponsor put in?", options: ["280m", "300m", "320m", "620m"], a: 2, why: "Uses = 600 + 20 = 620m. Debt covers 300m, so equity is 320m." },
+    { q: "Two deals both have 5.0x leverage. Deal A was bought at 12x EBITDA, deal B at 7x. Which is riskier for the lenders?", options: ["Deal A, because the price paid is higher", "Deal B: its loan-to-value is about 71% vs 42%", "They're equally risky at the same leverage", "Deal A, because a higher price means more debt"], a: 1, why: "At 7x, debt is about 71% of the value; at 12x, about 42%. Deal B has a much thinner equity cushion." },
+    { q: "A business has 100m EBITDA and turns 25m into free cash flow. Why is that a concern with a bullet TLB?", options: ["Deleveraging then depends mostly on EBITDA growth", "The TLB must be repaid in equal annual instalments", "Free cash flow can't be used to prepay a TLB", "It breaches the springing covenant automatically"], a: 0, why: "With little cash to repay debt and no scheduled amortisation, leverage only falls if EBITDA grows." },
+    { q: "In a recovery analysis, why assume the RCF is fully drawn?", options: ["Because the agreement requires it to be drawn at closing", "Borrowers usually draw it before they default", "Because undrawn commitments are excluded from leverage", "Because the RCF ranks last in the waterfall"], a: 1, why: "Companies in trouble draw every available line, so the RCF claim is usually at its maximum at default." },
+    { q: "What does the sponsor's equity cheque guarantee the lenders?", options: ["That the sponsor will cure any covenant breach", "That losses hit the equity before the debt", "That the sponsor will support the group in a downturn", "That the debt will be refinanced at maturity"], a: 1, why: "Equity is a cushion that absorbs losses first. It's not a promise to put in more money." }
+  ],
+  case: {
+    title: "First LBO credit paper",
+    intro: "A sponsor is buying a Dutch packaging company for 9.0x EBITDA of 80m. The bank is asked to join the senior facilities: TLB at 5.0x and an undrawn RCF. You draft the credit paper.",
+    steps: [
+      { text: "Where do you start the analysis?", options: [
+        { t: "With the sponsor's model and its projected returns.", s: 0, fb: "The sponsor's returns aren't the lender's risk. Start from what protects the debt." },
+        { t: "With sources and uses, LTV and cash conversion.", s: 2, fb: "Right: how much cushion sits below the debt, and how fast the business can repay." },
+        { t: "With the legal documents and the intercreditor.", s: 1, fb: "Important, but only once you know whether the credit itself works." }
+      ]},
+      { text: "Leverage only falls below 4.0x in year 5, and only in the sponsor's case with 8% annual EBITDA growth. What do you flag?", options: [
+        { t: "Deleveraging depends on growth; test it in the bank's case.", s: 2, fb: "Right: if growth is the only path, the bank needs to see what happens without it." },
+        { t: "Nothing, since 8% growth matches the sponsor's plan.", s: 0, fb: "The sponsor's plan is exactly what the bank should test, not assume." },
+        { t: "Reject the deal: leverage must be below 4.0x from day one.", s: 1, fb: "Too blunt: leveraged deals start high by design. The question is the path and the downside." }
+      ]},
+      { text: "The QoE report supports EBITDA of 72m, not 80m: the difference is synergy add-backs. What does that change?", options: [
+        { t: "Leverage is really about 5.6x, so revisit sizing and covenant definitions.", s: 2, fb: "Right: 400m of debt on 72m of real EBITDA is about 5.6x, and the EBITDA definition matters." },
+        { t: "Nothing: add-backs are standard in sponsor deals.", s: 0, fb: "They're common, but the bank has to know what it's lending against." }
+      ]}
+    ]
+  }
+},
+
+/* ------------------------------------------------------------------------ */
+{
+  id: "ll3", route: "ll", num: "11", icon: "⧉",
+  title: "Intercreditor, unitranche and restructuring",
+  subtitle: "Who controls enforcement, how a unitranche works, and what happens when an LBO gets into trouble",
+  why: "Your bank's position in a leveraged deal is often the super senior RCF next to a fund's unitranche. Knowing who decides what in a default is part of pricing that risk.",
+  lessons: [
+    {
+      title: "The intercreditor in a leveraged structure",
+      body: `<p>A typical leveraged intercreditor agreement ranks, from first to last:</p>
+<ul><li><b>Super senior RCF</b> (and often hedging): shares the same security as the term loans, but is paid first from enforcement proceeds.</li>
+<li><b>Senior term loans</b> and hedging counterparties, pari passu.</li>
+<li><b>Second lien or mezzanine</b> lenders.</li>
+<li><b>Intra-group and shareholder loans</b>, fully subordinated.</li></ul>
+<p>Key mechanics:</p>
+<ul><li><b>Who instructs enforcement:</b> usually the senior majority first; the super senior RCF lenders can take over if nothing happens for a set period.</li>
+<li><b>Standstill:</b> junior lenders must wait before enforcing, typically longer for minor defaults than for non-payment (e.g. 90–150 days).</li>
+<li><b>Payment blockage:</b> no payments to junior lenders while a senior payment or acceleration event continues.</li>
+<li><b>Turnover:</b> anything received out of order goes back to the right class.</li></ul>`,
+      deal: "As super senior RCF provider, the bank has priority on proceeds but usually not control of enforcement at first. Check how quickly it can take over.",
+      trap: "Assuming \"super senior\" means control. Priority on proceeds and control of enforcement are separate rights."
+    },
+    {
+      title: "Enforcement and distressed disposals",
+      body: `<p>In a leveraged default, the usual exit is not selling assets one by one, but <b>selling the whole group</b> by enforcing the pledge over the shares of a top holding company.</p>
+<p>For that sale to work, the buyer must get the group free of the old debt. The intercreditor's <b>distressed disposal</b> provisions let the security agent release the claims and security of all classes below the company sold. In return, junior lenders get <b>fair value protection</b>: the sale must follow a competitive process or an independent valuation.</p>
+<p><b>Dutch angle:</b> a pledged asset is sold at public auction, unless the court approves a private sale, or the parties agree another method once the pledgee is entitled to sell (arts. 3:250–3:251 BW). Since 2021, the WHOA offers another route: a court-confirmed restructuring plan that can bind dissenting classes.</p>`,
+      deal: "Pledging the shares of a holding company (not just the operating companies) makes a single sale of the whole group possible.",
+      trap: "Thinking a share pledge gives the bank the business. It gives a route to sell it, and in NL that sale has formalities and timing."
+    },
+    {
+      title: "Unitranche and the bank's RCF",
+      body: `<p>A <b>unitranche</b> replaces senior and junior debt with a single facility from one or a few private credit funds, at a blended margin. Sponsors like it for speed, certainty and flexible terms.</p>
+<p>Funds don't usually provide revolving facilities, so a bank often provides a <b>super senior RCF</b> next to it, ranking first on enforcement proceeds.</p>
+<p>Between themselves, unitranche lenders may split the loan into <b>first-out</b> and <b>last-out</b> pieces through an <b>agreement among lenders</b> (AAL), often without the borrower being a party. For the bank, that changes who it's really negotiating with in a default.</p>
+<p>Unitranche deals often have a single leverage covenant and wide flexibility for the borrower. The bank's protection comes mainly from its ranking and its rights under the intercreditor.</p>`,
+      deal: "For an RCF next to a unitranche, the key questions are: how large is the RCF compared to the total debt, when can the bank take control of enforcement, and what can the unitranche lenders change without it?",
+      trap: "Treating a small super senior RCF as low risk without reading the intercreditor. Its value depends on rights that are often negotiated away."
+    },
+    {
+      title: "When an LBO gets into trouble",
+      body: `<p><b>Early signs:</b> shrinking covenant headroom, a fully drawn RCF, late or qualified reporting, management changes, customers leaving.</p>
+<p><b>The toolkit</b>, from lightest to heaviest:</p>
+<ul><li><b>Waiver or covenant reset</b>, in exchange for a fee, a higher margin and closer reporting.</li>
+<li><b>Equity cure</b> or new money from the sponsor.</li>
+<li><b>Amend and extend:</b> pushing out maturities, usually with better terms for lenders.</li>
+<li><b>New super senior money</b> from existing lenders to fund a turnaround.</li>
+<li><b>Debt-for-equity swap:</b> lenders write off part of their debt and take ownership; the sponsor loses its equity.</li>
+<li><b>Enforcement</b> and sale of the group.</li></ul>
+<p>The sponsor's key decision is whether to put in more money or walk away. Its choice largely sets the path. Once the credit is in real difficulty, the bank's restructuring team usually takes over, and the concessions may count as forbearance.</p>`,
+      deal: "In an LBO the lenders' leverage is the threat of taking the keys. A sponsor that believes in the business usually prefers injecting equity to losing it.",
+      trap: "Assuming acceleration is the first move. In LL it's almost always the last: lenders get the most value by keeping the business running."
+    }
+  ],
+  cards: [
+    { front: "Super senior RCF", back: "RCF sharing the term loans' security but paid first from enforcement proceeds." },
+    { front: "Standstill period (LL)", back: "Time junior lenders must wait before enforcing after a default, often longer for minor defaults (e.g. 90–150 days)." },
+    { front: "Distressed disposal", back: "Sale of the group on enforcement, with the release of claims and security below the company sold, so the buyer gets it debt-free." },
+    { front: "Fair value protection", back: "Condition that a distressed disposal follows a competitive process or an independent valuation, protecting junior lenders." },
+    { front: "Unitranche", back: "Single senior/junior facility from private credit funds at a blended margin, often with a bank's super senior RCF alongside." },
+    { front: "Agreement among lenders (AAL)", back: "Contract splitting a unitranche into first-out and last-out pieces between its lenders, often without the borrower." },
+    { front: "Amend and extend", back: "Pushing out loan maturities, usually in exchange for better terms for the lenders." },
+    { front: "Debt-for-equity swap", back: "Lenders write off part of their debt and take ownership of the group; the sponsor's equity is wiped out." },
+    { front: "Share pledge sale in NL", back: "Public auction, unless the court approves a private sale or the parties agree another method once enforcement is possible (arts. 3:250–3:251 BW)." },
+    { front: "Taking the keys", back: "Lenders taking ownership of the group through enforcement or a debt-for-equity swap." }
+  ],
+  quiz: [
+    { q: "What does \"super senior\" give the RCF lenders?", options: ["Control of enforcement from the first day of default", "First claim on enforcement proceeds", "A separate security package from the term loans", "The right to veto any amendment to the term loans"], a: 1, why: "Super senior is about priority on proceeds. Control of enforcement usually starts with the senior majority." },
+    { q: "Why do distressed disposal provisions release claims below the company sold?", options: ["To protect the junior lenders' recovery", "So the buyer gets the group free of the old debt", "Because Dutch law requires it whenever shares are pledged", "To avoid the need for a public auction"], a: 1, why: "No buyer pays full value for a group still carrying the old debt and security." },
+    { q: "In a unitranche, what is an agreement among lenders (AAL)?", options: ["The intercreditor with the bank's super senior RCF", "A first-out / last-out split between lenders", "The sponsor's commitment to inject equity", "A voting agreement with the borrower"], a: 1, why: "The AAL allocates payment priority between the unitranche lenders themselves, often without the borrower." },
+    { q: "An LBO is struggling. Which option leaves the sponsor's equity wiped out?", options: ["A covenant reset with a fee and a margin step-up", "Debt-for-equity swap", "Amend and extend of the term loans", "An equity cure"], a: 1, why: "In a debt-for-equity swap, lenders take ownership and the existing equity is lost." },
+    { q: "Under Dutch law, how is a pledge over shares normally enforced?", options: ["By the pledgee simply taking ownership of the pledged shares directly", "Public auction, unless a court or later agreement allows otherwise", "Only through bankruptcy of the company", "Only with the consent of the shareholders' meeting of the company"], a: 1, why: "Arts. 3:250–3:251 BW: public sale is the default; a private sale needs court approval or agreement once enforcement is possible." }
+  ],
+  case: {
+    title: "The super senior RCF",
+    intro: "Your bank is offered a 40m super senior RCF next to a 400m unitranche from a private credit fund, for a sponsor-owned software group. You review the intercreditor term sheet.",
+    steps: [
+      { text: "The RCF lenders can only instruct enforcement 270 days after the unitranche lenders could have started. What do you comment?", options: [
+        { t: "Shorten the period, e.g. to around 120–180 days.", s: 2, fb: "Right: priority on proceeds is worth less if the bank waits nine months for anyone to act." },
+        { t: "Accept: super senior priority on proceeds is enough.", s: 0, fb: "Priority only helps once there's a sale. Control decides when that happens." },
+        { t: "Ask for full control of enforcement from day one.", s: 1, fb: "Unrealistic with a 40m RCF next to a 400m unitranche." }
+      ]},
+      { text: "The unitranche lenders can increase the unitranche by 100m without the RCF lenders' consent, ranking alongside the existing unitranche and sharing its security. What's the issue?", options: [
+        { t: "More debt sharing the security lowers the RCF's cover; cap it or require consent.", s: 2, fb: "Right: the RCF's recovery depends on how much debt sits next to it." },
+        { t: "None: the RCF still ranks first on proceeds.", s: 1, fb: "True for ranking, but more debt means a weaker credit and a higher chance of default." },
+        { t: "Ask for a higher RCF commitment fee instead.", s: 0, fb: "A fee doesn't address the change in risk." }
+      ]},
+      { text: "Two years later the group breaches its leverage covenant and the sponsor offers a small equity cure. The fund proposes amend and extend. What matters most for the bank?", options: [
+        { t: "That the RCF's ranking and maturity stay protected in any deal.", s: 2, fb: "Right: the bank's goal is to keep its priority and not be left behind on maturity." },
+        { t: "That the sponsor's equity cure is large enough to avoid a waiver.", s: 1, fb: "Helpful, but the bank's main lever is its position in the restructuring." },
+        { t: "Accelerating the RCF before the fund acts.", s: 0, fb: "Acceleration usually destroys value and the bank rarely controls enforcement early." }
       ]}
     ]
   }
@@ -1611,7 +1857,62 @@ const REDLINE = [
     { t: "Lower the rating so a downgraded bank still qualifies.", s: 0, fb: "That accepts the weaker credit instead of fixing it." }
   ],
   fixed: " and, if it ceases to be an Acceptable Bank, the Borrower shall replace the letter of credit or fund the DSRA in cash within 30 days.",
-  why: "The reserve is only as good as the bank behind the letter of credit. If that bank is downgraded and nothing happens, the DSRA may not pay out when it's needed." }
+  why: "The reserve is only as good as the bank behind the letter of credit. If that bank is downgraded and nothing happens, the DSRA may not pay out when it's needed." },
+
+{ id: "r34", mod: "ll3", title: "Junior standstill",
+  parts: ["Following a Senior Event of Default, the Second Lien Lenders shall not take Enforcement Action", " for a Standstill Period of 30 days,", " after which they may enforce independently of the Senior Lenders."],
+  bad: 1,
+  fixes: [
+    { t: "Lengthen it to around 90–150 days, depending on the default.", s: 2, fb: "Gives the senior lenders time to lead the process, in line with market practice." },
+    { t: "Ban junior enforcement permanently, whatever happens to the group.", s: 1, fb: "Juniors won't accept losing every remedy; a time limit is the norm." },
+    { t: "Keep 30 days but require notice to the Senior Agent first.", s: 0, fb: "Notice doesn't give the seniors time to act." }
+  ],
+  fixed: " for a Standstill Period of 90 days (for non-payment) to 150 days (for other defaults),",
+  why: "After only 30 days, junior lenders could start enforcing on their own and disrupt the seniors' recovery." },
+
+{ id: "r35", mod: "ll2", title: "Equity contribution",
+  parts: ["The Sponsor shall contribute at least 40 per cent. of the total funding requirement", " in the form of share capital or Shareholder Loans,", " which may be repaid at any time out of available cash."],
+  bad: 2,
+  fixes: [
+    { t: "Fully subordinate them until the senior debt is repaid.", s: 2, fb: "Then the sponsor's money really sits below the lenders." },
+    { t: "Require share capital only, with no Shareholder Loans at all.", s: 1, fb: "Safe, but sponsors use shareholder loans for tax reasons; subordination is the usual answer." },
+    { t: "Allow repayment only with 10 Business Days' notice to the Agent.", s: 0, fb: "Notice doesn't stop the cash leaving." }
+  ],
+  fixed: " which shall be fully subordinated to the Senior Facilities and may not be repaid while they are outstanding.",
+  why: "If shareholder loans can be repaid at any time, the 40% \"equity\" can leave the group: it's really debt that ranks with, or ahead of, the lenders in practice." },
+
+{ id: "r36", mod: "ll2", title: "Permitted acquisitions",
+  parts: ["Any member of the Group may acquire a company or business,", " provided no Default is continuing,", " with no limit on the purchase price or the target's leverage."],
+  bad: 2,
+  fixes: [
+    { t: "Cap the price, or cap pro forma leverage at the closing level.", s: 2, fb: "Acquisitions stay possible, but can't re-lever the group." },
+    { t: "Require Majority Lender consent for every acquisition, however small.", s: 1, fb: "Too tight for a buy-and-build strategy; sponsors won't accept it." },
+    { t: "Require the target to operate in the same sector.", s: 0, fb: "Same sector doesn't stop an expensive, debt-funded purchase." }
+  ],
+  fixed: " provided that pro forma Leverage after the acquisition does not exceed the Leverage at the Closing Date.",
+  why: "Unlimited acquisitions let the group buy over-priced or highly levered targets, undoing the deleveraging the bank priced in." },
+
+{ id: "r37", mod: "pf1", title: "Service agreement term",
+  parts: ["The Borrower shall maintain the Service Agreement with the Turbine Supplier", " for a term of 15 years from the Commercial Operation Date,", " and no reserve or replacement arrangement is required for the remaining 3 years until the Final Maturity Date."],
+  bad: 2,
+  fixes: [
+    { t: "Require a funded reserve and a replacement plan for those years.", s: 2, fb: "The project can still maintain its turbines once the manufacturer's guarantees end." },
+    { t: "Require the Service Agreement to run until the Final Maturity Date.", s: 1, fb: "Ideal, but manufacturers rarely sign that long; a reserve and plan is the usual fix." },
+    { t: "Ask the Borrower to report on the Service Agreement every year.", s: 0, fb: "Reporting doesn't create money or capacity to maintain the turbines." }
+  ],
+  fixed: " and, from 2 years before it expires, the Borrower shall fund a maintenance reserve and agree a replacement maintenance plan with the Lenders' technical adviser.",
+  why: "For the last years of the loan nobody guarantees the turbines' availability, and nothing has been put aside to cover it." },
+
+{ id: "r38", mod: "pf1", title: "Business interruption insurance",
+  parts: ["The Borrower shall maintain business interruption insurance", " with a deductible of 180 days", " and a maximum indemnity period of 12 months."],
+  bad: 1,
+  fixes: [
+    { t: "Reduce the deductible to around 30–45 days.", s: 2, fb: "Lost revenue is covered after a realistic waiting period." },
+    { t: "Remove the deductible altogether, so cover starts on day one.", s: 1, fb: "Not available on reasonable terms in the insurance market." },
+    { t: "Keep 180 days but extend the indemnity period to 24 months.", s: 0, fb: "Most outages are repaired within 180 days, so the cover would rarely pay." }
+  ],
+  fixed: " with a deductible of no more than 45 days",
+  why: "With a 180-day deductible, most outages are fixed before the insurance pays anything: the lost revenue stays with the project." }
 ];
 
 </script>
@@ -1759,12 +2060,14 @@ function mastery(m) {
 }
 
 /* ---------- spaced repetition ---------- */
+/* Leveraged Lending material stays out of Review and Redline until you open one of its lessons. */
+function started(m) { return m.route !== "ll" || m.lessons.some((_, i) => S.lessons[m.id + ":" + i]); }
 function dueCards() {
   const t = today(), due = [], fresh = [];
   MODULES.forEach(m => m.cards.forEach((c, i) => {
     const k = m.id + ":" + i, st = S.cards[k];
     if (st && st.due <= t) due.push({ m, c, i, k });
-    else if (!st) fresh.push({ m, c, i, k });
+    else if (!st && started(m)) fresh.push({ m, c, i, k });
   }));
   if (S.newToday.d !== t) S.newToday = { d: t, n: 0 };
   const room = Math.max(0, NEW_PER_DAY - S.newToday.n);
@@ -2104,6 +2407,20 @@ const LAB = [
       return { title: "Downside check on an operating solar park", given: [["Annual revenue", fmt(rev, 1) + "m"], ["Operating costs (fixed)", fmt(opex, 1) + "m"], ["Annual debt service", fmt(ds, 1) + "m"], ["Lock-up level", "1.10x"]],
         fields: [{ label: "DSCR today", ans: dscr, tol: .02, unit: "x" }, { label: "Revenue fall that hits lock-up (1.10x)", ans: lock, tol: 1, unit: "%" }, { label: "Revenue fall that hits 1.00x", ans: be, tol: 1, unit: "%" }],
         explain: `CFADS = ${fmt(rev, 1)} − ${fmt(opex, 1)} = <b>${fmt(cfa, 1)}m</b>, so DSCR = ${fmt(cfa, 1)} / ${fmt(ds, 1)} = <b>${fmt(dscr)}x</b>.<br>Lock-up: CFADS must stay at 1.10 × ${fmt(ds, 1)} = ${fmt(1.1 * ds, 1)}m, so revenue must stay above ${fmt(opex + 1.1 * ds, 1)}m → it can fall <b>${fmt(lock, 1)}%</b>${lock < 0 ? " (negative: already in lock-up)" : ""}.<br>1.00x: revenue must cover ${fmt(opex, 1)} + ${fmt(ds, 1)} = ${fmt(opex + ds, 1)}m → it can fall <b>${fmt(be, 1)}%</b>. Because operating costs are fixed, CFADS falls faster than revenue.` };
+  }},
+  { id: "lbo", route: "ll", name: "LBO sources & uses", desc: "Equity cheque and loan-to-value", gen() {
+      const e = rnd(40, 150, 5), m = rnd(7, 12, .5), lev = rnd(4, 6, .25), f = rnd(.02, .04, .005);
+      const ev = m * e, debt = lev * e, fees = +(ev * f).toFixed(1), uses = ev + fees, eq = uses - debt, eqp = eq / uses * 100, ltv = debt / ev * 100;
+      return { title: "Sizing the sponsor's equity cheque", given: [["Target EBITDA", e + "m"], ["Entry multiple", fmt(m, 1) + "x"], ["Total leverage", fmt(lev) + "x"], ["Fees", fmt(fees, 1) + "m"]],
+        fields: [{ label: "Sponsor equity", ans: eq, tol: Math.max(.6, eq * .01), unit: "m" }, { label: "Equity contribution (% of total sources)", ans: eqp, tol: 1, unit: "%" }, { label: "Loan-to-value", ans: ltv, tol: 1, unit: "%" }],
+        explain: `Enterprise value = ${fmt(m, 1)} × ${e} = <b>${fmt(ev, 1)}m</b>; debt = ${fmt(lev)} × ${e} = <b>${fmt(debt, 1)}m</b>.<br>Uses = ${fmt(ev, 1)} + ${fmt(fees, 1)} fees = ${fmt(uses, 1)}m, so equity = ${fmt(uses, 1)} − ${fmt(debt, 1)} = <b>${fmt(eq, 1)}m</b>, i.e. <b>${fmt(eqp, 1)}%</b> of total sources.<br>LTV = ${fmt(debt, 1)} / ${fmt(ev, 1)} = <b>${fmt(ltv, 1)}%</b>: the equity cushion below the lenders is ${fmt(100 - ltv, 1)}% of the value.` };
+  }},
+  { id: "recov", route: "ll", name: "Recovery analysis", desc: "Who gets paid in a downside sale", gen() {
+      const e = rnd(40, 120, 5), drop = pick([.2, .25, .3]), mult = pick([5, 5.5, 6, 6.5]), rcf = +(rnd(.5, 1, .25) * e).toFixed(1), tl = +(rnd(4, 5.5, .25) * e).toFixed(1);
+      const dev = e * (1 - drop) * mult, rr = Math.min(1, dev / rcf) * 100, tr = Math.max(0, Math.min(1, (dev - rcf) / tl)) * 100;
+      return { title: "Default and sale of a sponsor-owned group", given: [["EBITDA at closing", e + "m"], ["Downside EBITDA fall", Math.round(drop * 100) + "%"], ["Distressed multiple", fmt(mult, 1) + "x"], ["Super senior RCF (fully drawn)", fmt(rcf, 1) + "m"], ["Senior term loan", fmt(tl, 1) + "m"]],
+        fields: [{ label: "Distressed enterprise value", ans: dev, tol: Math.max(.6, dev * .01), unit: "m" }, { label: "RCF recovery", ans: rr, tol: 1, unit: "%" }, { label: "Term loan recovery", ans: tr, tol: 1, unit: "%" }],
+        explain: `Downside EBITDA = ${e} × (1 − ${Math.round(drop * 100)}%) = ${fmt(e * (1 - drop), 1)}m; distressed value = × ${fmt(mult, 1)} = <b>${fmt(dev, 1)}m</b>.<br>The super senior RCF is paid first: ${fmt(Math.min(dev, rcf), 1)} of ${fmt(rcf, 1)}m → <b>${fmt(rr, 1)}%</b>.<br>The term loan gets what's left: ${fmt(Math.max(0, dev - rcf), 1)} of ${fmt(tl, 1)}m → <b>${fmt(tr, 1)}%</b>. Being super senior is worth a lot in a default.` };
   }}
 ];
 function viewLab(id) {
@@ -2145,7 +2462,8 @@ function viewLab(id) {
 function redDue() { const t = today(); return REDLINE.filter(r => S.red[r.id] && S.red[r.id].due <= t); }
 function redRound() {
   const t = today();
-  const due = shuffle(redDue()), fresh = shuffle(REDLINE.filter(r => !S.red[r.id])), rest = shuffle(REDLINE.filter(r => S.red[r.id] && S.red[r.id].due > t));
+  const open = r => started(mod(r.mod));
+  const due = shuffle(redDue()), fresh = shuffle(REDLINE.filter(r => !S.red[r.id] && open(r))), rest = shuffle(REDLINE.filter(r => S.red[r.id] && S.red[r.id].due > t && open(r)));
   return due.concat(fresh, rest).slice(0, 5);
 }
 function viewRedline() {
